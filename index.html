@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="es">
 <head>
 <meta charset="UTF-8">
@@ -77,6 +77,7 @@ main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
 .card-body{min-width:0;flex:1}
 .card-title{font-size:1.06rem;font-weight:600;margin-bottom:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .card-meta{font-size:.88rem;color:var(--text-2)}
+.card-meta + .card-meta{margin-top:.25rem}
 .creator{color:var(--green)}
 .pts{color:var(--purple);font-weight:600}
 .badge{display:inline-block;font-size:.72rem;padding:.15rem .55rem;border-radius:999px;margin-left:.5rem}
@@ -104,6 +105,32 @@ main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
 .record.first{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25)}
 .tag-first{color:var(--green);font-weight:700;font-size:.78rem;margin-right:.5rem}
 
+/* ===== Ranking: avatar pequeño ===== */
+.avatar-sm{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blue);background:var(--bg-card-2)}
+
+/* ===== Perfil de jugador ===== */
+.profile-head{text-align:center;margin-bottom:1.4rem}
+.avatar-lg{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);margin:0 auto .9rem;display:block;background:var(--bg-card-2)}
+.profile-name{font-size:1.5rem;font-weight:700}
+.profile-rank{color:var(--blue);font-weight:600;font-size:.95rem;margin-top:.25rem}
+.hardest-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.1rem 0 1.6rem}
+.hardest-chip{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.22);border-radius:12px;padding:.85rem 1.2rem;text-align:center;min-width:220px}
+.hardest-chip .lbl{font-size:.76rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.5px}
+.hardest-chip .val{font-weight:600;margin-top:.25rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.8rem}
+.stat-box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+.stat-box .n{font-size:1.35rem;font-weight:800;color:var(--blue)}
+.stat-box .n.green{color:var(--green)}
+.stat-box .n.purple{color:var(--purple)}
+.stat-box .l{font-size:.82rem;color:var(--text-2);margin-top:.2rem}
+.cleared-list{margin-bottom:1.6rem}
+.cleared-list h4{color:var(--blue);margin-bottom:.8rem;font-size:1.05rem}
+.cleared-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:.55rem;cursor:pointer;transition:background .2s,border-color .2s}
+.cleared-item:hover{background:var(--bg-card-2);border-color:var(--blue)}
+.cleared-item .nm{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cleared-item .meta{font-size:.85rem;color:var(--text-2);flex-shrink:0}
+.cleared-empty{color:var(--text-2);font-size:.9rem;padding:.6rem 0}
+
 /* ===== Pie ===== */
 footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;color:var(--text-2);font-size:.88rem}
 .social{margin-top:.7rem;display:flex;gap:1.5rem;justify-content:center}
@@ -122,6 +149,10 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
   .thumb{width:100%;height:150px}
   .hero-actions{flex-direction:column}
   .detail{padding:1.3rem}
+  .hardest-row{flex-direction:column}
+  .hardest-chip{min-width:0}
+  .avatar-lg{width:90px;height:90px}
+  .stats-grid{grid-template-columns:1fr 1fr}
 }
 </style>
 </head>
@@ -136,6 +167,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
   <div class="nav-links">
     <button class="nav-link active" data-page="home">Inicio</button>
     <button class="nav-link" data-page="levels">Lista</button>
+    <button class="nav-link" data-page="challenges">Challenge</button>
     <button class="nav-link" data-page="ranking">Ranking</button>
     <button class="nav-link" data-discord="1">Enviar Nivel</button>
   </div>
@@ -213,6 +245,20 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
     <div class="cards" id="levelsContainer"></div>
   </section>
 
+  <!-- ===== CHALLENGE ===== -->
+  <section id="sec-challenges" class="hidden">
+    <div class="section-head">
+      <h2>Retos Challenge</h2>
+      <p>Retos cortos de la comunidad, ordenados por dificultad y puntos.</p>
+    </div>
+    <div class="counter" id="counterChallenges"></div>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="searchChallengeInput" placeholder="Buscar reto por nombre, creador o verificador...">
+    </div>
+    <div class="cards" id="challengesContainer"></div>
+  </section>
+
   <!-- ===== DETALLE ===== -->
   <section id="sec-detail" class="hidden">
     <button class="back-btn" id="backBtn">
@@ -226,9 +272,18 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
   <section id="sec-ranking" class="hidden">
     <div class="section-head">
       <h2>Ranking de Jugadores</h2>
-      <p>Los jugadores con más puntos de la comunidad.</p>
+      <p>Los jugadores con más puntos de la comunidad. Haz clic en un jugador para ver su perfil y estadísticas.</p>
     </div>
     <div class="cards" id="playersContainer"></div>
+  </section>
+
+  <!-- ===== PERFIL DE JUGADOR ===== -->
+  <section id="sec-player" class="hidden">
+    <button class="back-btn" id="playerBackBtn">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg>
+      Volver al ranking
+    </button>
+    <div class="detail" id="playerProfile"></div>
   </section>
 
 </main>
@@ -246,6 +301,9 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
 /* ================= CONFIGURACIÓN ================= */
 const DISCORD_URL = "https://discord.gg/AMUnJUNvd";
 const TOTAL_SLOTS = 150;
+/* Foto de perfil por defecto: se muestra pequeña en el ranking y grande al abrir el perfil.
+   Cada jugador puede usar su propia foto en el campo "avatar"; si queda vacío usa esta. */
+const DEFAULT_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNqAwwpGHEZHixS_EJ0ShOVmzywxxWLIAfa5EOeSDDT1P3lTc7R00SwZI&s=10";
 
 /* ================= DATOS DE EJEMPLO (Fase 1) ================= */
 /* NO edites este comentario gris. La foto va en la línea "thumbnail" de cada bloque de nivel,
@@ -254,52 +312,63 @@ const TOTAL_SLOTS = 150;
    El video de verificación va en  videoId: "URL de YouTube o solo el ID";  vacío = cuadro gris de "próximamente". */
 const levelsData = [
   {
-    rank: 1, name: "GRIEF", creator: "IceEDCave", verifier: "Doggie",
-    thumbnail: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRS1NPf3au96UnrDDcXDpKrwnclVopA0Tr98FL3Zx89399dnvhIRNbQCJU&s=10",
-    points: 250.00, difficulty: 1000.00, videoId: "jYXxoDywnAE",
-    levelId: "12345678", locked: false, password: "",
-    duration: "01:45", objects: "45,000",
+    rank: 1, name: "SPITERMAN", creator: "XESS20", verifier: "XESS20",
+    thumbnail: "https://i.postimg.cc/3JByPqCn/Nivel-Neon-Carmesi-SPITERMAN.png",
+    points: 150, difficulty: 80, videoId: "qWWTsvQ0QmE",
+    levelId: "152648959", locked: false, password: "",
+    duration: "01:06", objects: "45,000",
     records: [
-      { player: "wPopoff", pct: 100, first: true },
-      { player: "Sonic", pct: 100, first: false },
-      { player: "Jugador3", pct: 68, first: false },
-      { player: "Jugador4", pct: 66, first: false }
+
     ]
   },
-  {
-    rank: 2, name: "Artemis 13", creator: "mvngo", verifier: "Zoink",
-    thumbnail: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOx0-4MZlaEiyZbTalgNCIQ86_a0ydZKQxoGUKazmqhA&s=10",
-    points: 240.00, difficulty: 960.00, videoId: "",
-    levelId: "87654321", locked: false, password: "",
-    duration: "01:32", objects: "38,500",
-    records: [
-      { player: "PrimeroAquí", pct: 100, first: true }
-    ]
-  },
-  {
-    rank: 3, name: "Society", creator: "Neomarbilan", verifier: "wPopoff",
-    thumbnail: "",
-    points: 230.00, difficulty: 920.00, videoId: "",
-    levelId: "11223344", locked: true, password: "12345",
-    duration: "02:10", objects: "52,000",
-    records: [
-      { player: "PrimeroSociety", pct: 100, first: true }
-    ]
-  }
+  
 ];
 
+/* ================= CHALLENGE (RETOS CORTOS) ================= */
+/* Mismo formato que los niveles, pero SIN contraseña ni objetos.
+   thumbnail: enlace de imagen o "" (usa miniatura de color automática).
+   videoId: URL de YouTube completa o solo el ID; vacío = cuadro de "próximamente".
+   duration: duración corta del reto; records: jugadores que lo completaron. */
+const CHALLENGE_SLOTS = 50;
+const challengesData = [
+  {
+    rank: 1, name: "FLOATING BALL Z", creator: "XESS20", verifier: "XESS20",
+    thumbnail: "https://i.postimg.cc/tJvK6pGS/Miniatura-de-Nivel-Neon-Floating-Ball-Z.png",
+    points: 80.00, difficulty: 50, videoId: "",
+    levelId: "153249690", duration: "00:33",
+    records: [
+
+    ]
+  },
+  
+];
+
+/* Perfiles del ranking:
+   avatar: enlace de foto de perfil; vacío "" usa la foto por defecto DEFAULT_AVATAR.
+   joinDate: fecha de ingreso en formato YYYY-MM-DD.
+   listPoints / challengePoints: puntos de la lista y de los retos; points es el total.
+   levelsCleared / challengesCleared: nombres exactos de niveles y retos completados;
+   al hacer clic en uno se abre el detalle de ese nivel o reto.
+   hardest: nivel más difícil pasado · hardestChallenge: reto challenge más difícil pasado. */
 const playersData = [
-  { name: "wPopoff", flag: "🇪🇨", points: 2500, hardest: "GRIEF" },
-  { name: "Doggie", flag: "🇺🇸", points: 1800, hardest: "GRIEF" },
-  { name: "Zoink", flag: "🇸🇪", points: 1500, hardest: "Artemis 13" }
+  {
+    name: "XESS20", flag: "🇪🇨", avatar: "https://i.pinimg.com/736x/34/e1/67/34e167d48d5415f5132d8c669aab8628.jpg", points: 230,
+    listPoints: 150, challengePoints: 80, joinDate: "2026-11-29",
+    hardest: "SPITERMAN", hardestChallenge: "FLOATING BALL Z",
+    levelsCleared: ["SPITERMAN"],
+    challengesCleared: ["FLOATING BALL Z"]
+  },
+  
 ];
 
 /* ================= ELEMENTOS ================= */
 const sections = {
   home: document.getElementById("sec-home"),
   levels: document.getElementById("sec-levels"),
+  challenges: document.getElementById("sec-challenges"),
   detail: document.getElementById("sec-detail"),
-  ranking: document.getElementById("sec-ranking")
+  ranking: document.getElementById("sec-ranking"),
+  player: document.getElementById("sec-player")
 };
 document.getElementById("footerDiscord").href = DISCORD_URL;
 
@@ -332,6 +401,31 @@ function makeThumb(title, i){
     `<text x="130" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">${escapeHtml(title)}</text>` +
     `</svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* Avatar de respaldo con la inicial del nombre (se muestra si la foto no carga) */
+function makeAvatar(name){
+  const initial = escapeHtml((String(name || "?")[0] || "?").toUpperCase());
+  let h = 217;
+  for (let i = 0; i < String(name).length; i++) h = (h + String(name).charCodeAt(i)) % 360;
+  const svg =
+    `<svg xmlns="http://www.w3.org/2000/svg" width="96" height="96">` +
+    `<defs><linearGradient id="av" x1="0" y1="0" x2="1" y2="1">` +
+    `<stop offset="0" stop-color="hsl(${h},65%,40%)"/><stop offset="1" stop-color="hsl(${(h + 30) % 360},60%,18%)"/>` +
+    `</linearGradient></defs>` +
+    `<rect width="96" height="96" fill="url(#av)"/>` +
+    `<text x="48" y="61" font-family="Arial, sans-serif" font-size="40" font-weight="700" fill="#ffffff" text-anchor="middle">${initial}</text>` +
+    `</svg>`;
+  return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
+}
+
+/* Fecha de ingreso en formato corto español (entrada: YYYY-MM-DD) */
+function formatDate(iso){
+  if (!iso) return "—";
+  const d = new Date(String(iso) + "T00:00:00");
+  if (isNaN(d)) return escapeHtml(iso);
+  const months = ["ene","feb","mar","abr","may","jun","jul","ago","sep","oct","nov","dic"];
+  return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
 /* ================= NAVEGACIÓN ================= */
@@ -381,16 +475,14 @@ function renderLevels(filter){
       <div class="rank">#${pos}</div>
       <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(l.name, idx)}'"></div>
       <div class="card-body">
-        <div class="card-title">${escapeHtml(l.name)}
-          ${l.locked ? '<span class="badge badge-pass">Con contraseña</span>' : '<span class="badge badge-free">Free copy</span>'}
-        </div>
+        <div class="card-title">${escapeHtml(l.name)}</div>
         <div class="card-meta">
           Creador: <span class="creator">${escapeHtml(l.creator)}</span> ·
           Verificador: ${escapeHtml(l.verifier)} ·
           <span class="pts">${l.points.toFixed(2)} pts</span>
         </div>
       </div>`;
-    card.addEventListener("click", () => renderDetail(l, pos));
+    card.addEventListener("click", () => renderDetail(l, pos, "levels"));
     box.appendChild(card);
   });
   if (!list.length){
@@ -400,9 +492,57 @@ function renderLevels(filter){
 
 document.getElementById("searchInput").addEventListener("input", e => renderLevels(e.target.value));
 
+/* ================= CHALLENGE (RETOS) ================= */
+function renderChallenges(filter){
+  const box = document.getElementById("challengesContainer");
+  const q = (filter || "").trim().toLowerCase();
+  const sorted = challengesData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+  const list = sorted.filter(c =>
+    !q ||
+    c.name.toLowerCase().includes(q) ||
+    c.creator.toLowerCase().includes(q) ||
+    c.verifier.toLowerCase().includes(q)
+  );
+  document.getElementById("counterChallenges").innerHTML =
+    `<b>${challengesData.length}</b> de <b>${CHALLENGE_SLOTS}</b> espacios ocupados · los retos se agregan enviándolos por Discord`;
+  box.innerHTML = "";
+  list.forEach((c, idx) => {
+    const pos = sorted.indexOf(c) + 1;
+    const card = document.createElement("div");
+    card.className = "card";
+    const thumbSrc = c.thumbnail ? escapeHtml(c.thumbnail) : makeThumb(c.name, idx);
+    card.innerHTML = `
+      <div class="rank">#${pos}</div>
+      <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div>
+      <div class="card-body">
+        <div class="card-title">${escapeHtml(c.name)}</div>
+        <div class="card-meta">
+          Creador: <span class="creator">${escapeHtml(c.creator)}</span> ·
+          Verificador: ${escapeHtml(c.verifier)} ·
+          <span class="pts">${c.points.toFixed(2)} pts</span>
+        </div>
+      </div>`;
+    card.addEventListener("click", () => renderDetail(c, pos, "challenges"));
+    box.appendChild(card);
+  });
+  if (!list.length){
+    box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin resultados</div><div class="card-meta">Prueba con otro nombre, o envía tu reto por Discord.</div></div></div>`;
+  }
+}
+
+document.getElementById("searchChallengeInput").addEventListener("input", e => renderChallenges(e.target.value));
+
 /* ================= DETALLE ================= */
-function renderDetail(l, pos){
+let detailOrigin = "levels";
+function renderDetail(l, pos, origin){
+  detailOrigin = origin || "levels";
+  const isChallenge = detailOrigin === "challenges" || challengesData.includes(l);
   showPage("detail");
+  const backBtn = document.getElementById("backBtn");
+  const backLabel = detailOrigin === "challenges" ? "Volver a Retos"
+    : detailOrigin === "player" ? "Volver al perfil"
+    : "Volver a la lista";
+  backBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> ${backLabel}`;
   const detail = document.getElementById("levelDetail");
   const recordsHtml = l.records.map(r => `
     <div class="record ${r.first ? "first" : ""}">
@@ -410,10 +550,13 @@ function renderDetail(l, pos){
       <span><b>${r.pct}%</b></span>
     </div>`).join("");
   const vid = extractVideoId(l.videoId);
+  const videoEmptyText = isChallenge
+    ? "Video del reto (se agrega al publicarse cada reto)"
+    : "Video de verificación del nivel (se agrega al publicarse cada nivel)";
   const videoHtml = vid
     ? `<iframe src="https://www.youtube.com/embed/${vid}" title="Video de verificación de ${escapeHtml(l.name)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
     : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>
-      <span>Video de verificación del nivel (se agrega al publicarse cada nivel)</span>`;
+      <span>${videoEmptyText}</span>`;
   const videoLink = vid ? `<a class="video-link" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Ver el video en YouTube ↗</a>` : "";
   detail.innerHTML = `
     <div class="video-box">${videoHtml}</div>
@@ -421,14 +564,12 @@ function renderDetail(l, pos){
     <h3>#${pos || l.rank} · ${escapeHtml(l.name)}</h3>
     <div class="detail-row"><span class="k">Creador</span><span class="v creator">${escapeHtml(l.creator)}</span></div>
     <div class="detail-row"><span class="k">Verificador</span><span class="v">${escapeHtml(l.verifier)}</span></div>
-    <div class="detail-row"><span class="k">ID del nivel</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
-    <div class="detail-row"><span class="k">Contraseña</span><span class="v">${l.locked ? escapeHtml(l.password) : "Sin contraseña — Free copy"}</span></div>
+    <div class="detail-row"><span class="k">${isChallenge ? "ID del reto" : "ID del nivel"}</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
     <div class="detail-row"><span class="k">Duración</span><span class="v">${escapeHtml(l.duration)}</span></div>
-    <div class="detail-row"><span class="k">Objetos</span><span class="v">${escapeHtml(l.objects)}</span></div>
     <div class="detail-row"><span class="k">Puntos de dificultad</span><span class="v">${l.difficulty.toFixed(2)}</span></div>
     <div class="detail-row"><span class="k">Puntos que otorga</span><span class="v pts">${l.points.toFixed(2)}</span></div>
     <div class="records">
-      <h4>Récords del nivel</h4>
+      <h4>${isChallenge ? "Récords del reto" : "Récords del nivel"}</h4>
       ${recordsHtml}
     </div>`;
   detail.querySelectorAll(".copy-btn").forEach(btn => {
@@ -443,34 +584,154 @@ function renderDetail(l, pos){
 }
 
 document.getElementById("backBtn").addEventListener("click", () => {
-  showPage("levels");
-  renderLevels(document.getElementById("searchInput").value);
+  if (detailOrigin === "player"){
+    showPage("player");
+    renderPlayer(playerIndex);
+    return;
+  }
+  if (detailOrigin === "challenges"){
+    showPage("challenges");
+    renderChallenges(document.getElementById("searchChallengeInput").value);
+  } else {
+    showPage("levels");
+    renderLevels(document.getElementById("searchInput").value);
+  }
 });
 
 /* ================= RANKING ================= */
+function sortedPlayers(){
+  return playersData.slice().sort((a, b) => b.points - a.points);
+}
+
 function renderPlayers(){
   const box = document.getElementById("playersContainer");
   box.innerHTML = "";
-  playersData.slice().sort((a, b) => b.points - a.points).forEach((p, i) => {
+  sortedPlayers().forEach((p, i) => {
     const card = document.createElement("div");
-    card.className = "card card-static";
+    card.className = "card clickable";
+    const avatarSrc = p.avatar || DEFAULT_AVATAR;
     card.innerHTML = `
       <div class="rank">#${i + 1}</div>
+      <img class="avatar-sm" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
+           onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
       <div class="card-body">
         <div class="card-title">${p.flag} ${escapeHtml(p.name)}</div>
         <div class="card-meta">
-          <span class="pts">${p.points.toLocaleString()} pts</span> · Nivel más difícil: ${escapeHtml(p.hardest)}
+          <span class="pts">${p.points.toLocaleString()} pts</span> · Nivel más difícil: ${escapeHtml(p.hardest || "—")}
+        </div>
+        ${p.hardestChallenge ? `<div class="card-meta">Reto más difícil: ${escapeHtml(p.hardestChallenge)}</div>` : ""}
+        <div class="card-meta">
+          Lista: <span class="pts">${(p.listPoints || 0).toLocaleString()}</span> ·
+          Retos: <span class="pts">${(p.challengePoints || 0).toLocaleString()}</span> ·
+          Niveles: ${(p.levelsCleared || []).length} · Retos: ${(p.challengesCleared || []).length}
         </div>
       </div>`;
+    card.addEventListener("click", () => renderPlayer(i));
     box.appendChild(card);
   });
 }
 
+/* ================= PERFIL DE JUGADOR ================= */
+let playerIndex = 0;
+
+function findLevelByName(name){
+  const s = levelsData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+  const item = s.find(l => l.name === name);
+  return item ? { item, pos: s.indexOf(item) + 1 } : null;
+}
+function findChallengeByName(name){
+  const s = challengesData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+  const item = s.find(c => c.name === name);
+  return item ? { item, pos: s.indexOf(item) + 1 } : null;
+}
+
+function renderPlayer(i){
+  playerIndex = i;
+  const p = sortedPlayers()[i];
+  if (!p) return;
+  showPage("player");
+  const box = document.getElementById("playerProfile");
+  const avatarSrc = p.avatar || DEFAULT_AVATAR;
+  const listPts = p.listPoints || 0;
+  const chalPts = p.challengePoints || 0;
+  const levels = p.levelsCleared || [];
+  const challenges = p.challengesCleared || [];
+
+  const levelRows = levels.map(name => {
+    const f = findLevelByName(name);
+    if (!f) return `<div class="cleared-item"><span class="nm">${escapeHtml(name)}</span><span class="meta">—</span></div>`;
+    return `<div class="cleared-item" data-kind="levels" data-name="${escapeHtml(f.item.name)}">
+      <span class="nm">#${f.pos} · ${escapeHtml(f.item.name)}</span>
+      <span class="meta"><span class="pts">${f.item.points.toFixed(2)} pts</span> · Ver nivel →</span>
+    </div>`;
+  }).join("") || `<div class="cleared-empty">Aún no ha completado niveles de la lista.</div>`;
+
+  const challengeRows = challenges.map(name => {
+    const f = findChallengeByName(name);
+    if (!f) return `<div class="cleared-item"><span class="nm">${escapeHtml(name)}</span><span class="meta">—</span></div>`;
+    return `<div class="cleared-item" data-kind="challenges" data-name="${escapeHtml(f.item.name)}">
+      <span class="nm">#${f.pos} · ${escapeHtml(f.item.name)}</span>
+      <span class="meta"><span class="pts">${f.item.points.toFixed(2)} pts</span> · Ver reto →</span>
+    </div>`;
+  }).join("") || `<div class="cleared-empty">Aún no ha completado retos challenge.</div>`;
+
+  box.innerHTML = `
+    <div class="profile-head">
+      <img class="avatar-lg" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}"
+           onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+      <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
+      <div class="profile-rank">Ranking #${i + 1} del Hall of List</div>
+    </div>
+
+    <div class="hardest-row">
+      <div class="hardest-chip">
+        <div class="lbl">Nivel más difícil pasado</div>
+        <div class="val">${escapeHtml(p.hardest || "—")}</div>
+      </div>
+      <div class="hardest-chip">
+        <div class="lbl">Challenge más difícil pasado</div>
+        <div class="val">${escapeHtml(p.hardestChallenge || "—")}</div>
+      </div>
+    </div>
+
+    <div class="stats-grid">
+      <div class="stat-box"><div class="n purple">${p.points.toLocaleString()}</div><div class="l">Puntos totales</div></div>
+      <div class="stat-box"><div class="n">${listPts.toLocaleString()}</div><div class="l">Puntos de la lista</div></div>
+      <div class="stat-box"><div class="n green">${chalPts.toLocaleString()}</div><div class="l">Puntos de challenges</div></div>
+      <div class="stat-box"><div class="n">${levels.length}</div><div class="l">Niveles pasados (lista)</div></div>
+      <div class="stat-box"><div class="n green">${challenges.length}</div><div class="l">Retos pasados (challenge)</div></div>
+      <div class="stat-box"><div class="n" style="font-size:1.05rem">${formatDate(p.joinDate)}</div><div class="l">Fecha de ingreso</div></div>
+    </div>
+
+    <div class="cleared-list">
+      <h4>Niveles completados de la lista</h4>
+      ${levelRows}
+    </div>
+    <div class="cleared-list">
+      <h4>Challenges completados</h4>
+      ${challengeRows}
+    </div>`;
+
+  box.querySelectorAll(".cleared-item[data-kind]").forEach(el => {
+    el.addEventListener("click", () => {
+      const kind = el.dataset.kind;
+      const name = el.dataset.name;
+      const f = kind === "levels" ? findLevelByName(name) : findChallengeByName(name);
+      if (f) renderDetail(f.item, f.pos, "player");
+    });
+  });
+}
+
+document.getElementById("playerBackBtn").addEventListener("click", () => {
+  showPage("ranking");
+  renderPlayers();
+});
+
 /* ================= ARRANQUE ================= */
 renderLevels("");
+renderChallenges("");
 renderPlayers();
 showPage("home");
 </script>
 </body>
 </html>
-
