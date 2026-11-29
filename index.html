@@ -108,6 +108,34 @@ main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
 /* ===== Ranking: avatar pequeño ===== */
 .avatar-sm{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blue);background:var(--bg-card-2)}
 
+/* ===== Medallas del ranking ===== */
+.medal{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid transparent}
+.medal svg{width:24px;height:24px}
+.m-gold{background:radial-gradient(circle at 35% 30%,#ffe9a8,#e7b73c 55%,#9c7415);color:#4a3300;border-color:rgba(246,211,101,.55);box-shadow:0 0 14px rgba(231,183,60,.35)}
+.m-silver{background:radial-gradient(circle at 35% 30%,#f3f4f6,#b9c0ca 55%,#6f7783);color:#1f2937;border-color:rgba(203,213,225,.5);box-shadow:0 0 12px rgba(203,213,225,.25)}
+.m-bronze{background:radial-gradient(circle at 35% 30%,#f0c29a,#c98345 55%,#7c451d);color:#3d2108;border-color:rgba(224,168,120,.5);box-shadow:0 0 12px rgba(201,131,69,.25)}
+.rank-plain{font-size:1.35rem;font-weight:800;color:var(--blue);min-width:52px;text-align:center}
+.profile-rank.rank-gold{color:#f6d365}
+.profile-rank.rank-silver{color:#cbd5e1}
+.profile-rank.rank-bronze{color:#d99a5b}
+
+/* ===== Dificultad estilo Geometry Dash (caritas) ===== */
+.diff-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;padding:.18rem .6rem .18rem .35rem;border-radius:999px;vertical-align:middle;white-space:nowrap}
+.diff-chip svg{width:18px;height:18px;display:block}
+.diff-easy{background:rgba(34,197,94,.14);color:#4ade80}
+.diff-normal{background:rgba(56,189,248,.14);color:#7dd3fc}
+.diff-hard{background:rgba(250,204,21,.14);color:#fde047}
+.diff-harder{background:rgba(251,146,60,.16);color:#fdba74}
+.diff-insane{background:rgba(232,121,249,.15);color:#f0abfc}
+.diff-easy-demon{background:rgba(248,113,113,.15);color:#fca5a5}
+.diff-medium-demon{background:rgba(239,68,68,.16);color:#f87171}
+.diff-hard-demon{background:rgba(220,38,38,.19);color:#ef4444}
+.diff-insane-demon{background:rgba(219,39,119,.18);color:#f472b6}
+.diff-extreme-demon{background:rgba(69,10,10,.38);color:#fca5a5;box-shadow:0 0 10px rgba(239,68,68,.4)}
+.diff-detail{display:inline-flex;align-items:center;margin-bottom:1rem}
+.diff-detail .diff-chip{font-size:.85rem;padding:.3rem .8rem .3rem .45rem}
+.diff-detail .diff-chip svg{width:24px;height:24px}
+
 /* ===== Perfil de jugador ===== */
 .profile-head{text-align:center;margin-bottom:1.4rem}
 .avatar-lg{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);margin:0 auto .9rem;display:block;background:var(--bg-card-2)}
@@ -309,10 +337,14 @@ const DEFAULT_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSN
 /* NO edites este comentario gris. La foto va en la línea "thumbnail" de cada bloque de nivel,
    pegando el enlace entre las comillas:  thumbnail: "https://enlace-de-imagen.jpg",
    Si dejas thumbnail: "" la tarjeta usa la miniatura de color automática; si la foto falla, vuelve a esa miniatura.
-   El video de verificación va en  videoId: "URL de YouTube o solo el ID";  vacío = cuadro gris de "próximamente". */
+   El video de verificación va en  videoId: "URL de YouTube o solo el ID";  vacío = cuadro gris de "próximamente".
+   Dificultad (carita estilo Geometry Dash): diff: "easy" | "normal" | "hard" | "harder" | "insane"
+   | "easy-demon" | "medium-demon" | "hard-demon" | "insane-demon" | "extreme-demon".
+   Si lo omites, la carita se calcula solo según el número de "difficulty". */
 const levelsData = [
   {
     rank: 1, name: "SPITERMAN", creator: "XESS20", verifier: "XESS20",
+    diff: "medium-demon",
     thumbnail: "https://i.postimg.cc/3JByPqCn/Nivel-Neon-Carmesi-SPITERMAN.png",
     points: 150, difficulty: 80, videoId: "qWWTsvQ0QmE",
     levelId: "152648959", locked: false, password: "",
@@ -328,11 +360,13 @@ const levelsData = [
 /* Mismo formato que los niveles, pero SIN contraseña ni objetos.
    thumbnail: enlace de imagen o "" (usa miniatura de color automática).
    videoId: URL de YouTube completa o solo el ID; vacío = cuadro de "próximamente".
+   diff: dificultad con carita GD (opcional): easy | normal | hard | harder | insane | easy-demon | medium-demon | hard-demon | insane-demon | extreme-demon.
    duration: duración corta del reto; records: jugadores que lo completaron. */
 const CHALLENGE_SLOTS = 50;
 const challengesData = [
   {
     rank: 1, name: "FLOATING BALL Z", creator: "XESS20", verifier: "XESS20",
+    diff: "harder",
     thumbnail: "https://i.postimg.cc/tJvK6pGS/Miniatura-de-Nivel-Neon-Floating-Ball-Z.png",
     points: 80.00, difficulty: 50, videoId: "",
     levelId: "153249690", duration: "00:33",
@@ -428,6 +462,81 @@ function formatDate(iso){
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
+/* ===== Medalla (trofeo) para el top 3 del ranking ===== */
+const TROPHY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4.6a2.6 2.6 0 0 0 2.5 4M17 5h2.4a2.6 2.6 0 0 1-2.5 4"/></svg>`;
+
+/* ===== Dificultad estilo Geometry Dash (caritas) =====
+   En cada nivel/reto puedes forzar la etiqueta con:  diff: "harder"
+   Valores: easy, normal, hard, harder, insane, demon, extreme.
+   Si se omite, se calcula automáticamente según el número de "difficulty". */
+const DIFFS = {
+  easy:          { label: "Easy" },
+  normal:        { label: "Normal" },
+  hard:          { label: "Hard" },
+  harder:        { label: "Harder" },
+  insane:        { label: "Insane" },
+  "easy-demon":  { label: "Easy Demon" },
+  "medium-demon":{ label: "Medium Demon" },
+  "hard-demon":  { label: "Hard Demon" },
+  "insane-demon":{ label: "Insane Demon" },
+  "extreme-demon":{ label: "Extreme Demon" }
+};
+function diffKey(item){
+  if (item.diff){
+    const alias = { demon: "medium-demon", extreme: "extreme-demon" };
+    const k = alias[item.diff] || item.diff;
+    if (DIFFS[k]) return k;
+  }
+  const d = Number(item.difficulty) || 0;
+  if (d >= 220) return "extreme-demon";
+  if (d >= 180) return "insane-demon";
+  if (d >= 150) return "hard-demon";
+  if (d >= 125) return "medium-demon";
+  if (d >= 100) return "easy-demon";
+  if (d >= 80)  return "insane";
+  if (d >= 60)  return "harder";
+  if (d >= 40)  return "hard";
+  if (d >= 20)  return "normal";
+  return "easy";
+}
+/* Carita SVG estilo GD: Easy/Normal/Hard/Harder son caritas sonrientes;
+   Insane/Demon/Extreme tienen mirada aguda; Demon y Extreme llevan cuernos;
+   Extreme además brilla. */
+function diffFace(kind, size){
+  const faces = {
+    easy:           { fill:"#3ddc6b", dark:"#1f9d4a", mouth:"smile",  eyes:"round"  },
+    normal:         { fill:"#57c7f2", dark:"#2b87b8", mouth:"smile",  eyes:"round"  },
+    hard:           { fill:"#f6c445", dark:"#b98a1d", mouth:"smile",  eyes:"round"  },
+    harder:         { fill:"#f58a3c", dark:"#b8561b", mouth:"smirk",  eyes:"round"  },
+    insane:         { fill:"#e85ad1", dark:"#a3278f", mouth:"grimace",eyes:"sharp"  },
+    "easy-demon":   { fill:"#f07070", dark:"#a13a3a", mouth:"grimace",eyes:"sharp", horns:true },
+    "medium-demon": { fill:"#e84a4a", dark:"#991b1b", mouth:"grimace",eyes:"sharp", horns:true },
+    "hard-demon":   { fill:"#d9382f", dark:"#7f1d1d", mouth:"grimace",eyes:"sharp", horns:true },
+    "insane-demon": { fill:"#d63384", dark:"#831843", mouth:"grimace",eyes:"sharp", horns:true },
+    "extreme-demon":{ fill:"#8f1d1d", dark:"#450a0a", mouth:"grimace",eyes:"sharp", horns:true, glow:true, fangs:true }
+  };
+  const f = faces[kind] || faces.easy;
+  const s = size || 18;
+  const horn = f.horns
+    ? `<path d="M5.2 7.4 L3 1.4 L8.2 4.6 Z" fill="${f.dark}"/><path d="M14.8 7.4 L17 1.4 L11.8 4.6 Z" fill="${f.dark}"/>` : "";
+  const eyes = f.eyes === "sharp"
+    ? `<path d="M6.1 7.4 L8.8 9.4 L6.1 11.4 Z" fill="#1a1a1a"/><path d="M13.9 7.4 L11.2 9.4 L13.9 11.4 Z" fill="#1a1a1a"/>`
+    : `<circle cx="7.1" cy="9" r="1.25" fill="#1a1a1a"/><circle cx="12.9" cy="9" r="1.25" fill="#1a1a1a"/>`;
+  const mouth = f.mouth === "smirk"
+    ? `<path d="M6.4 13.6 Q10 11.6 13.8 13.8" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>`
+    : f.mouth === "grimace"
+      ? `<path d="M6 13.4 Q10 15.6 14 13.4" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>`
+      : `<path d="M6.5 12.6 Q10 15.2 13.5 12.6" fill="none" stroke="#1a1a1a" stroke-width="1.2" stroke-linecap="round"/>`;
+  const glow = f.glow ? `<circle cx="10" cy="10" r="9.3" fill="none" stroke="#f87171" stroke-width="1" opacity=".55"/>` : "";
+  const fangs = f.fangs
+    ? `<path d="M8.1 14.5 L8.8 16.2 L9.5 14.5 Z" fill="#ffffff"/><path d="M10.5 14.5 L11.2 16.2 L11.9 14.5 Z" fill="#ffffff"/>` : "";
+  return `<svg width="${s}" height="${s}" viewBox="0 0 20 20" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">${glow}<circle cx="10" cy="10" r="8" fill="${f.fill}" stroke="${f.dark}" stroke-width="1.4"/>${horn}${eyes}${mouth}${fangs}</svg>`;
+}
+function diffChip(item, size){
+  const k = diffKey(item);
+  return `<span class="diff-chip diff-${k}">${diffFace(k, size || 18)}${DIFFS[k].label}</span>`;
+}
+
 /* ================= NAVEGACIÓN ================= */
 function showPage(name){
   Object.values(sections).forEach(s => s.classList.add("hidden"));
@@ -477,7 +586,7 @@ function renderLevels(filter){
       <div class="card-body">
         <div class="card-title">${escapeHtml(l.name)}</div>
         <div class="card-meta">
-          Creador: <span class="creator">${escapeHtml(l.creator)}</span> ·
+          ${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> ·
           Verificador: ${escapeHtml(l.verifier)} ·
           <span class="pts">${l.points.toFixed(2)} pts</span>
         </div>
@@ -517,7 +626,7 @@ function renderChallenges(filter){
       <div class="card-body">
         <div class="card-title">${escapeHtml(c.name)}</div>
         <div class="card-meta">
-          Creador: <span class="creator">${escapeHtml(c.creator)}</span> ·
+          ${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> ·
           Verificador: ${escapeHtml(c.verifier)} ·
           <span class="pts">${c.points.toFixed(2)} pts</span>
         </div>
@@ -562,6 +671,7 @@ function renderDetail(l, pos, origin){
     <div class="video-box">${videoHtml}</div>
     ${videoLink}
     <h3>#${pos || l.rank} · ${escapeHtml(l.name)}</h3>
+    <div class="diff-detail">${diffChip(l, 24)}</div>
     <div class="detail-row"><span class="k">Creador</span><span class="v creator">${escapeHtml(l.creator)}</span></div>
     <div class="detail-row"><span class="k">Verificador</span><span class="v">${escapeHtml(l.verifier)}</span></div>
     <div class="detail-row"><span class="k">${isChallenge ? "ID del reto" : "ID del nivel"}</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
@@ -610,8 +720,15 @@ function renderPlayers(){
     const card = document.createElement("div");
     card.className = "card clickable";
     const avatarSrc = p.avatar || DEFAULT_AVATAR;
+    const medalHtml = i === 0
+      ? `<div class="medal m-gold" title="Medalla de oro">${TROPHY_SVG}</div>`
+      : i === 1
+        ? `<div class="medal m-silver" title="Medalla de plata">${TROPHY_SVG}</div>`
+        : i === 2
+          ? `<div class="medal m-bronze" title="Medalla de bronce">${TROPHY_SVG}</div>`
+          : `<div class="rank-plain">#${i + 1}</div>`;
     card.innerHTML = `
-      <div class="rank">#${i + 1}</div>
+      ${medalHtml}
       <img class="avatar-sm" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
            onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
       <div class="card-body">
@@ -656,6 +773,7 @@ function renderPlayer(i){
   const chalPts = p.challengePoints || 0;
   const levels = p.levelsCleared || [];
   const challenges = p.challengesCleared || [];
+  const rankCls = i === 0 ? "rank-gold" : i === 1 ? "rank-silver" : i === 2 ? "rank-bronze" : "";
 
   const levelRows = levels.map(name => {
     const f = findLevelByName(name);
@@ -680,7 +798,7 @@ function renderPlayer(i){
       <img class="avatar-lg" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}"
            onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
       <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
-      <div class="profile-rank">Ranking #${i + 1} del Hall of List</div>
+      <div class="profile-rank ${rankCls}">Ranking #${i + 1} del Hall of List</div>
     </div>
 
     <div class="hardest-row">
