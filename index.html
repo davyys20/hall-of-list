@@ -1784,6 +1784,21 @@ function setAdminMsg(elId, text, ok){
   el.innerHTML = text ? `<div class="admin-msg ${ok ? "ok" : "err"}">${escapeHtml(text)}</div>` : "";
 }
 
+async function throwSbError(res, fallback){
+  let msg = fallback;
+  try {
+    const err = await res.json();
+    msg = err.message || err.error_description || err.details || err.hint || msg;
+  } catch(e) {}
+  if (res.status === 401){
+    adminToken = "";
+    try { sessionStorage.removeItem("hal_admin_token"); } catch(e) {}
+    updateAdminUI();
+    msg = "Sesión expirada o no autorizada (401). Vuelve a iniciar sesión.";
+  }
+  throw new Error(msg + " (HTTP " + res.status + ")");
+}
+
 function sbConfig(){
   return {
     url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""),
@@ -1854,7 +1869,7 @@ function renderAdminManageList(){
           method: "DELETE",
           headers: { apikey: key, Authorization: "Bearer " + adminToken }
         });
-        if (!res.ok) throw new Error("No autorizado o error al eliminar.");
+        if (!res.ok) await throwSbError(res, "Error al eliminar.");
         setAdminMsg("adminPanelMsg", `Eliminado: ${n}`, true);
         await loadFromSupabase();
         populateAdminSelects();
@@ -1940,7 +1955,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
       },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error("No se pudo guardar. Verifica tu sesión de admin.");
+    if (!res.ok) await throwSbError(res, "No se pudo guardar.");
     setAdminMsg("adminPanelMsg", `Guardado "${name}" en Supabase.`, true);
     await loadFromSupabase();
     populateAdminSelects();
@@ -1978,7 +1993,7 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
       },
       body: JSON.stringify({ records: nextRecords })
     });
-    if (!res.ok) throw new Error("No se pudo guardar el récord.");
+    if (!res.ok) await throwSbError(res, "No se pudo guardar el récord.");
     setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado en ${name}.`, true);
     await loadFromSupabase();
     populateAdminSelects();
@@ -2010,7 +2025,7 @@ document.getElementById("admSavePlBtn").addEventListener("click", async () => {
       },
       body: JSON.stringify(payload)
     });
-    if (!res.ok) throw new Error("No se pudo guardar el jugador.");
+    if (!res.ok) await throwSbError(res, "No se pudo guardar el jugador.");
     setAdminMsg("adminPanelMsg", `Perfil de ${name} guardado en Supabase.`, true);
     await loadFromSupabase();
   } catch (err) {
