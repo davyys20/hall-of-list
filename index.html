@@ -545,6 +545,17 @@ main{max-width:1160px;margin:0 auto;padding:2.1rem 1.2rem 4rem}
 .admin-list-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem .95rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;flex-wrap:wrap}
 .admin-del-btn{background:rgba(244,63,94,.16);color:#fda4af;border:1px solid rgba(244,63,94,.35);padding:.3rem .7rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;font-family:inherit}
 .admin-del-btn:hover{background:rgba(244,63,94,.3)}
+.admin-edit-btn{background:rgba(0,229,255,.15);color:var(--cyan);border:1px solid rgba(0,229,255,.35);padding:.3rem .7rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;font-family:inherit}
+.admin-edit-btn:hover{background:rgba(0,229,255,.28)}
+.admin-row-actions{display:flex;gap:.45rem;align-items:center}
+.mission-archive-wrap{margin-top:1.8rem}
+.archive-toggle-btn{
+  background:rgba(148,163,184,.08);color:var(--text-2);border:1px solid var(--border);
+  padding:.55rem 1.1rem;border-radius:11px;font-size:.86rem;font-weight:700;cursor:pointer;font-family:inherit;transition:all .2s
+}
+.archive-toggle-btn:hover{color:#fff;border-color:var(--cyan);background:rgba(0,229,255,.08)}
+.archive-panel{margin-top:1rem;display:flex;flex-direction:column;gap:.65rem}
+.archive-card{opacity:.82;border-left-color:var(--border)!important}
 .admin-footer-btn{background:none;border:none;color:var(--text-2);font-size:.85rem;cursor:pointer;font-family:inherit;opacity:.65}
 .admin-footer-btn:hover{opacity:1;color:var(--cyan)}
 
@@ -776,6 +787,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
     </div>
     <div id="weeklyCountdownBox"></div>
     <div class="cards" id="weeklyContainer"></div>
+    <div class="mission-archive-wrap" id="weeklyArchive"></div>
   </section>
 
   <!-- ===== MISIONES MENSUALES ===== -->
@@ -786,6 +798,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
     </div>
     <div id="monthlyCountdownBox"></div>
     <div class="cards" id="monthlyContainer"></div>
+    <div class="mission-archive-wrap" id="monthlyArchive"></div>
   </section>
 
   <!-- ===== DETALLE ===== -->
@@ -1569,7 +1582,9 @@ function renderMissionSection(kind){
   const defaultDays = isWeekly ? 7 : 30;
   const container = document.getElementById(isWeekly ? "weeklyContainer" : "monthlyContainer");
   const countdownBox = document.getElementById(isWeekly ? "weeklyCountdownBox" : "monthlyCountdownBox");
+  const archiveBox = document.getElementById(isWeekly ? "weeklyArchive" : "monthlyArchive");
   const activeList = source.filter(m => isMissionActive(m, defaultDays));
+  const expiredList = source.filter(m => !isMissionActive(m, defaultDays));
 
   if (activeList.length){
     const soonest = Math.min(...activeList.map(m => missionEndMs(m, defaultDays)));
@@ -1602,7 +1617,41 @@ function renderMissionSection(kind){
   });
 
   if (!activeList.length){
-    container.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">No hay misiones ${isWeekly ? "semanales" : "mensuales"} activas ahora</div><div class="card-meta">Las misiones anteriores expiraron y desaparecieron automáticamente. Pronto habrá nuevas.</div></div></div>`;
+    container.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">No hay misiones ${isWeekly ? "semanales" : "mensuales"} activas ahora</div><div class="card-meta">Las misiones anteriores expiraron y pasaron al historial de abajo. Pronto habrá nuevas.</div></div></div>`;
+  }
+
+  if (archiveBox){
+    if (!expiredList.length){
+      archiveBox.innerHTML = "";
+    } else {
+      archiveBox.innerHTML = `
+        <button class="archive-toggle-btn" id="${kind}ArchiveBtn" type="button">Ver historial de misiones pasadas (${expiredList.length})</button>
+        <div class="archive-panel hidden" id="${kind}ArchivePanel"></div>`;
+      const panel = document.getElementById(`${kind}ArchivePanel`);
+      expiredList.slice().reverse().forEach((m, idx) => {
+        const winners = (m.records || []).map(r => r.player).join(", ") || "Sin vencedores";
+        const card = document.createElement("div");
+        card.className = "card archive-card";
+        const thumbSrc = m.thumbnail ? escapeHtml(m.thumbnail) : makeThumb(m.name, idx);
+        card.innerHTML = `
+          <div class="rank" style="color:var(--text-2);font-size:1rem">FIN</div>
+          <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(m.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(m.name, idx)}'"></div>
+          <div class="card-body">
+            <div class="card-title">${escapeHtml(m.name)}</div>
+            <div class="card-meta">${diffChip(m)} ID: <b>${escapeHtml(m.levelId)}</b> · Vencedores: <b>${escapeHtml(winners)}</b></div>
+          </div>`;
+        card.addEventListener("mouseenter", () => SFX.hover());
+        card.addEventListener("click", () => { SFX.open(); renderDetail(m, idx + 1, kind); });
+        panel.appendChild(card);
+      });
+      document.getElementById(`${kind}ArchiveBtn`).addEventListener("click", () => {
+        SFX.nav();
+        const hidden = panel.classList.toggle("hidden");
+        document.getElementById(`${kind}ArchiveBtn`).textContent = hidden
+          ? `Ver historial de misiones pasadas (${expiredList.length})`
+          : "Ocultar historial";
+      });
+    }
   }
 }
 
@@ -2077,6 +2126,7 @@ async function loadFromSupabase(){
 
 /* ================= PANEL ADMIN (SUPABASE AUTH + REST) ================= */
 let adminToken = "";
+let editingItemState = null;
 try { adminToken = sessionStorage.getItem("hal_admin_token") || ""; } catch(e) {}
 
 function setAdminMsg(elId, text, ok){
@@ -2102,6 +2152,13 @@ async function throwSbError(res, fallback){
 
 function sbConfig(){
   return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() };
+}
+
+function switchAdminTab(tabName){
+  document.querySelectorAll(".admin-tab").forEach(t => t.classList.toggle("active", t.dataset.atab === tabName));
+  ["item", "record", "player", "manage"].forEach(k => {
+    document.getElementById("atab-" + k).classList.toggle("hidden", tabName !== k);
+  });
 }
 
 function updateAdminUI(){
@@ -2150,13 +2207,66 @@ function renderAdminManageList(){
     ...weeklyMissionsData.map(x => ({ ...x, listType: "weekly" })),
     ...monthlyMissionsData.map(x => ({ ...x, listType: "monthly" }))
   ];
-  box.innerHTML = all.map(item => `
+  const itemsHtml = all.map(item => `
     <div class="admin-list-row">
       <span><b>[${escapeHtml(item.listType)}]</b> ${escapeHtml(item.name)} · Récords: ${(item.records || []).length}</span>
-      <button class="admin-del-btn" data-del-type="${escapeHtml(item.listType)}" data-del-name="${escapeHtml(item.name)}" type="button">Eliminar</button>
-    </div>`).join("") || `<div class="cleared-empty">No hay elementos aún.</div>`;
+      <div class="admin-row-actions">
+        <button class="admin-edit-btn" data-edit-type="${escapeHtml(item.listType)}" data-edit-name="${escapeHtml(item.name)}" type="button">Editar</button>
+        <button class="admin-del-btn" data-del-type="${escapeHtml(item.listType)}" data-del-name="${escapeHtml(item.name)}" type="button">Eliminar</button>
+      </div>
+    </div>`).join("") || `<div class="cleared-empty">No hay niveles aún.</div>`;
 
-  box.querySelectorAll(".admin-del-btn").forEach(btn => {
+  const playersHtml = playersData.map(p => `
+    <div class="admin-list-row">
+      <span>${p.flag || "🌐"} <b>${escapeHtml(p.name)}</b></span>
+      <div class="admin-row-actions">
+        <button class="admin-edit-btn" data-edit-player="${escapeHtml(p.name)}" type="button">Editar</button>
+        <button class="admin-del-btn" data-del-player="${escapeHtml(p.name)}" type="button">Eliminar</button>
+      </div>
+    </div>`).join("") || `<div class="cleared-empty">No hay jugadores guardados.</div>`;
+
+  box.innerHTML = `<h4 style="color:var(--cyan);margin-bottom:.6rem">Niveles y Misiones</h4>${itemsHtml}<h4 style="color:var(--cyan);margin:1.2rem 0 .6rem">Jugadores</h4>${playersHtml}`;
+
+  box.querySelectorAll("[data-edit-type]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const t = btn.dataset.editType;
+      const n = btn.dataset.editName;
+      const item = all.find(x => x.listType === t && x.name === n);
+      if (!item) return;
+      SFX.nav();
+      editingItemState = { listType: t, origName: n, records: item.records || [], startDate: item.startDate || null };
+      document.getElementById("admType").value = t;
+      document.getElementById("admName").value = item.name || "";
+      document.getElementById("admCreator").value = item.creator || "";
+      document.getElementById("admVerifier").value = item.verifier || "";
+      document.getElementById("admDiff").value = diffKey(item);
+      document.getElementById("admLevelId").value = item.levelId || "";
+      document.getElementById("admPoints").value = item.points || 0;
+      document.getElementById("admDifficulty").value = item.difficulty || 0;
+      document.getElementById("admDuration").value = item.duration || "00:00";
+      document.getElementById("admDays").value = item.days || (t === "monthly" ? 30 : 7);
+      document.getElementById("admThumb").value = item.thumbnail || "";
+      document.getElementById("admVideo").value = item.videoId || "";
+      switchAdminTab("item");
+      setAdminMsg("adminPanelMsg", `Editando "${n}". Modifica los campos y dale a Guardar.`, true);
+    });
+  });
+
+  box.querySelectorAll("[data-edit-player]").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const p = playersData.find(x => x.name === btn.dataset.editPlayer);
+      if (!p) return;
+      SFX.nav();
+      document.getElementById("admPlName").value = p.name || "";
+      document.getElementById("admPlFlag").value = p.flag || "🌐";
+      document.getElementById("admPlAvatar").value = p.avatar || "";
+      document.getElementById("admPlDate").value = p.joinDate || "";
+      switchAdminTab("player");
+      setAdminMsg("adminPanelMsg", `Editando perfil de "${p.name}".`, true);
+    });
+  });
+
+  box.querySelectorAll("[data-del-type]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const { url, key } = sbConfig();
       if (!url || !key) return setAdminMsg("adminPanelMsg", "Primero pega SUPABASE_URL y SUPABASE_ANON_KEY en el HTML.", false);
@@ -2178,16 +2288,34 @@ function renderAdminManageList(){
       }
     });
   });
+
+  box.querySelectorAll("[data-del-player]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const { url, key } = sbConfig();
+      if (!url || !key) return setAdminMsg("adminPanelMsg", "Falta SUPABASE_URL y SUPABASE_ANON_KEY.", false);
+      const n = btn.dataset.delPlayer;
+      try {
+        const res = await fetch(`${url}/rest/v1/hal_players?name=eq.${encodeURIComponent(n)}`, {
+          method: "DELETE",
+          headers: { apikey: key, Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) await throwSbError(res, "Error al eliminar jugador.");
+        SFX.success();
+        setAdminMsg("adminPanelMsg", `Jugador eliminado: ${n}`, true);
+        await loadFromSupabase();
+        renderAdminManageList();
+      } catch (err) {
+        setAdminMsg("adminPanelMsg", err.message, false);
+      }
+    });
+  });
 }
 
 document.querySelectorAll(".admin-tab").forEach(tab => {
   tab.addEventListener("click", () => {
     SFX.nav();
-    document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
-    tab.classList.add("active");
-    ["item", "record", "player", "manage"].forEach(k => {
-      document.getElementById("atab-" + k).classList.toggle("hidden", tab.dataset.atab !== k);
-    });
+    if (tab.dataset.atab !== "item") editingItemState = null;
+    switchAdminTab(tab.dataset.atab);
     setAdminMsg("adminPanelMsg", "", true);
   });
 });
@@ -2220,6 +2348,7 @@ document.getElementById("adminLoginBtn").addEventListener("click", async () => {
 document.getElementById("adminLogoutBtn").addEventListener("click", () => {
   SFX.nav();
   adminToken = "";
+  editingItemState = null;
   try { sessionStorage.removeItem("hal_admin_token"); } catch(e) {}
   updateAdminUI();
 });
@@ -2230,6 +2359,13 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
   const list_type = document.getElementById("admType").value;
   const name = document.getElementById("admName").value.trim();
   if (!name) return setAdminMsg("adminPanelMsg", "Escribe el nombre del nivel.", false);
+
+  const isSameEdited = editingItemState && editingItemState.listType === list_type && editingItemState.origName === name;
+  const keptRecords = editingItemState ? editingItemState.records : [];
+  const keptStart = (list_type === "weekly" || list_type === "monthly")
+    ? (isSameEdited && editingItemState.startDate ? editingItemState.startDate : new Date().toISOString())
+    : null;
+
   const payload = {
     list_type,
     name,
@@ -2242,9 +2378,9 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     duration: document.getElementById("admDuration").value.trim() || "00:00",
     thumbnail: document.getElementById("admThumb").value.trim(),
     video_id: document.getElementById("admVideo").value.trim(),
-    start_date: (list_type === "weekly" || list_type === "monthly") ? new Date().toISOString() : null,
+    start_date: keptStart,
     days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
-    records: []
+    records: keptRecords
   };
   try {
     const res = await fetch(`${url}/rest/v1/hal_items?on_conflict=list_type,name`, {
@@ -2253,6 +2389,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
       body: JSON.stringify(payload)
     });
     if (!res.ok) await throwSbError(res, "No se pudo guardar.");
+    editingItemState = null;
     SFX.success();
     setAdminMsg("adminPanelMsg", `Guardado "${name}" en Supabase.`, true);
     await loadFromSupabase();
@@ -2319,6 +2456,7 @@ document.getElementById("admSavePlBtn").addEventListener("click", async () => {
     SFX.success();
     setAdminMsg("adminPanelMsg", `Perfil de ${name} guardado en Supabase.`, true);
     await loadFromSupabase();
+    renderAdminManageList();
   } catch (err) {
     setAdminMsg("adminPanelMsg", err.message, false);
   }
