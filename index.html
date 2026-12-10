@@ -84,55 +84,109 @@ a{color:inherit}
 .nav-link[data-discord]:hover{transform:translateY(-1px);filter:brightness(1.08)}
 
 /* ===== Barra destacada de Misiones (separada arriba) ===== */
+@keyframes pulseDot{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.45);opacity:.55}}
+@keyframes shineSweep{0%{transform:translateX(-120%) skewX(-18deg)}100%{transform:translateX(260%) skewX(-18deg)}}
+@keyframes floatCrown{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes podiumRise{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+
 .missions-dock{
-  max-width:1120px;margin:1.25rem auto 0;padding:0 1.5rem;
-  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+  max-width:1120px;margin:1.35rem auto 0;padding:0 1.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1.1rem;
 }
 .mission-banner{
   position:relative;overflow:hidden;
   display:flex;align-items:center;justify-content:space-between;gap:1rem;
-  padding:1rem 1.25rem;border-radius:16px;cursor:pointer;
-  border:1px solid var(--border);background:var(--bg-card);
+  padding:1.15rem 1.35rem;border-radius:18px;cursor:pointer;
+  border:1px solid var(--border);background:linear-gradient(145deg,#141b2b,#0c101a);
   text-align:left;color:var(--text);font-family:inherit;
-  transition:transform .2s,border-color .2s,box-shadow .2s;
+  transition:transform .24s ease,border-color .24s ease,box-shadow .24s ease;
 }
 .mission-banner::before{
-  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
-  transition:opacity .2s;
+  content:"";position:absolute;inset:0;pointer-events:none;transition:opacity .25s;opacity:.9;
 }
-.mission-banner.weekly::before{background:linear-gradient(120deg,var(--amber),transparent 65%)}
-.mission-banner.monthly::before{background:linear-gradient(120deg,var(--pink),var(--purple) 55%,transparent 85%)}
-.mission-banner:hover{transform:translateY(-3px)}
+.mission-banner::after{
+  content:"";position:absolute;top:0;left:0;width:42%;height:100%;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.07),transparent);
+  transform:translateX(-140%) skewX(-18deg);pointer-events:none;
+}
+.mission-banner:hover::after{animation:shineSweep .85s ease}
+.mission-banner.weekly{
+  border-color:rgba(245,158,11,.4);
+  box-shadow:0 8px 30px rgba(245,158,11,.10), inset 0 1px 0 rgba(252,211,77,.15);
+}
+.mission-banner.weekly::before{
+  background:radial-gradient(circle at 12% 20%,rgba(245,158,11,.24),transparent 55%),
+             radial-gradient(circle at 92% 85%,rgba(251,191,36,.12),transparent 50%);
+}
+.mission-banner.monthly{
+  border-color:rgba(236,72,153,.42);
+  box-shadow:0 8px 30px rgba(236,72,153,.11), inset 0 1px 0 rgba(249,168,212,.15);
+}
+.mission-banner.monthly::before{
+  background:radial-gradient(circle at 12% 20%,rgba(236,72,153,.24),transparent 55%),
+             radial-gradient(circle at 92% 85%,rgba(168,85,247,.16),transparent 55%);
+}
+.mission-banner:hover{transform:translateY(-4px)}
 .mission-banner.weekly:hover,.mission-banner.weekly.active{
-  border-color:rgba(245,158,11,.65);box-shadow:0 8px 26px rgba(245,158,11,.16)
+  border-color:rgba(251,191,36,.85);
+  box-shadow:0 12px 36px rgba(245,158,11,.24);
 }
 .mission-banner.monthly:hover,.mission-banner.monthly.active{
-  border-color:rgba(236,72,153,.65);box-shadow:0 8px 26px rgba(236,72,153,.16)
+  border-color:rgba(244,114,182,.85);
+  box-shadow:0 12px 36px rgba(236,72,153,.24);
 }
-.mission-banner.active::before{opacity:.24}
-.mb-left{display:flex;align-items:center;gap:.9rem;min-width:0;position:relative;z-index:1}
+.mb-left{display:flex;align-items:center;gap:1rem;min-width:0;position:relative;z-index:1}
 .mb-icon{
-  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  width:54px;height:54px;border-radius:15px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+  position:relative;
 }
-.mission-banner.weekly .mb-icon{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
-.mission-banner.monthly .mb-icon{background:rgba(236,72,153,.18);color:#f472b6;border:1px solid rgba(236,72,153,.35)}
-.mb-icon svg{width:22px;height:22px}
-.mb-title{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
-.mb-sub{font-size:.82rem;color:var(--text-2);margin-top:.1rem}
+.mission-banner.weekly .mb-icon{
+  background:linear-gradient(135deg,rgba(245,158,11,.28),rgba(217,119,6,.12));
+  color:#fde047;border:1px solid rgba(251,191,36,.48);
+  box-shadow:0 0 20px rgba(245,158,11,.22);
+}
+.mission-banner.monthly .mb-icon{
+  background:linear-gradient(135deg,rgba(236,72,153,.28),rgba(168,85,247,.15));
+  color:#f9a8d4;border:1px solid rgba(244,114,182,.48);
+  box-shadow:0 0 20px rgba(236,72,153,.22);
+}
+.mb-icon svg{width:30px;height:30px}
+.mb-title{font-weight:800;font-size:1.08rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.mb-sub{font-size:.83rem;color:var(--text-2);margin-top:.18rem;display:flex;align-items:center;gap:.45rem}
+.live-dot{width:7px;height:7px;border-radius:50%;background:var(--green);display:inline-block;animation:pulseDot 1.6s infinite}
 .mb-pill{
-  font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.4px
+  font-size:.69rem;font-weight:800;padding:.14rem .55rem;border-radius:999px;text-transform:uppercase;letter-spacing:.45px
 }
-.mission-banner.weekly .mb-pill{background:rgba(245,158,11,.2);color:#fcd34d}
-.mission-banner.monthly .mb-pill{background:rgba(236,72,153,.2);color:#f9a8d4}
+.mission-banner.weekly .mb-pill{background:rgba(245,158,11,.22);color:#fde68a;border:1px solid rgba(245,158,11,.35)}
+.mission-banner.monthly .mb-pill{background:rgba(236,72,153,.22);color:#fbcfe8;border:1px solid rgba(236,72,153,.35)}
 .mb-timer{
   position:relative;z-index:1;text-align:right;flex-shrink:0;
-  background:rgba(7,9,15,.55);border:1px solid rgba(255,255,255,.08);
-  padding:.4rem .75rem;border-radius:10px;
+  background:rgba(7,9,15,.72);border:1px solid rgba(255,255,255,.11);
+  padding:.55rem .9rem;border-radius:12px;min-width:138px;
 }
-.mb-timer .t-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2)}
-.mb-timer .t-val{font-size:.88rem;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
-.mission-banner.weekly .t-val{color:#fcd34d}
-.mission-banner.monthly .t-val{color:#f9a8d4}
+.mb-timer .t-lbl{font-size:.66rem;text-transform:uppercase;letter-spacing:.65px;color:var(--text-2)}
+.mb-timer .t-val{font-size:.96rem;font-weight:900;font-variant-numeric:tabular-nums;margin-top:.08rem}
+.mission-banner.weekly .t-val{color:#fde047;text-shadow:0 0 12px rgba(245,158,11,.35)}
+.mission-banner.monthly .t-val{color:#f9a8d4;text-shadow:0 0 12px rgba(236,72,153,.35)}
+.mission-banner{flex-direction:column;align-items:stretch;gap:.85rem;padding:1.15rem 1.35rem 1rem}
+.mb-top{display:flex;align-items:center;justify-content:space-between;gap:.9rem;position:relative;z-index:1}
+.mb-bg-thumb{position:absolute;inset:0;background-size:cover;background-position:center;opacity:.14;filter:blur(2px) saturate(1.25);pointer-events:none;transition:opacity .25s,transform .35s}
+.mission-banner:hover .mb-bg-thumb{opacity:.22;transform:scale(1.04)}
+.mb-preview{
+  position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;
+  background:rgba(7,9,15,.64);border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:.6rem .85rem;
+}
+.mb-lvl{display:flex;align-items:center;gap:.5rem;min-width:0;font-weight:800;font-size:.94rem}
+.mb-lvl-name{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:210px}
+.mb-reward{font-size:.78rem;font-weight:800;padding:.18rem .55rem;border-radius:8px;white-space:nowrap}
+.mission-banner.weekly .mb-reward{background:rgba(245,158,11,.2);color:#fde047;border:1px solid rgba(245,158,11,.35)}
+.mission-banner.monthly .mb-reward{background:rgba(236,72,153,.2);color:#f9a8d4;border:1px solid rgba(236,72,153,.35)}
+.mb-cta{font-size:.78rem;font-weight:700;color:var(--text-2);margin-left:auto}
+.mission-banner:hover .mb-cta{color:#fff}
+.mb-progress{position:relative;z-index:1;height:4px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
+.mb-progress-bar{height:100%;border-radius:999px;transition:width .6s ease}
+.mission-banner.weekly .mb-progress-bar{background:linear-gradient(90deg,#f59e0b,#fde047)}
+.mission-banner.monthly .mb-progress-bar{background:linear-gradient(90deg,#ec4899,#a855f7)}
 
 /* ===== Estructura ===== */
 main{max-width:1120px;margin:0 auto;padding:2rem 1.5rem 4rem}
@@ -309,6 +363,84 @@ main{max-width:1120px;margin:0 auto;padding:2rem 1.5rem 4rem}
 .m-badge.w{background:rgba(245,158,11,.15);color:#fcd34d}
 .m-badge.m{background:rgba(236,72,153,.15);color:#f9a8d4}
 
+/* ===== Podio Top 1-2-3 Escalonado ===== */
+.podium-wrap{
+  display:grid;
+  grid-template-columns:1fr 1.12fr 1fr;
+  align-items:end;
+  gap:1rem;
+  margin:1.8rem 0 2rem;
+  padding-top:1.4rem;
+}
+.podium-card{
+  position:relative;overflow:hidden;cursor:pointer;
+  background:linear-gradient(180deg,var(--bg-card-2),var(--bg-card));
+  border:1px solid var(--border);border-radius:20px;
+  padding:1.5rem 1.1rem 1.35rem;text-align:center;
+  transition:transform .25s ease,box-shadow .25s ease,border-color .25s ease;
+  animation:podiumRise .55s ease both;
+}
+.podium-card:hover{transform:translateY(-6px)}
+.podium-card.p-1{
+  order:2;min-height:310px;padding-top:2rem;
+  border-color:rgba(250,204,21,.55);
+  background:radial-gradient(circle at 50% 0%,rgba(250,204,21,.18),transparent 60%),linear-gradient(180deg,#1c2130,#111622);
+  box-shadow:0 16px 42px rgba(234,179,8,.18), inset 0 1px 0 rgba(254,240,138,.25);
+  animation-delay:.05s;
+}
+.podium-card.p-1:hover{box-shadow:0 22px 52px rgba(234,179,8,.3)}
+.podium-card.p-2{
+  order:1;min-height:265px;
+  border-color:rgba(203,213,225,.42);
+  background:radial-gradient(circle at 50% 0%,rgba(203,213,225,.14),transparent 60%),linear-gradient(180deg,#181e2c,#101520);
+  box-shadow:0 12px 32px rgba(148,163,184,.12);
+  animation-delay:.15s;
+}
+.podium-card.p-2:hover{box-shadow:0 18px 40px rgba(203,213,225,.22)}
+.podium-card.p-3{
+  order:3;min-height:240px;
+  border-color:rgba(217,119,6,.45);
+  background:radial-gradient(circle at 50% 0%,rgba(217,119,6,.15),transparent 60%),linear-gradient(180deg,#191d29,#10141e);
+  box-shadow:0 12px 32px rgba(180,83,9,.14);
+  animation-delay:.25s;
+}
+.podium-card.p-3:hover{box-shadow:0 18px 40px rgba(217,119,6,.24)}
+.podium-crown{
+  width:34px;height:34px;margin:0 auto .35rem;color:#facc15;
+  filter:drop-shadow(0 0 10px rgba(250,204,21,.55));
+  animation:floatCrown 2.4s ease-in-out infinite;
+}
+.podium-pos{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.76rem;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  padding:.2rem .7rem;border-radius:999px;margin-bottom:.75rem;
+}
+.p-1 .podium-pos{background:rgba(250,204,21,.2);color:#fde047;border:1px solid rgba(250,204,21,.45)}
+.p-2 .podium-pos{background:rgba(203,213,225,.18);color:#e2e8f0;border:1px solid rgba(203,213,225,.4)}
+.p-3 .podium-pos{background:rgba(217,119,6,.2);color:#fdba74;border:1px solid rgba(217,119,6,.45)}
+.podium-avatar{
+  width:82px;height:82px;border-radius:50%;object-fit:cover;display:block;margin:0 auto .75rem;
+  background:var(--bg-card-2);border:3px solid var(--border);
+}
+.p-1 .podium-avatar{width:96px;height:96px;border-color:#facc15;box-shadow:0 0 26px rgba(250,204,21,.35)}
+.p-2 .podium-avatar{border-color:#cbd5e1;box-shadow:0 0 18px rgba(203,213,225,.25)}
+.p-3 .podium-avatar{border-color:#d97706;box-shadow:0 0 18px rgba(217,119,6,.25)}
+.podium-name{font-size:1.15rem;font-weight:800;margin-bottom:.2rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.p-1 .podium-name{font-size:1.28rem}
+.podium-pts{font-size:1.2rem;font-weight:900;color:var(--purple);margin-bottom:.4rem}
+.p-1 .podium-pts{color:#fde047;font-size:1.35rem}
+.podium-hardest{font-size:.82rem;color:var(--text-2);margin-bottom:.65rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.podium-badges{display:flex;justify-content:center;gap:.35rem;flex-wrap:wrap}
+.rank-rest-title{font-size:.85rem;text-transform:uppercase;letter-spacing:.7px;color:var(--text-2);font-weight:700;margin:0 0 .7rem .2rem}
+.rank-card-anim{animation:podiumRise .4s ease both}
+
+@media (max-width:760px){
+  .podium-wrap{grid-template-columns:1fr;padding-top:.4rem}
+  .podium-card.p-1{order:1;min-height:0}
+  .podium-card.p-2{order:2;min-height:0}
+  .podium-card.p-3{order:3;min-height:0}
+}
+
 /* ===== Dificultad estilo Geometry Dash (caritas) ===== */
 .diff-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;padding:.18rem .6rem .18rem .35rem;border-radius:999px;vertical-align:middle;white-space:nowrap}
 .diff-chip svg{width:18px;height:18px;display:block}
@@ -453,35 +585,54 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
 <!-- ===== Barra separada y llamativa de Misiones ===== -->
 <div class="missions-dock" aria-label="Misiones activas">
   <button class="mission-banner weekly" data-page="weekly">
-    <div class="mb-left">
-      <div class="mb-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+    <div class="mb-bg-thumb" id="weeklyDockBg"></div>
+    <div class="mb-top">
+      <div class="mb-left">
+        <div class="mb-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M5 17h14l-1.5-8.5-3.5 3-2-5.5-2 5.5-3.5-3L5 17Z" fill="rgba(253,224,71,.2)"/>
+            <path d="M5 20h14"/>
+            <circle cx="12" cy="4" r="1.2" fill="currentColor" stroke="none"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mb-title">Misiones Semanales <span class="mb-pill">Easy – Medium Demon</span></div>
+          <div class="mb-sub"><span class="live-dot"></span><span id="weeklyDockSub">Cargando...</span></div>
+        </div>
       </div>
-      <div>
-        <div class="mb-title">Misiones Semanales <span class="mb-pill">Easy – Medium Demon</span></div>
-        <div class="mb-sub" id="weeklyDockSub">Cargando misiones activas...</div>
+      <div class="mb-timer">
+        <div class="t-lbl">Tiempo restante</div>
+        <div class="t-val" id="weeklyDockTimer">--d --h --m</div>
       </div>
     </div>
-    <div class="mb-timer">
-      <div class="t-lbl">Tiempo restante</div>
-      <div class="t-val" id="weeklyDockTimer">--d --h --m</div>
-    </div>
+    <div class="mb-preview" id="weeklyDockPreview"></div>
+    <div class="mb-progress"><div class="mb-progress-bar" id="weeklyDockBar" style="width:100%"></div></div>
   </button>
 
   <button class="mission-banner monthly" data-page="monthly">
-    <div class="mb-left">
-      <div class="mb-icon">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.9-5 4.8 1.2 6.8L12 17.5 6 20.8l1.2-6.8-5-4.8 6.9-.9L12 2Z"/></svg>
+    <div class="mb-bg-thumb" id="monthlyDockBg"></div>
+    <div class="mb-top">
+      <div class="mb-left">
+        <div class="mb-icon">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M6 7 3.5 3.5 8 5.5M18 7l2.5-3.5L16 5.5"/>
+            <circle cx="12" cy="12.5" r="7" fill="rgba(244,114,182,.2)"/>
+            <path d="m8.8 10.5 2.4 1.3-2.4 1.3v-2.6ZM15.2 10.5l-2.4 1.3 2.4 1.3v-2.6Z" fill="currentColor" stroke="none"/>
+            <path d="M9 15.6c1 .8 5 .8 6 0"/>
+          </svg>
+        </div>
+        <div>
+          <div class="mb-title">Misiones Mensuales <span class="mb-pill">Hard – Extreme</span></div>
+          <div class="mb-sub"><span class="live-dot"></span><span id="monthlyDockSub">Cargando...</span></div>
+        </div>
       </div>
-      <div>
-        <div class="mb-title">Misiones Mensuales <span class="mb-pill">Hard – Extreme</span></div>
-        <div class="mb-sub" id="monthlyDockSub">Cargando misiones activas...</div>
+      <div class="mb-timer">
+        <div class="t-lbl">Tiempo restante</div>
+        <div class="t-val" id="monthlyDockTimer">--d --h --m</div>
       </div>
     </div>
-    <div class="mb-timer">
-      <div class="t-lbl">Tiempo restante</div>
-      <div class="t-val" id="monthlyDockTimer">--d --h --m</div>
-    </div>
+    <div class="mb-preview" id="monthlyDockPreview"></div>
+    <div class="mb-progress"><div class="mb-progress-bar" id="monthlyDockBar" style="width:100%"></div></div>
   </button>
 </div>
 
@@ -1392,24 +1543,48 @@ function renderMissionSection(kind){
   }
 }
 
+function fillDockCard(kind, activeList, defaultDays, now){
+  const subEl = document.getElementById(kind + "DockSub");
+  const timerEl = document.getElementById(kind + "DockTimer");
+  const prevEl = document.getElementById(kind + "DockPreview");
+  const barEl = document.getElementById(kind + "DockBar");
+  const bgEl = document.getElementById(kind + "DockBg");
+
+  if (!activeList.length){
+    subEl.textContent = "Sin misiones activas";
+    timerEl.textContent = "Sin ciclo";
+    prevEl.innerHTML = `<span class="mb-lvl" style="color:var(--text-2);font-weight:600">Pronto habrá nuevas misiones</span><span class="mb-cta">Abrir →</span>`;
+    barEl.style.width = "0%";
+    bgEl.style.backgroundImage = "";
+    return;
+  }
+
+  const first = activeList[0];
+  const endMs = missionEndMs(first, defaultDays);
+  const totalMs = Number(first.days || defaultDays) * 86400000;
+  const rem = Math.max(0, endMs - now);
+  const pct = Math.max(0, Math.min(100, (rem / totalMs) * 100));
+
+  subEl.textContent = `${activeList.length} ${activeList.length === 1 ? "misión activa" : "misiones activas"} · ${(first.records || []).length} récords`;
+  timerEl.textContent = formatRemaining(rem);
+  barEl.style.width = pct.toFixed(1) + "%";
+  bgEl.style.backgroundImage = first.thumbnail ? `url("${encodeURI(first.thumbnail)}")` : "";
+  prevEl.innerHTML = `
+    <div class="mb-lvl">
+      ${diffChip(first, 16)}
+      <span class="mb-lvl-name">${escapeHtml(first.name)}</span>
+    </div>
+    <span class="mb-reward">+${Number(first.points || 0).toFixed(0)} pts</span>
+    <span class="mb-cta">Ver misión →</span>`;
+}
+
 function updateMissionTimers(){
   const now = Date.now();
   const activeWeekly = weeklyMissionsData.filter(m => missionEndMs(m, 7) > now);
   const activeMonthly = monthlyMissionsData.filter(m => missionEndMs(m, 30) > now);
 
-  document.getElementById("weeklyDockSub").textContent = activeWeekly.length
-    ? `${activeWeekly.length} ${activeWeekly.length === 1 ? "nivel activo" : "niveles activos"} · Clic para ver`
-    : "Sin misiones activas";
-  document.getElementById("monthlyDockSub").textContent = activeMonthly.length
-    ? `${activeMonthly.length} ${activeMonthly.length === 1 ? "nivel activo" : "niveles activos"} · Clic para ver`
-    : "Sin misiones activas";
-
-  document.getElementById("weeklyDockTimer").textContent = activeWeekly.length
-    ? formatRemaining(Math.min(...activeWeekly.map(m => missionEndMs(m, 7))) - now)
-    : "Sin ciclo";
-  document.getElementById("monthlyDockTimer").textContent = activeMonthly.length
-    ? formatRemaining(Math.min(...activeMonthly.map(m => missionEndMs(m, 30))) - now)
-    : "Sin ciclo";
+  fillDockCard("weekly", activeWeekly, 7, now);
+  fillDockCard("monthly", activeMonthly, 30, now);
 
   let expiredFound = false;
   document.querySelectorAll("[data-end]").forEach(el => {
@@ -1531,46 +1706,84 @@ document.getElementById("backBtn").addEventListener("click", () => {
 });
 
 /* ================= RANKING ================= */
+const CROWN_SVG = `<svg class="podium-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2Zm0-2 2-9 4.5 4L12 4l2.5 7L19 7l2 9H3Z"/></svg>`;
+
 function renderPlayers(){
   const box = document.getElementById("playersContainer");
   box.innerHTML = "";
-  sortedPlayers().forEach((p, i) => {
-    const card = document.createElement("div");
-    card.className = "card clickable";
-    const avatarSrc = p.avatar || DEFAULT_AVATAR;
-    const medalHtml = i === 0
-      ? `<div class="medal m-gold" title="Medalla de oro">${TROPHY_SVG}</div>`
-      : i === 1
-        ? `<div class="medal m-silver" title="Medalla de plata">${TROPHY_SVG}</div>`
-        : i === 2
-          ? `<div class="medal m-bronze" title="Medalla de bronce">${TROPHY_SVG}</div>`
-          : `<div class="rank-plain">#${i + 1}</div>`;
-    card.innerHTML = `
-      ${medalHtml}
-      <img class="avatar-sm" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
-           onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
-      <div class="card-body">
-        <div class="card-title">
-          ${p.flag} ${escapeHtml(p.name)}
-          <span class="mission-mini-badges">
-            <span class="m-badge w">Semanales: ${p.weeklyCleared.length}</span>
-            <span class="m-badge m">Mensuales: ${p.monthlyCleared.length}</span>
-          </span>
-        </div>
-        <div class="card-meta">
-          <span class="pts">${p.points.toLocaleString()} pts</span> · Nivel más difícil: ${escapeHtml(p.hardest || "—")}
-        </div>
-        ${p.hardestChallenge ? `<div class="card-meta">Reto más difícil: ${escapeHtml(p.hardestChallenge)}</div>` : ""}
-        <div class="card-meta">
-          Lista: <span class="pts">${(p.listPoints || 0).toLocaleString()}</span> ·
-          Retos: <span class="pts">${(p.challengePoints || 0).toLocaleString()}</span> ·
-          Misiones: <span class="pts">${(p.missionPoints || 0).toLocaleString()}</span> ·
-          Niveles: ${p.levelsCleared.length} · Retos: ${p.challengesCleared.length}
-        </div>
-      </div>`;
-    card.addEventListener("click", () => renderPlayer(i));
-    box.appendChild(card);
-  });
+  const list = sortedPlayers();
+  if (!list.length){
+    box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin jugadores</div><div class="card-meta">Agrega niveles o récords para ver el ranking.</div></div></div>`;
+    return;
+  }
+
+  const top3 = list.slice(0, 3);
+  if (top3.length){
+    const podium = document.createElement("div");
+    podium.className = "podium-wrap";
+    top3.forEach((p, i) => {
+      const card = document.createElement("div");
+      card.className = `podium-card p-${i + 1}`;
+      const avatarSrc = p.avatar || DEFAULT_AVATAR;
+      const posLabel = i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce";
+      card.innerHTML = `
+        ${i === 0 ? CROWN_SVG : ""}
+        <div class="podium-pos">${posLabel}</div>
+        <img class="podium-avatar" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
+             onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+        <div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div>
+        <div class="podium-pts">${p.points.toLocaleString()} pts</div>
+        <div class="podium-hardest">Hardest: ${escapeHtml(p.hardest || "—")}</div>
+        <div class="podium-badges">
+          <span class="m-badge w">Sem: ${p.weeklyCleared.length}</span>
+          <span class="m-badge m">Men: ${p.monthlyCleared.length}</span>
+        </div>`;
+      card.addEventListener("click", () => renderPlayer(i));
+      podium.appendChild(card);
+    });
+    box.appendChild(podium);
+  }
+
+  const rest = list.slice(3);
+  if (rest.length){
+    const restTitle = document.createElement("div");
+    restTitle.className = "rank-rest-title";
+    restTitle.textContent = "Clasificación general";
+    box.appendChild(restTitle);
+
+    rest.forEach((p, idx) => {
+      const i = idx + 3;
+      const card = document.createElement("div");
+      card.className = "card clickable rank-card-anim";
+      card.style.animationDelay = `${Math.min(idx * 0.05, 0.4)}s`;
+      const avatarSrc = p.avatar || DEFAULT_AVATAR;
+      card.innerHTML = `
+        <div class="rank-plain">#${i + 1}</div>
+        <img class="avatar-sm" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
+             onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+        <div class="card-body">
+          <div class="card-title">
+            ${p.flag} ${escapeHtml(p.name)}
+            <span class="mission-mini-badges">
+              <span class="m-badge w">Semanales: ${p.weeklyCleared.length}</span>
+              <span class="m-badge m">Mensuales: ${p.monthlyCleared.length}</span>
+            </span>
+          </div>
+          <div class="card-meta">
+            <span class="pts">${p.points.toLocaleString()} pts</span> · Nivel más difícil: ${escapeHtml(p.hardest || "—")}
+          </div>
+          ${p.hardestChallenge ? `<div class="card-meta">Reto más difícil: ${escapeHtml(p.hardestChallenge)}</div>` : ""}
+          <div class="card-meta">
+            Lista: <span class="pts">${(p.listPoints || 0).toLocaleString()}</span> ·
+            Retos: <span class="pts">${(p.challengePoints || 0).toLocaleString()}</span> ·
+            Misiones: <span class="pts">${(p.missionPoints || 0).toLocaleString()}</span> ·
+            Niveles: ${p.levelsCleared.length} · Retos: ${p.challengesCleared.length}
+          </div>
+        </div>`;
+      card.addEventListener("click", () => renderPlayer(i));
+      box.appendChild(card);
+    });
+  }
 }
 
 /* ================= PERFIL DE JUGADOR ================= */
