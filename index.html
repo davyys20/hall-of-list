@@ -4,120 +4,310 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hall of List — HAL</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%233b82f6'/%3E%3Cpath d='M7 10h10v4H7z' fill='white'/%3E%3Ccircle cx='9' cy='12' r='1.1' fill='%233b82f6'/%3E%3Ccircle cx='15' cy='12' r='1.1' fill='%233b82f6'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%2338bdf8'/%3E%3Cpath d='M7 10h10v4H7z' fill='white'/%3E%3Ccircle cx='9' cy='12' r='1.1' fill='%2338bdf8'/%3E%3Ccircle cx='15' cy='12' r='1.1' fill='%2338bdf8'/%3E%3C/svg%3E">
 <style>
 :root{
-  --bg-dark:#0f1115; --bg-card:#1a1d23; --bg-card-2:#242830; --border:#2e323b;
-  --blue:#3b82f6; --blue-soft:#60a5fa; --green:#22c55e; --purple:#8b5cf6;
-  --text:#ffffff; --text-2:#9ca3af;
+  --bg-dark:#07090f;
+  --bg-surface:#0d111a;
+  --bg-card:#131926;
+  --bg-card-2:#192132;
+  --border:#232d42;
+  --border-glow:rgba(56,189,248,.35);
+  --blue:#38bdf8;
+  --blue-deep:#2563eb;
+  --blue-soft:#7dd3fc;
+  --green:#22c55e;
+  --purple:#a855f7;
+  --red:#ef4444;
+  --amber:#f59e0b;
+  --pink:#ec4899;
+  --text:#f8fafc;
+  --text-2:#94a3b8;
 }
 *{margin:0;padding:0;box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{background:var(--bg-dark);color:var(--text);min-height:100vh;font-family:'Segoe UI',system-ui,-apple-system,sans-serif;line-height:1.6}
+body{
+  background:
+    radial-gradient(1000px 520px at 10% -10%, rgba(56,189,248,.12), transparent 60%),
+    radial-gradient(900px 500px at 95% 0%, rgba(168,85,247,.10), transparent 55%),
+    var(--bg-dark);
+  color:var(--text);
+  min-height:100vh;
+  font-family:'Segoe UI',system-ui,-apple-system,sans-serif;
+  line-height:1.6;
+}
 a{color:inherit}
 .hidden{display:none!important}
 
 /* ===== Barra superior ===== */
-.navbar{position:sticky;top:0;z-index:100;background:rgba(26,29,35,.96);border-bottom:1px solid var(--border);padding:.8rem 2rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
-.logo-btn{display:flex;align-items:center;gap:.55rem;background:none;border:none;color:var(--text);cursor:pointer;font-size:1.2rem;font-weight:700}
-.logo-btn svg{width:26px;height:26px}
-.logo-btn span{color:var(--blue)}
-.nav-links{display:flex;gap:1.6rem;align-items:center;flex-wrap:wrap}
-.nav-link{background:none;border:none;border-bottom:2px solid transparent;color:var(--text-2);font-size:.98rem;font-weight:500;cursor:pointer;padding:.4rem 0;text-decoration:none;transition:color .2s,border-color .2s;font-family:inherit}
-.nav-link:hover{color:var(--text)}
-.nav-link.active{color:var(--text);border-bottom-color:var(--blue)}
+.navbar{
+  position:sticky;top:0;z-index:100;
+  background:rgba(13,17,26,.88);
+  backdrop-filter:blur(14px);
+  -webkit-backdrop-filter:blur(14px);
+  border-bottom:1px solid var(--border);
+  padding:.85rem 2rem;
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;
+}
+.logo-btn{
+  display:flex;align-items:center;gap:.6rem;background:none;border:none;
+  color:var(--text);cursor:pointer;font-size:1.25rem;font-weight:800;letter-spacing:-.2px
+}
+.logo-btn svg{width:28px;height:28px;color:var(--blue);filter:drop-shadow(0 0 8px rgba(56,189,248,.45))}
+.logo-btn span{
+  background:linear-gradient(90deg,var(--blue),var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.nav-links{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.nav-link{
+  background:transparent;border:1px solid transparent;border-radius:10px;
+  color:var(--text-2);font-size:.93rem;font-weight:600;cursor:pointer;
+  padding:.48rem .9rem;text-decoration:none;transition:all .2s;font-family:inherit
+}
+.nav-link:hover{color:var(--text);background:rgba(255,255,255,.04)}
+.nav-link.active{
+  color:var(--text);
+  background:rgba(56,189,248,.12);
+  border-color:rgba(56,189,248,.35);
+  box-shadow:0 0 14px rgba(56,189,248,.12)
+}
+.nav-link[data-page="challenges"].active{
+  background:rgba(34,197,94,.12);border-color:rgba(34,197,94,.35);color:#86efac
+}
+.nav-link[data-page="impossible"].active{
+  background:rgba(239,68,68,.12);border-color:rgba(239,68,68,.38);color:#fca5a5
+}
+.nav-link[data-discord]{
+  background:linear-gradient(135deg,var(--blue-deep),var(--purple));
+  color:#fff;margin-left:.3rem;box-shadow:0 4px 14px rgba(37,99,235,.3)
+}
+.nav-link[data-discord]:hover{transform:translateY(-1px);filter:brightness(1.08)}
+
+/* ===== Barra destacada de Misiones (separada arriba) ===== */
+.missions-dock{
+  max-width:1120px;margin:1.25rem auto 0;padding:0 1.5rem;
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;
+}
+.mission-banner{
+  position:relative;overflow:hidden;
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;
+  padding:1rem 1.25rem;border-radius:16px;cursor:pointer;
+  border:1px solid var(--border);background:var(--bg-card);
+  text-align:left;color:var(--text);font-family:inherit;
+  transition:transform .2s,border-color .2s,box-shadow .2s;
+}
+.mission-banner::before{
+  content:"";position:absolute;inset:0;opacity:.14;pointer-events:none;
+  transition:opacity .2s;
+}
+.mission-banner.weekly::before{background:linear-gradient(120deg,var(--amber),transparent 65%)}
+.mission-banner.monthly::before{background:linear-gradient(120deg,var(--pink),var(--purple) 55%,transparent 85%)}
+.mission-banner:hover{transform:translateY(-3px)}
+.mission-banner.weekly:hover,.mission-banner.weekly.active{
+  border-color:rgba(245,158,11,.65);box-shadow:0 8px 26px rgba(245,158,11,.16)
+}
+.mission-banner.monthly:hover,.mission-banner.monthly.active{
+  border-color:rgba(236,72,153,.65);box-shadow:0 8px 26px rgba(236,72,153,.16)
+}
+.mission-banner.active::before{opacity:.24}
+.mb-left{display:flex;align-items:center;gap:.9rem;min-width:0;position:relative;z-index:1}
+.mb-icon{
+  width:44px;height:44px;border-radius:12px;display:flex;align-items:center;justify-content:center;flex-shrink:0;
+}
+.mission-banner.weekly .mb-icon{background:rgba(245,158,11,.18);color:#fbbf24;border:1px solid rgba(245,158,11,.35)}
+.mission-banner.monthly .mb-icon{background:rgba(236,72,153,.18);color:#f472b6;border:1px solid rgba(236,72,153,.35)}
+.mb-icon svg{width:22px;height:22px}
+.mb-title{font-weight:800;font-size:1.02rem;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
+.mb-sub{font-size:.82rem;color:var(--text-2);margin-top:.1rem}
+.mb-pill{
+  font-size:.7rem;font-weight:700;padding:.12rem .5rem;border-radius:999px;text-transform:uppercase;letter-spacing:.4px
+}
+.mission-banner.weekly .mb-pill{background:rgba(245,158,11,.2);color:#fcd34d}
+.mission-banner.monthly .mb-pill{background:rgba(236,72,153,.2);color:#f9a8d4}
+.mb-timer{
+  position:relative;z-index:1;text-align:right;flex-shrink:0;
+  background:rgba(7,9,15,.55);border:1px solid rgba(255,255,255,.08);
+  padding:.4rem .75rem;border-radius:10px;
+}
+.mb-timer .t-lbl{font-size:.68rem;text-transform:uppercase;letter-spacing:.6px;color:var(--text-2)}
+.mb-timer .t-val{font-size:.88rem;font-weight:800;font-variant-numeric:tabular-nums;color:#fff}
+.mission-banner.weekly .t-val{color:#fcd34d}
+.mission-banner.monthly .t-val{color:#f9a8d4}
 
 /* ===== Estructura ===== */
-main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
+main{max-width:1120px;margin:0 auto;padding:2rem 1.5rem 4rem}
 .section-head{text-align:center;margin-bottom:1.8rem}
-.section-head h2{color:var(--blue);font-size:1.8rem;margin-bottom:.35rem}
-.section-head p{color:var(--text-2);font-size:.98rem}
+.section-head h2{
+  font-size:2rem;font-weight:800;margin-bottom:.35rem;
+  background:linear-gradient(90deg,#fff,var(--blue-soft));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.section-head.challenge-head h2{background:linear-gradient(90deg,#fff,#4ade80);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head.impossible-head h2{background:linear-gradient(90deg,#fca5a5,#ef4444);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head.weekly-head h2{background:linear-gradient(90deg,#fde68a,#f59e0b);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head.monthly-head h2{background:linear-gradient(90deg,#fbcfe8,#ec4899,#a855f7);-webkit-background-clip:text;background-clip:text;color:transparent}
+.section-head p{color:var(--text-2);font-size:.98rem;max-width:660px;margin:0 auto}
 
 /* ===== Inicio ===== */
-.hero{text-align:center;padding:2.2rem 0 1.4rem}
-.hero h1{font-size:2.6rem;color:var(--blue);letter-spacing:.5px}
-.hero .sub{color:var(--text-2);font-size:1.1rem;margin-top:.5rem}
-.about{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2.2rem;margin-top:1.8rem}
-.about h2{color:var(--blue);text-align:center;margin-bottom:1.2rem;font-size:1.5rem}
-.about p{color:var(--text-2);text-align:center;max-width:720px;margin:0 auto 1rem}
-.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:1.1rem;margin:2rem 0}
-.feature{background:rgba(59,130,246,.06);border:1px solid rgba(59,130,246,.18);border-radius:12px;padding:1.4rem 1.1rem;text-align:center;transition:transform .2s,border-color .2s}
-.feature:hover{transform:translateY(-4px);border-color:var(--blue)}
+.hero{text-align:center;padding:1.8rem 0 1.2rem}
+.hero-badge{
+  display:inline-flex;align-items:center;gap:.45rem;
+  background:rgba(56,189,248,.1);border:1px solid rgba(56,189,248,.28);
+  color:var(--blue-soft);font-size:.8rem;font-weight:700;
+  padding:.3rem .85rem;border-radius:999px;margin-bottom:.9rem;letter-spacing:.4px
+}
+.hero h1{
+  font-size:3rem;font-weight:900;letter-spacing:-.5px;
+  background:linear-gradient(135deg,#fff 20%,var(--blue) 65%,var(--purple));
+  -webkit-background-clip:text;background-clip:text;color:transparent
+}
+.hero .sub{color:var(--text-2);font-size:1.12rem;margin-top:.55rem}
+.about{
+  background:linear-gradient(180deg,var(--bg-card),rgba(19,25,38,.75));
+  border:1px solid var(--border);border-radius:20px;padding:2.2rem;margin-top:1.6rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.35)
+}
+.about h2{color:var(--blue-soft);text-align:center;margin-bottom:1rem;font-size:1.45rem;font-weight:800}
+.about p{color:var(--text-2);text-align:center;max-width:720px;margin:0 auto .9rem}
+.features{display:grid;grid-template-columns:repeat(auto-fit,minmax(215px,1fr));gap:1rem;margin:2rem 0}
+.feature{
+  background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.16);
+  border-radius:14px;padding:1.4rem 1.1rem;text-align:center;transition:transform .2s,border-color .2s,background .2s
+}
+.feature:hover{transform:translateY(-4px);border-color:var(--blue);background:rgba(56,189,248,.09)}
 .feature .ic{width:38px;height:38px;margin:0 auto .7rem;color:var(--blue)}
 .feature h3{font-size:1.02rem;margin-bottom:.4rem}
 .feature p{font-size:.88rem;color:var(--text-2);margin:0}
-.news{background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.18);border-radius:12px;padding:1.5rem;margin:1.8rem 0}
-.news h3{color:var(--green);margin-bottom:.9rem;display:flex;align-items:center;gap:.5rem;font-size:1.1rem}
-.news-item{padding:.8rem 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-2);font-size:.93rem}
+.news{
+  background:rgba(34,197,94,.05);border:1px solid rgba(34,197,94,.22);
+  border-radius:14px;padding:1.4rem 1.5rem;margin:1.8rem 0
+}
+.news h3{color:var(--green);margin-bottom:.8rem;display:flex;align-items:center;gap:.5rem;font-size:1.08rem}
+.news-item{padding:.75rem 0;border-bottom:1px solid rgba(255,255,255,.06);color:var(--text-2);font-size:.93rem}
 .news-item:last-child{border-bottom:none}
 .news-item strong{color:var(--text)}
-.hero-actions{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
-.btn{display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.9rem;border-radius:10px;font-weight:600;font-size:1rem;cursor:pointer;text-decoration:none;border:2px solid transparent;transition:transform .2s,background .2s;font-family:inherit}
-.btn-primary{background:var(--blue);color:#fff}
-.btn-primary:hover{background:#2563eb;transform:translateY(-2px)}
-.btn-ghost{background:transparent;color:var(--blue);border-color:var(--blue)}
-.btn-ghost:hover{background:rgba(59,130,246,.1);transform:translateY(-2px)}
+.hero-actions{display:flex;gap:.9rem;justify-content:center;flex-wrap:wrap;margin-top:2rem}
+.btn{
+  display:inline-flex;align-items:center;gap:.55rem;padding:.85rem 1.8rem;
+  border-radius:12px;font-weight:700;font-size:.98rem;cursor:pointer;
+  text-decoration:none;border:1px solid transparent;transition:all .2s;font-family:inherit
+}
+.btn-primary{
+  background:linear-gradient(135deg,var(--blue-deep),var(--blue));
+  color:#fff;box-shadow:0 8px 22px rgba(37,99,235,.32)
+}
+.btn-primary:hover{transform:translateY(-2px);filter:brightness(1.08)}
+.btn-ghost{background:rgba(56,189,248,.06);color:var(--blue-soft);border-color:rgba(56,189,248,.35)}
+.btn-ghost:hover{background:rgba(56,189,248,.14);transform:translateY(-2px)}
 .btn svg{width:18px;height:18px}
 
-/* ===== Lista ===== */
+/* ===== Listas y Tarjetas ===== */
 .search-bar{margin-bottom:1.4rem;position:relative}
-.search-bar svg{position:absolute;left:.95rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-2)}
-.search-bar input{width:100%;padding:.9rem 1.1rem .9rem 2.7rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;color:var(--text);font-size:1rem;font-family:inherit}
-.search-bar input:focus{outline:none;border-color:var(--blue)}
+.search-bar svg{position:absolute;left:1rem;top:50%;transform:translateY(-50%);width:18px;height:18px;color:var(--text-2)}
+.search-bar input{
+  width:100%;padding:.95rem 1.1rem .95rem 2.8rem;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:12px;
+  color:var(--text);font-size:1rem;font-family:inherit;transition:border-color .2s,box-shadow .2s
+}
+.search-bar input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px rgba(56,189,248,.12)}
 .counter{text-align:center;color:var(--text-2);font-size:.9rem;margin-bottom:1.2rem}
 .counter b{color:var(--green)}
-.cards{display:flex;flex-direction:column;gap:.75rem}
-.card{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem 1.2rem;display:flex;align-items:center;gap:1.1rem;cursor:pointer;transition:background .2s,transform .2s,border-color .2s}
-.card:hover{background:var(--bg-card-2);transform:translateY(-2px);border-color:var(--blue)}
+.cards{display:flex;flex-direction:column;gap:.8rem}
+.card{
+  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  padding:1rem 1.25rem;display:flex;align-items:center;gap:1.15rem;cursor:pointer;
+  transition:background .2s,transform .2s,border-color .2s,box-shadow .2s
+}
+.card:hover{
+  background:var(--bg-card-2);transform:translateY(-2px);
+  border-color:var(--blue);box-shadow:0 10px 28px rgba(0,0,0,.28)
+}
+.card-challenge:hover{border-color:var(--green)}
+.card-impossible:hover{border-color:var(--red)}
+.card-weekly:hover{border-color:var(--amber)}
+.card-monthly:hover{border-color:var(--pink)}
 .card-static{cursor:default}
-.card-static:hover{transform:none;background:var(--bg-card)}
-.rank{font-size:1.35rem;font-weight:800;color:var(--blue);min-width:52px;text-align:center}
-.thumb{width:130px;height:74px;border-radius:8px;overflow:hidden;flex-shrink:0;background:#000}
+.card-static:hover{transform:none;background:var(--bg-card);border-color:var(--border);box-shadow:none}
+.rank{font-size:1.35rem;font-weight:900;color:var(--blue);min-width:52px;text-align:center}
+.rank-challenge{color:var(--green)}
+.rank-impossible{color:var(--red)}
+.rank-weekly{color:var(--amber)}
+.rank-monthly{color:var(--pink)}
+.thumb{width:136px;height:76px;border-radius:10px;overflow:hidden;flex-shrink:0;background:#000;border:1px solid rgba(255,255,255,.06)}
 .thumb img{width:100%;height:100%;object-fit:cover;display:block}
 .card-body{min-width:0;flex:1}
-.card-title{font-size:1.06rem;font-weight:600;margin-bottom:.3rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.card-title{font-size:1.08rem;font-weight:700;margin-bottom:.28rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap}
 .card-meta{font-size:.88rem;color:var(--text-2)}
 .card-meta + .card-meta{margin-top:.25rem}
-.creator{color:var(--green)}
-.pts{color:var(--purple);font-weight:600}
-.badge{display:inline-block;font-size:.72rem;padding:.15rem .55rem;border-radius:999px;margin-left:.5rem}
-.badge-pass{background:rgba(139,92,246,.15);color:var(--purple)}
-.badge-free{background:rgba(34,197,94,.13);color:var(--green)}
+.creator{color:var(--green);font-weight:600}
+.pts{color:var(--purple);font-weight:700}
+.pts-amber{color:#fcd34d;font-weight:700}
+.pts-pink{color:#f9a8d4;font-weight:700}
+
+/* ===== Caja de conteo regresivo en Misiones ===== */
+.mission-countdown-box{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+  background:var(--bg-card);border:1px solid var(--border);border-radius:14px;
+  padding:1rem 1.3rem;margin-bottom:1.4rem;
+}
+.mission-countdown-box.weekly{border-color:rgba(245,158,11,.35);background:linear-gradient(90deg,rgba(245,158,11,.08),var(--bg-card))}
+.mission-countdown-box.monthly{border-color:rgba(236,72,153,.35);background:linear-gradient(90deg,rgba(236,72,153,.08),var(--bg-card))}
+.mc-info{font-size:.92rem;color:var(--text-2)}
+.mc-info strong{color:var(--text)}
+.mc-clock{
+  font-size:1.05rem;font-weight:800;font-variant-numeric:tabular-nums;
+  padding:.45rem .9rem;border-radius:10px;background:rgba(7,9,15,.65);border:1px solid rgba(255,255,255,.1)
+}
+.mission-countdown-box.weekly .mc-clock{color:#fcd34d}
+.mission-countdown-box.monthly .mc-clock{color:#f9a8d4}
+.timer-inline{
+  display:inline-flex;align-items:center;gap:.35rem;
+  font-size:.76rem;font-weight:700;padding:.18rem .6rem;border-radius:999px;
+  font-variant-numeric:tabular-nums
+}
+.timer-inline.weekly{background:rgba(245,158,11,.15);color:#fcd34d;border:1px solid rgba(245,158,11,.3)}
+.timer-inline.monthly{background:rgba(236,72,153,.15);color:#f9a8d4;border:1px solid rgba(236,72,153,.3)}
 
 /* ===== Detalle ===== */
-.back-btn{background:none;border:none;color:var(--blue);font-size:.95rem;cursor:pointer;margin-bottom:1.3rem;display:inline-flex;align-items:center;gap:.4rem;font-family:inherit}
-.back-btn:hover{color:var(--blue-soft);text-decoration:underline}
-.detail{background:var(--bg-card);border:1px solid var(--border);border-radius:16px;padding:2rem}
-.video-box{width:100%;aspect-ratio:16/9;background:#000;border-radius:10px;margin-bottom:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:var(--text-2);border:1px solid var(--border);overflow:hidden}
+.back-btn{
+  background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.25);border-radius:10px;
+  color:var(--blue-soft);font-size:.92rem;font-weight:600;cursor:pointer;margin-bottom:1.3rem;
+  padding:.45rem .9rem;display:inline-flex;align-items:center;gap:.4rem;font-family:inherit;transition:all .2s
+}
+.back-btn:hover{background:rgba(56,189,248,.16)}
+.detail{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:2rem;box-shadow:0 16px 40px rgba(0,0,0,.3)}
+.video-box{width:100%;aspect-ratio:16/9;background:#000;border-radius:12px;margin-bottom:1.5rem;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.6rem;color:var(--text-2);border:1px solid var(--border);overflow:hidden}
 .video-box svg{width:42px;height:42px;color:var(--blue)}
 .video-box iframe{width:100%;height:100%;border:0;display:block}
 .video-link{display:inline-flex;align-items:center;gap:.4rem;margin:-.9rem 0 1.4rem;color:var(--blue-soft);font-size:.9rem;text-decoration:none}
 .video-link:hover{text-decoration:underline}
-.detail h3{color:var(--blue);font-size:1.4rem;margin-bottom:1.2rem}
-.detail-row{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 0;border-bottom:1px solid var(--border);font-size:.95rem;flex-wrap:wrap}
+.detail h3{color:var(--blue-soft);font-size:1.5rem;font-weight:800;margin-bottom:1rem}
+.detail-row{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 0;border-bottom:1px solid var(--border);font-size:.95rem;flex-wrap:wrap}
 .detail-row .k{color:var(--text-2)}
-.detail-row .v{font-weight:500;text-align:right}
-.copy-btn{background:var(--blue);color:#fff;border:none;padding:.25rem .7rem;border-radius:6px;cursor:pointer;font-size:.8rem;margin-left:.5rem;font-family:inherit}
-.copy-btn:hover{background:#2563eb}
+.detail-row .v{font-weight:600;text-align:right}
+.copy-btn{background:var(--blue-deep);color:#fff;border:none;padding:.28rem .75rem;border-radius:7px;cursor:pointer;font-size:.8rem;margin-left:.5rem;font-family:inherit;font-weight:600}
+.copy-btn:hover{background:var(--blue);color:#07090f}
 .records{margin-top:1.8rem}
-.records h4{color:var(--blue);margin-bottom:.9rem;font-size:1.1rem}
-.record{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:rgba(59,130,246,.05);border-radius:8px;margin-bottom:.5rem;font-size:.93rem}
-.record.first{background:rgba(34,197,94,.08);border:1px solid rgba(34,197,94,.25)}
-.tag-first{color:var(--green);font-weight:700;font-size:.78rem;margin-right:.5rem}
+.records h4{color:var(--blue-soft);margin-bottom:.9rem;font-size:1.1rem}
+.record{display:flex;justify-content:space-between;gap:1rem;padding:.85rem 1rem;background:rgba(56,189,248,.05);border:1px solid rgba(56,189,248,.12);border-radius:10px;margin-bottom:.5rem;font-size:.93rem}
+.record.first{background:rgba(34,197,94,.08);border-color:rgba(34,197,94,.3)}
+.tag-first{color:var(--green);font-weight:800;font-size:.76rem;margin-right:.5rem}
 
-/* ===== Ranking: avatar pequeño ===== */
-.avatar-sm{width:42px;height:42px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blue);background:var(--bg-card-2)}
-
-/* ===== Medallas del ranking ===== */
+/* ===== Ranking: avatar y medallas ===== */
+.avatar-sm{width:46px;height:46px;border-radius:50%;object-fit:cover;flex-shrink:0;border:2px solid var(--blue);background:var(--bg-card-2)}
 .medal{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;flex-shrink:0;border:2px solid transparent}
-.medal svg{width:24px;height:24px}
-.m-gold{background:radial-gradient(circle at 35% 30%,#ffe9a8,#e7b73c 55%,#9c7415);color:#4a3300;border-color:rgba(246,211,101,.55);box-shadow:0 0 14px rgba(231,183,60,.35)}
+.medal svg{width:22px;height:22px}
+.m-gold{background:radial-gradient(circle at 35% 30%,#ffe9a8,#e7b73c 55%,#9c7415);color:#4a3300;border-color:rgba(246,211,101,.55);box-shadow:0 0 16px rgba(231,183,60,.38)}
 .m-silver{background:radial-gradient(circle at 35% 30%,#f3f4f6,#b9c0ca 55%,#6f7783);color:#1f2937;border-color:rgba(203,213,225,.5);box-shadow:0 0 12px rgba(203,213,225,.25)}
 .m-bronze{background:radial-gradient(circle at 35% 30%,#f0c29a,#c98345 55%,#7c451d);color:#3d2108;border-color:rgba(224,168,120,.5);box-shadow:0 0 12px rgba(201,131,69,.25)}
-.rank-plain{font-size:1.35rem;font-weight:800;color:var(--blue);min-width:52px;text-align:center}
+.rank-plain{font-size:1.3rem;font-weight:800;color:var(--blue);min-width:44px;text-align:center}
 .profile-rank.rank-gold{color:#f6d365}
 .profile-rank.rank-silver{color:#cbd5e1}
 .profile-rank.rank-bronze{color:#d99a5b}
+.mission-mini-badges{display:inline-flex;gap:.45rem;flex-wrap:wrap;margin-left:.3rem}
+.m-badge{font-size:.74rem;font-weight:700;padding:.12rem .5rem;border-radius:999px}
+.m-badge.w{background:rgba(245,158,11,.15);color:#fcd34d}
+.m-badge.m{background:rgba(236,72,153,.15);color:#f9a8d4}
 
 /* ===== Dificultad estilo Geometry Dash (caritas) ===== */
 .diff-chip{display:inline-flex;align-items:center;gap:.35rem;font-size:.75rem;font-weight:700;padding:.18rem .6rem .18rem .35rem;border-radius:999px;vertical-align:middle;white-space:nowrap}
@@ -138,48 +328,106 @@ main{max-width:1100px;margin:0 auto;padding:2.2rem 1.5rem 4rem}
 
 /* ===== Perfil de jugador ===== */
 .profile-head{text-align:center;margin-bottom:1.4rem}
-.avatar-lg{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);margin:0 auto .9rem;display:block;background:var(--bg-card-2)}
-.profile-name{font-size:1.5rem;font-weight:700}
-.profile-rank{color:var(--blue);font-weight:600;font-size:.95rem;margin-top:.25rem}
+.avatar-lg{width:112px;height:112px;border-radius:50%;object-fit:cover;border:3px solid var(--blue);margin:0 auto .9rem;display:block;background:var(--bg-card-2);box-shadow:0 0 24px rgba(56,189,248,.22)}
+.profile-name{font-size:1.55rem;font-weight:800}
+.profile-rank{color:var(--blue);font-weight:700;font-size:.96rem;margin-top:.25rem}
 .hardest-row{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;margin:1.1rem 0 1.6rem}
-.hardest-chip{background:rgba(59,130,246,.07);border:1px solid rgba(59,130,246,.22);border-radius:12px;padding:.85rem 1.2rem;text-align:center;min-width:220px}
-.hardest-chip .lbl{font-size:.76rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.5px}
-.hardest-chip .val{font-weight:600;margin-top:.25rem}
-.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:.8rem;margin-bottom:1.8rem}
-.stat-box{background:var(--bg-card);border:1px solid var(--border);border-radius:12px;padding:1rem;text-align:center}
+.hardest-chip{background:rgba(56,189,248,.07);border:1px solid rgba(56,189,248,.24);border-radius:14px;padding:.85rem 1.2rem;text-align:center;min-width:210px}
+.hardest-chip.impossible-chip{background:rgba(239,68,68,.07);border-color:rgba(239,68,68,.26)}
+.hardest-chip .lbl{font-size:.74rem;color:var(--text-2);text-transform:uppercase;letter-spacing:.5px}
+.hardest-chip .val{font-weight:700;margin-top:.25rem}
+.stats-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:.8rem;margin-bottom:1.8rem}
+.stat-box{background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1rem;text-align:center}
 .stat-box .n{font-size:1.35rem;font-weight:800;color:var(--blue)}
 .stat-box .n.green{color:var(--green)}
 .stat-box .n.purple{color:var(--purple)}
-.stat-box .l{font-size:.82rem;color:var(--text-2);margin-top:.2rem}
+.stat-box .n.amber{color:#fcd34d}
+.stat-box .n.pink{color:#f9a8d4}
+.stat-box .l{font-size:.8rem;color:var(--text-2);margin-top:.2rem}
 .cleared-list{margin-bottom:1.6rem}
-.cleared-list h4{color:var(--blue);margin-bottom:.8rem;font-size:1.05rem}
-.cleared-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:.55rem;cursor:pointer;transition:background .2s,border-color .2s}
+.cleared-list h4{color:var(--blue-soft);margin-bottom:.8rem;font-size:1.05rem;display:flex;align-items:center;justify-content:space-between;gap:.8rem;flex-wrap:wrap}
+.cleared-item{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.85rem 1rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:12px;margin-bottom:.55rem;cursor:pointer;transition:background .2s,border-color .2s}
 .cleared-item:hover{background:var(--bg-card-2);border-color:var(--blue)}
-.cleared-item .nm{font-weight:500;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cleared-item.static-item{cursor:default}
+.cleared-item.static-item:hover{background:var(--bg-surface);border-color:var(--border)}
+.cleared-item .nm{font-weight:600;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .cleared-item .meta{font-size:.85rem;color:var(--text-2);flex-shrink:0}
-.cleared-empty{color:var(--text-2);font-size:.9rem;padding:.6rem 0}
+.cleared-empty{color:var(--text-2);font-size:.9rem;padding:.5rem 0}
+
+/* ===== Caja de Misiones dentro del Perfil ===== */
+.missions-profile-card{
+  background:var(--bg-surface);border:1px solid var(--border);border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.6rem
+}
+.missions-summary-row{
+  display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap
+}
+.missions-summary-counts{display:flex;gap:.8rem;flex-wrap:wrap;font-size:.92rem}
+.missions-summary-counts span{
+  padding:.35rem .75rem;border-radius:10px;background:var(--bg-card);border:1px solid var(--border);font-weight:600
+}
+.toggle-ids-btn{
+  background:rgba(168,85,247,.15);color:#d8b4fe;border:1px solid rgba(168,85,247,.38);
+  padding:.42rem .9rem;border-radius:10px;font-size:.85rem;font-weight:700;cursor:pointer;font-family:inherit;
+  transition:all .2s
+}
+.toggle-ids-btn:hover{background:rgba(168,85,247,.26)}
+.missions-ids-panel{margin-top:1rem;padding-top:1rem;border-top:1px solid var(--border)}
+.mission-id-row{
+  display:flex;justify-content:space-between;align-items:center;gap:1rem;
+  padding:.65rem .85rem;background:var(--bg-card);border:1px solid var(--border);border-radius:10px;margin-bottom:.45rem;font-size:.9rem
+}
+.mission-id-row .m-kind{font-size:.72rem;font-weight:700;padding:.12rem .45rem;border-radius:999px;margin-right:.45rem}
+.mission-id-row .m-kind.w{background:rgba(245,158,11,.18);color:#fcd34d}
+.mission-id-row .m-kind.m{background:rgba(236,72,153,.18);color:#f9a8d4}
+.mission-id-row code{font-family:ui-monospace,SFMono-Regular,Consolas,monospace;color:var(--blue-soft);font-size:.88rem}
+
+/* ===== Panel Admin ===== */
+.admin-box{background:var(--bg-card);border:1px solid var(--border);border-radius:18px;padding:1.8rem;box-shadow:0 16px 40px rgba(0,0,0,.35)}
+.admin-tabs{display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:1.4rem;border-bottom:1px solid var(--border);padding-bottom:.9rem}
+.admin-tab{background:var(--bg-surface);border:1px solid var(--border);color:var(--text-2);padding:.5rem 1rem;border-radius:10px;font-weight:700;font-size:.9rem;cursor:pointer;font-family:inherit;transition:all .2s}
+.admin-tab.active{background:rgba(56,189,248,.16);border-color:var(--blue);color:#fff}
+.admin-grid{display:grid;grid-template-columns:1fr 1fr;gap:.9rem}
+.admin-field{display:flex;flex-direction:column;gap:.35rem}
+.admin-field.full{grid-column:1 / -1}
+.admin-field label{font-size:.82rem;color:var(--text-2);font-weight:600}
+.admin-field input,.admin-field select{background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;padding:.7rem .9rem;color:var(--text);font-size:.95rem;font-family:inherit}
+.admin-field input:focus,.admin-field select:focus{outline:none;border-color:var(--blue)}
+.admin-actions{display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.2rem;align-items:center}
+.admin-msg{margin-top:.9rem;padding:.7rem 1rem;border-radius:10px;font-size:.9rem;font-weight:600}
+.admin-msg.ok{background:rgba(34,197,94,.12);border:1px solid rgba(34,197,94,.35);color:#86efac}
+.admin-msg.err{background:rgba(239,68,68,.12);border:1px solid rgba(239,68,68,.35);color:#fca5a5}
+.admin-list-row{display:flex;justify-content:space-between;align-items:center;gap:.8rem;padding:.7rem .95rem;background:var(--bg-surface);border:1px solid var(--border);border-radius:10px;margin-bottom:.5rem;flex-wrap:wrap}
+.admin-del-btn{background:rgba(239,68,68,.16);color:#fca5a5;border:1px solid rgba(239,68,68,.35);padding:.3rem .7rem;border-radius:8px;cursor:pointer;font-size:.8rem;font-weight:700;font-family:inherit}
+.admin-del-btn:hover{background:rgba(239,68,68,.3)}
+.admin-footer-btn{background:none;border:none;color:var(--text-2);font-size:.85rem;cursor:pointer;font-family:inherit;opacity:.65}
+.admin-footer-btn:hover{opacity:1;color:var(--blue-soft)}
+@media (max-width:760px){.admin-grid{grid-template-columns:1fr}}
 
 /* ===== Pie ===== */
 footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;color:var(--text-2);font-size:.88rem}
 .social{margin-top:.7rem;display:flex;gap:1.5rem;justify-content:center}
-.social a{color:var(--blue);text-decoration:none}
+.social a{color:var(--blue-soft);text-decoration:none;font-weight:600}
 .social a:hover{text-decoration:underline}
 
 /* ===== Responsivo ===== */
+@media (max-width:820px){
+  .missions-dock{grid-template-columns:1fr;padding:0 1rem}
+}
 @media (max-width:760px){
-  .navbar{padding:.7rem 1rem}
-  .nav-links{gap:1rem}
-  main{padding:1.2rem 1rem 3rem}
-  .hero h1{font-size:1.8rem}
+  .navbar{padding:.75rem 1rem}
+  .nav-links{gap:.35rem}
+  .nav-link{padding:.4rem .65rem;font-size:.86rem}
+  main{padding:1.4rem 1rem 3rem}
+  .hero h1{font-size:2rem}
   .about{padding:1.4rem}
   .features{grid-template-columns:1fr 1fr}
   .card{flex-wrap:wrap}
-  .thumb{width:100%;height:150px}
+  .thumb{width:100%;height:155px}
   .hero-actions{flex-direction:column}
   .detail{padding:1.3rem}
   .hardest-row{flex-direction:column}
   .hardest-chip{min-width:0}
-  .avatar-lg{width:90px;height:90px}
+  .avatar-lg{width:92px;height:92px}
   .stats-grid{grid-template-columns:1fr 1fr}
 }
 </style>
@@ -189,25 +437,62 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
 <!-- ===== Barra superior ===== -->
 <nav class="navbar">
   <button class="logo-btn" data-goto="home" aria-label="Ir al inicio">
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.6 1.4L15 16H9l-1.4 1.4A3 3 0 0 1 2 16v-1a4 4 0 0 1 4-4Z" fill="rgba(59,130,246,.25)"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/></svg>
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 11h12a4 4 0 0 1 4 4v1a3 3 0 0 1-5.6 1.4L15 16H9l-1.4 1.4A3 3 0 0 1 2 16v-1a4 4 0 0 1 4-4Z" fill="rgba(56,189,248,.22)"/><circle cx="8" cy="14" r="1.1" fill="currentColor" stroke="none"/><circle cx="16" cy="14" r="1.1" fill="currentColor" stroke="none"/></svg>
     Hall of <span>List</span>
   </button>
   <div class="nav-links">
     <button class="nav-link active" data-page="home">Inicio</button>
     <button class="nav-link" data-page="levels">Lista</button>
     <button class="nav-link" data-page="challenges">Challenge</button>
+    <button class="nav-link" data-page="impossible">Impossible List</button>
     <button class="nav-link" data-page="ranking">Ranking</button>
     <button class="nav-link" data-discord="1">Enviar Nivel</button>
   </div>
 </nav>
+
+<!-- ===== Barra separada y llamativa de Misiones ===== -->
+<div class="missions-dock" aria-label="Misiones activas">
+  <button class="mission-banner weekly" data-page="weekly">
+    <div class="mb-left">
+      <div class="mb-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+      </div>
+      <div>
+        <div class="mb-title">Misiones Semanales <span class="mb-pill">Easy – Medium Demon</span></div>
+        <div class="mb-sub" id="weeklyDockSub">Cargando misiones activas...</div>
+      </div>
+    </div>
+    <div class="mb-timer">
+      <div class="t-lbl">Tiempo restante</div>
+      <div class="t-val" id="weeklyDockTimer">--d --h --m</div>
+    </div>
+  </button>
+
+  <button class="mission-banner monthly" data-page="monthly">
+    <div class="mb-left">
+      <div class="mb-icon">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l2.9 6.3 6.9.9-5 4.8 1.2 6.8L12 17.5 6 20.8l1.2-6.8-5-4.8 6.9-.9L12 2Z"/></svg>
+      </div>
+      <div>
+        <div class="mb-title">Misiones Mensuales <span class="mb-pill">Hard – Extreme</span></div>
+        <div class="mb-sub" id="monthlyDockSub">Cargando misiones activas...</div>
+      </div>
+    </div>
+    <div class="mb-timer">
+      <div class="t-lbl">Tiempo restante</div>
+      <div class="t-val" id="monthlyDockTimer">--d --h --m</div>
+    </div>
+  </button>
+</div>
 
 <main>
 
   <!-- ===== INICIO ===== -->
   <section id="sec-home">
     <div class="hero">
+      <div class="hero-badge">COMUNIDAD DE GEOMETRY DASH · LISTA OFICIAL</div>
       <h1>Hall of List</h1>
-      <p class="sub">Una lista accesible para la comunidad de Geometry Dash</p>
+      <p class="sub">Una lista accesible para creadores, jugadores y cazadores de misiones</p>
     </div>
     <div class="about">
       <h2>¿Qué es Hall of List?</h2>
@@ -226,14 +511,14 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
           <p>Cada nivel es revisado con atención y respeto antes de entrar a la lista.</p>
         </div>
         <div class="feature">
-          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20a5.5 5.5 0 0 1 11 0M16 5.2a3.2 3.2 0 0 1 0 5.6M17.5 20a5.5 5.5 0 0 0-3-4.9"/></svg>
-          <h3>Comunidad</h3>
-          <p>Un espacio donde los creadores pueden crecer junto a otros miembros.</p>
+          <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8Z"/></svg>
+          <h3>Misiones con tiempo</h3>
+          <p>Retos semanales y mensuales con puntos extra antes de que expire el reloj.</p>
         </div>
         <div class="feature">
           <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 20V10m6 10V4m6 16v-7m4 7H2"/></svg>
-          <h3>Ranking de jugadores</h3>
-          <p>Tu progreso y tus niveles completados quedan registrados y reconocidos.</p>
+          <h3>Ranking automático</h3>
+          <p>Tus niveles, retos y misiones completadas suman puntos y actualizan tu perfil.</p>
         </div>
       </div>
 
@@ -242,8 +527,8 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 11l14-6v14L3 13v-2Z"/><path d="M7 13v7h3"/></svg>
           Novedades
         </h3>
-        <div class="news-item"><strong>¡La lista está abierta!</strong> — Ya puedes enviar tus niveles a través de nuestro servidor de Discord.</div>
-        <div class="news-item"><strong>Primeros niveles agregados</strong> — La lista va creciendo poco a poco. Gracias por ser parte de esto desde el inicio.</div>
+        <div class="news-item"><strong>¡Nuevas Misiones Semanales y Mensuales!</strong> — Completa niveles por tiempo limitado y suma puntos extra a tu perfil.</div>
+        <div class="news-item"><strong>¡La lista está abierta!</strong> — Ya puedes enviar tus niveles y récords a través de nuestro servidor de Discord.</div>
       </div>
 
       <div class="hero-actions">
@@ -275,7 +560,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
 
   <!-- ===== CHALLENGE ===== -->
   <section id="sec-challenges" class="hidden">
-    <div class="section-head">
+    <div class="section-head challenge-head">
       <h2>Retos Challenge</h2>
       <p>Retos cortos de la comunidad, ordenados por dificultad y puntos.</p>
     </div>
@@ -285,6 +570,40 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
       <input type="text" id="searchChallengeInput" placeholder="Buscar reto por nombre, creador o verificador...">
     </div>
     <div class="cards" id="challengesContainer"></div>
+  </section>
+
+  <!-- ===== IMPOSSIBLE LIST ===== -->
+  <section id="sec-impossible" class="hidden">
+    <div class="section-head impossible-head">
+      <h2>Impossible List</h2>
+      <p>Niveles imposibles o de dificultad extrema sin verificar de la comunidad.</p>
+    </div>
+    <div class="counter" id="counterImpossible"></div>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="searchImpossibleInput" placeholder="Buscar nivel imposible por nombre, creador o verificador...">
+    </div>
+    <div class="cards" id="impossibleContainer"></div>
+  </section>
+
+  <!-- ===== MISIONES SEMANALES ===== -->
+  <section id="sec-weekly" class="hidden">
+    <div class="section-head weekly-head">
+      <h2>Misiones Semanales</h2>
+      <p>Niveles de Easy Demon a Medium Demon por tiempo limitado. Al expirar desaparecen automáticamente, pero tus puntos se quedan.</p>
+    </div>
+    <div id="weeklyCountdownBox"></div>
+    <div class="cards" id="weeklyContainer"></div>
+  </section>
+
+  <!-- ===== MISIONES MENSUALES ===== -->
+  <section id="sec-monthly" class="hidden">
+    <div class="section-head monthly-head">
+      <h2>Misiones Mensuales</h2>
+      <p>Niveles más difíciles (Hard Demon a Extreme) con mayor recompensa antes de que termine el mes.</p>
+    </div>
+    <div id="monthlyCountdownBox"></div>
+    <div class="cards" id="monthlyContainer"></div>
   </section>
 
   <!-- ===== DETALLE ===== -->
@@ -300,7 +619,7 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
   <section id="sec-ranking" class="hidden">
     <div class="section-head">
       <h2>Ranking de Jugadores</h2>
-      <p>Los jugadores con más puntos de la comunidad. Haz clic en un jugador para ver su perfil y estadísticas.</p>
+      <p>Los jugadores con más puntos de la comunidad. Haz clic en un jugador para ver su perfil, misiones y estadísticas.</p>
     </div>
     <div class="cards" id="playersContainer"></div>
   </section>
@@ -314,6 +633,174 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
     <div class="detail" id="playerProfile"></div>
   </section>
 
+  <!-- ===== PANEL ADMIN ===== -->
+  <section id="sec-admin" class="hidden">
+    <div class="section-head">
+      <h2>Panel Administrador</h2>
+      <p>Inicia sesión con tu usuario de Supabase para agregar niveles, récords, misiones y jugadores en vivo.</p>
+    </div>
+    <div class="admin-box" id="adminAuthBox">
+      <div class="admin-grid">
+        <div class="admin-field">
+          <label for="adminEmail">Correo de administrador</label>
+          <input type="email" id="adminEmail" placeholder="tu-correo@ejemplo.com">
+        </div>
+        <div class="admin-field">
+          <label for="adminPass">Contraseña</label>
+          <input type="password" id="adminPass" placeholder="••••••••">
+        </div>
+      </div>
+      <div class="admin-actions">
+        <button class="btn btn-primary" id="adminLoginBtn" type="button">Iniciar sesión</button>
+      </div>
+      <div id="adminAuthMsg"></div>
+    </div>
+
+    <div class="admin-box hidden" id="adminPanelBox">
+      <div class="admin-actions" style="margin-top:0;margin-bottom:1.1rem;justify-content:space-between">
+        <span style="font-size:.9rem;color:var(--green);font-weight:700" id="adminUserLabel">Conectado</span>
+        <button class="btn btn-ghost" id="adminLogoutBtn" type="button" style="padding:.45rem 1rem;font-size:.85rem">Cerrar sesión</button>
+      </div>
+
+      <div class="admin-tabs">
+        <button class="admin-tab active" data-atab="item" type="button">+ Nivel / Misión</button>
+        <button class="admin-tab" data-atab="record" type="button">+ Récord / Vencedor</button>
+        <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
+        <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
+      </div>
+
+      <div id="atab-item">
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admType">Apartado</label>
+            <select id="admType">
+              <option value="levels">Lista</option>
+              <option value="challenges">Challenge</option>
+              <option value="impossible">Impossible List</option>
+              <option value="weekly">Misión Semanal (7 días)</option>
+              <option value="monthly">Misión Mensual (30 días)</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admName">Nombre del nivel</label>
+            <input type="text" id="admName" placeholder="Ej: SPITERMAN">
+          </div>
+          <div class="admin-field">
+            <label for="admCreator">Creador</label>
+            <input type="text" id="admCreator" placeholder="Ej: XESS20">
+          </div>
+          <div class="admin-field">
+            <label for="admVerifier">Verificador</label>
+            <input type="text" id="admVerifier" placeholder="Ej: XESS20">
+          </div>
+          <div class="admin-field">
+            <label for="admDiff">Dificultad</label>
+            <select id="admDiff">
+              <option value="easy">Easy</option>
+              <option value="normal">Normal</option>
+              <option value="hard">Hard</option>
+              <option value="harder">Harder</option>
+              <option value="insane">Insane</option>
+              <option value="easy-demon">Easy Demon</option>
+              <option value="medium-demon">Medium Demon</option>
+              <option value="hard-demon">Hard Demon</option>
+              <option value="insane-demon">Insane Demon</option>
+              <option value="extreme-demon">Extreme Demon</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admLevelId">ID del nivel</label>
+            <input type="text" id="admLevelId" placeholder="Ej: 152648959">
+          </div>
+          <div class="admin-field">
+            <label for="admPoints">Puntos que otorga</label>
+            <input type="number" id="admPoints" value="50" step="0.01">
+          </div>
+          <div class="admin-field">
+            <label for="admDifficulty">Puntos de dificultad (para orden)</label>
+            <input type="number" id="admDifficulty" value="50" step="1">
+          </div>
+          <div class="admin-field">
+            <label for="admDuration">Duración</label>
+            <input type="text" id="admDuration" placeholder="Ej: 01:06">
+          </div>
+          <div class="admin-field">
+            <label for="admDays">Días (solo misiones)</label>
+            <input type="number" id="admDays" value="7">
+          </div>
+          <div class="admin-field full">
+            <label for="admThumb">Enlace de miniatura (opcional)</label>
+            <input type="text" id="admThumb" placeholder="https://...">
+          </div>
+          <div class="admin-field full">
+            <label for="admVideo">Video de YouTube (URL o ID, opcional)</label>
+            <input type="text" id="admVideo" placeholder="https://www.youtube.com/watch?v=...">
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="admSaveItemBtn" type="button">Guardar en Base de Datos</button>
+        </div>
+      </div>
+
+      <div id="atab-record" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-field full">
+            <label for="admRecItem">Nivel o Misión</label>
+            <select id="admRecItem"></select>
+          </div>
+          <div class="admin-field">
+            <label for="admRecPlayer">Jugador</label>
+            <input type="text" id="admRecPlayer" placeholder="Nombre exacto del jugador">
+          </div>
+          <div class="admin-field">
+            <label for="admRecPct">Porcentaje (%)</label>
+            <input type="number" id="admRecPct" value="100" min="1" max="100">
+          </div>
+          <div class="admin-field">
+            <label for="admRecFirst">¿Es Primer Clear?</label>
+            <select id="admRecFirst">
+              <option value="false">No</option>
+              <option value="true">Sí (Primer Clear)</option>
+            </select>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="admSaveRecBtn" type="button">Agregar Récord</button>
+        </div>
+      </div>
+
+      <div id="atab-player" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admPlName">Nombre del jugador</label>
+            <input type="text" id="admPlName" placeholder="Ej: Jevil">
+          </div>
+          <div class="admin-field">
+            <label for="admPlFlag">Bandera (emoji)</label>
+            <input type="text" id="admPlFlag" value="🇪🇨">
+          </div>
+          <div class="admin-field full">
+            <label for="admPlAvatar">Link de foto de perfil (avatar)</label>
+            <input type="text" id="admPlAvatar" placeholder="https://...">
+          </div>
+          <div class="admin-field">
+            <label for="admPlDate">Fecha de ingreso</label>
+            <input type="date" id="admPlDate">
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="admSavePlBtn" type="button">Guardar Jugador</button>
+        </div>
+      </div>
+
+      <div id="atab-manage" class="hidden">
+        <div id="admManageList"></div>
+      </div>
+
+      <div id="adminPanelMsg"></div>
+    </div>
+  </section>
+
 </main>
 
 <footer>
@@ -322,28 +809,31 @@ footer{border-top:1px solid var(--border);text-align:center;padding:2rem 1.5rem;
     <a href="https://www.tiktok.com/@xessxz_" target="_blank" rel="noopener">TikTok</a>
     <a href="https://www.youtube.com/@xess000up" target="_blank" rel="noopener">YouTube</a>
     <a id="footerDiscord" href="#" target="_blank" rel="noopener">Discord</a>
+    <button class="admin-footer-btn" data-page="admin" type="button">Admin</button>
   </div>
 </footer>
 
 <script>
 /* ================= CONFIGURACIÓN ================= */
 const DISCORD_URL = "https://discord.gg/AMUnJUNvd";
+/* Conexión a Supabase (déjalo vacío para usar los datos locales de abajo): */
+const SUPABASE_URL = "https://zdsdrdixmzhucmjmnbcf.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_VFkwkPGzh5jmvoSX1SRAKA_QLDerHcj";
 const TOTAL_SLOTS = 150;
-/* Foto de perfil por defecto: se muestra pequeña en el ranking y grande al abrir el perfil.
-   Cada jugador puede usar su propia foto en el campo "avatar"; si queda vacío usa esta. */
+const CHALLENGE_SLOTS = 50;
+const IMPOSSIBLE_SLOTS = 50;
+
+/* Reglas automáticas del ranking */
+const AUTO_INCLUDE_VERIFIER = true;
+const MIN_PCT_TO_CLEAR = 1;
+const IMPOSSIBLE_GIVES_POINTS = false;
+
 const DEFAULT_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNqAwwpGHEZHixS_EJ0ShOVmzywxxWLIAfa5EOeSDDT1P3lTc7R00SwZI&s=10";
 
-/* ================= DATOS DE EJEMPLO (Fase 1) ================= */
-/* NO edites este comentario gris. La foto va en la línea "thumbnail" de cada bloque de nivel,
-   pegando el enlace entre las comillas:  thumbnail: "https://enlace-de-imagen.jpg",
-   Si dejas thumbnail: "" la tarjeta usa la miniatura de color automática; si la foto falla, vuelve a esa miniatura.
-   El video de verificación va en  videoId: "URL de YouTube o solo el ID";  vacío = cuadro gris de "próximamente".
-   Dificultad (carita estilo Geometry Dash): diff: "easy" | "normal" | "hard" | "harder" | "insane"
-   | "easy-demon" | "medium-demon" | "hard-demon" | "insane-demon" | "extreme-demon".
-   Si lo omites, la carita se calcula solo según el número de "difficulty". */
-const levelsData = [
+/* ================= DATOS DE LA LISTA ================= */
+let levelsData = [
   {
-    rank: 1, name: "SPITERMAN", creator: "XESS20", verifier: "XESS20",
+    name: "SPITERMAN", creator: "XESS20", verifier: "XESS20",
     diff: "medium-demon",
     thumbnail: "https://i.postimg.cc/3JByPqCn/Nivel-Neon-Carmesi-SPITERMAN.png",
     points: 150, difficulty: 80, videoId: "qWWTsvQ0QmE",
@@ -354,30 +844,24 @@ const levelsData = [
     ]
   },
   {
-    rank: 1, name: "HOUSE OF BLOOD", creator: "susfaevert9234", verifier: "susfaevert9234",
+    name: "HOUSE OF BLOOD", creator: "susfaevert9234", verifier: "susfaevert9234",
     diff: "hard",
     thumbnail: "https://i.postimg.cc/wxL3NQFg/IMG-1366.png",
     points: 50, difficulty: 10, videoId: "hXCJFAaLC2M",
     levelId: "113753696", locked: false, password: "",
     duration: "00:36", objects: "45,000",
     records: [
-    { player: "rt711", pct: 50, first: true },
-    { player: "Jevil", pct: 49, first: false },
-    { player: "XESS20", pct: 48, first: false }
+      { player: "rt711", pct: 50, first: true },
+      { player: "Jevil", pct: 49, first: false },
+      { player: "XESS20", pct: 48, first: false }
     ]
-  },
+  }
 ];
 
 /* ================= CHALLENGE (RETOS CORTOS) ================= */
-/* Mismo formato que los niveles, pero SIN contraseña ni objetos.
-   thumbnail: enlace de imagen o "" (usa miniatura de color automática).
-   videoId: URL de YouTube completa o solo el ID; vacío = cuadro de "próximamente".
-   diff: dificultad con carita GD (opcional): easy | normal | hard | harder | insane | easy-demon | medium-demon | hard-demon | insane-demon | extreme-demon.
-   duration: duración corta del reto; records: jugadores que lo completaron. */
-const CHALLENGE_SLOTS = 50;
-const challengesData = [
+let challengesData = [
   {
-    rank: 1, name: "FLOATING BALL Z", creator: "XESS20", verifier: "XESS20",
+    name: "FLOATING BALL Z", creator: "XESS20", verifier: "XESS20",
     diff: "harder",
     thumbnail: "https://i.postimg.cc/tJvK6pGS/Miniatura-de-Nivel-Neon-Floating-Ball-Z.png",
     points: 80.00, difficulty: 50, videoId: "",
@@ -387,63 +871,86 @@ const challengesData = [
     ]
   },
   {
-    rank: 1, name: "JUMP", creator: "susfaevert9234", verifier: "susfaevert9234",
+    name: "JUMP", creator: "susfaevert9234", verifier: "susfaevert9234",
     diff: "hard",
     thumbnail: "https://i.postimg.cc/FKqsjR7P/IMG-1373.png",
     points: 40.00, difficulty: 35, videoId: "CrhumywRXoY",
     levelId: "152656855", duration: "00:17",
     records: [
- { player: "Jevil", pct: 50, first: true },
+      { player: "Jevil", pct: 50, first: true }
     ]
   },
   {
-    rank: 1, name: "WAVED TRIALS", creator: "XESS20", verifier: "XESS20",
+    name: "WAVED TRIALS", creator: "XESS20", verifier: "XESS20",
     diff: "insane",
     thumbnail: "https://i.postimg.cc/021TbWpp/Pruebas-de-Onda-Neon-(1).png",
     points: 100, difficulty: 80, videoId: "W-rlVUXNJIs",
     levelId: "153351186", duration: "00:19",
     records: [
- { player: "Jevil", pct: 100, first: true },
+      { player: "Jevil", pct: 100, first: true }
     ]
-  },
+  }
 ];
 
-/* Perfiles del ranking:
-   avatar: enlace de foto de perfil; vacío "" usa la foto por defecto DEFAULT_AVATAR.
-   joinDate: fecha de ingreso en formato YYYY-MM-DD.
-   listPoints / challengePoints: puntos de la lista y de los retos; points es el total.
-   levelsCleared / challengesCleared: nombres exactos de niveles y retos completados;
-   al hacer clic en uno se abre el detalle de ese nivel o reto.
-   hardest: nivel más difícil pasado · hardestChallenge: reto challenge más difícil pasado. */
-const playersData = [
+/* ================= IMPOSSIBLE LIST ================= */
+let impossibleData = [
+
+];
+
+/* ================= MISIONES SEMANALES (7 días) ================= */
+/* Cómo agregar una misión semanal:
+   - startDate: fecha y hora en que empieza ("YYYY-MM-DDTHH:MM:SS").
+   - days: cuántos días dura (por defecto 7). Cuando pasa ese tiempo, desaparece sola.
+   - records: cuando alguien te mande el video pasándosela, agregas { player: "Nombre", pct: 100, first: true }.
+     El jugador gana los puntos automáticamente y queda guardado en su perfil para siempre. */
+let weeklyMissionsData = [
   {
-    name: "XESS20", flag: "🇪🇨", avatar: "https://i.pinimg.com/736x/34/e1/67/34e167d48d5415f5132d8c669aab8628.jpg", points: 420,
-    listPoints: 200, challengePoints: 220, joinDate: "2026-11-29",
-    hardest: "SPITERMAN", hardestChallenge: "WAVED TRIALS",
-    levelsCleared: ["SPITERMAN","HOUSE OF BLOOD"], 
-    challengesCleared: ["FLOATING BALL Z","JUMP","WAVED TRIALS"]
+    name: "THE NIGHTMARE (Ejemplo)", creator: "Jax", verifier: "Jax",
+    diff: "easy-demon",
+    thumbnail: "",
+    points: 40, difficulty: 100, videoId: "",
+    levelId: "13519", duration: "01:28",
+    startDate: "2026-12-09T00:00:00", days: 7,
+    records: []
+  }
+];
+
+/* ================= MISIONES MENSUALES (30 días) ================= */
+/* Igual que las semanales, pero pensadas para Hard Demon a Extreme Demon (days: 30). */
+let monthlyMissionsData = [
+  {
+    name: "NINE CIRCLES (Ejemplo)", creator: "Zobros", verifier: "Zobros",
+    diff: "hard-demon",
+    thumbnail: "",
+    points: 120, difficulty: 150, videoId: "",
+    levelId: "4284013", duration: "01:32",
+    startDate: "2026-12-01T00:00:00", days: 30,
+    records: []
+  }
+];
+
+/* ================= PERFILES DEL RANKING (DATOS BASE) ================= */
+let playersData = [
+  {
+    name: "XESS20", flag: "🇪🇨",
+    avatar: "https://i.pinimg.com/736x/34/e1/67/34e167d48d5415f5132d8c669aab8628.jpg",
+    joinDate: "2026-11-29"
   },
   {
-    name: "susfaevert9234", flag: "🇲🇽", avatar: "https://i.postimg.cc/VN5XfdxZ/IMG-1091.jpg", points: 90,
-    listPoints: 50, challengePoints: 40, joinDate: "2026-11-29",
-    hardest: "HOUSE OF BLOOD", hardestChallenge: "JUMP",
-    levelsCleared: ["HOUSE OF BLOOD"],
-    challengesCleared: ["JUMP"]
+    name: "susfaevert9234", flag: "🇲🇽",
+    avatar: "https://i.postimg.cc/VN5XfdxZ/IMG-1091.jpg",
+    joinDate: "2026-11-29"
   },
-{
-    name: "rt711", flag: "🇲🇽", avatar: "https://i.postimg.cc/mrH9K0fk/photo-output.jpg", points: 50,
-    listPoints: 50, challengePoints: 0, joinDate: "2026-11-29",
-    hardest: "HOUSE OF BLOOD", hardestChallenge: "",
-    levelsCleared: ["HOUSE OF BLOOD"],
-    
+  {
+    name: "rt711", flag: "🇲🇽",
+    avatar: "https://i.postimg.cc/mrH9K0fk/photo-output.jpg",
+    joinDate: "2026-11-29"
   },
- {
-    name: "Jevil", flag: "🇨🇴", avatar: "https://i.postimg.cc/V633942c/image0.jpg", points: 200,
-    listPoints: 50, challengePoints: 150, joinDate: "2026-12-01",
-    hardest: "HOUSE OF BLOOD", hardestChallenge: "WAVED TRIALS",
-    levelsCleared: ["HOUSE OF BLOOD"],
-    challengesCleared: ["WAVED TRIALS","JUMP"]
-  }, 
+  {
+    name: "Jevil", flag: "🇨🇴",
+    avatar: "https://i.postimg.cc/V633942c/image0.jpg",
+    joinDate: "2026-12-01"
+  }
 ];
 
 /* ================= ELEMENTOS ================= */
@@ -451,9 +958,13 @@ const sections = {
   home: document.getElementById("sec-home"),
   levels: document.getElementById("sec-levels"),
   challenges: document.getElementById("sec-challenges"),
+  impossible: document.getElementById("sec-impossible"),
+  weekly: document.getElementById("sec-weekly"),
+  monthly: document.getElementById("sec-monthly"),
   detail: document.getElementById("sec-detail"),
   ranking: document.getElementById("sec-ranking"),
-  player: document.getElementById("sec-player")
+  player: document.getElementById("sec-player"),
+  admin: document.getElementById("sec-admin")
 };
 document.getElementById("footerDiscord").href = DISCORD_URL;
 
@@ -462,7 +973,8 @@ function escapeHtml(s){
   return String(s).replace(/[&<>"']/g, c => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
 }
 function openDiscord(){ window.open(DISCORD_URL, "_blank", "noopener"); }
-/* Acepta URL de YouTube completa o solo el ID; devuelve el ID o "" si no es válido */
+function normName(s){ return String(s || "").trim().toLowerCase(); }
+
 function extractVideoId(v){
   const s = String(v || "").trim();
   if (!s) return "";
@@ -471,24 +983,22 @@ function extractVideoId(v){
   return /^[A-Za-z0-9_-]{11}$/.test(s) ? s : "";
 }
 
-/* Miniatura SVG generada localmente (sin imágenes rotas) */
 function makeThumb(title, i){
-  const hues = [217, 152, 262, 142, 24, 330];
+  const hues = [200, 152, 265, 340, 28, 185];
   const h = hues[i % hues.length];
   const svg =
     `<svg xmlns="http://www.w3.org/2000/svg" width="260" height="148">` +
     `<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">` +
-    `<stop offset="0" stop-color="hsl(${h},65%,30%)"/><stop offset="1" stop-color="hsl(${h+28},60%,14%)"/>` +
+    `<stop offset="0" stop-color="hsl(${h},70%,32%)"/><stop offset="1" stop-color="hsl(${h+30},65%,12%)"/>` +
     `</linearGradient></defs>` +
     `<rect width="260" height="148" fill="url(#g)"/>` +
     `<circle cx="36" cy="34" r="26" fill="rgba(255,255,255,.06)"/>` +
     `<circle cx="226" cy="118" r="34" fill="rgba(255,255,255,.05)"/>` +
-    `<text x="130" y="82" font-family="Arial, sans-serif" font-size="24" font-weight="700" fill="#ffffff" text-anchor="middle">${escapeHtml(title)}</text>` +
+    `<text x="130" y="82" font-family="Arial, sans-serif" font-size="22" font-weight="700" fill="#ffffff" text-anchor="middle">${escapeHtml(title)}</text>` +
     `</svg>`;
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-/* Avatar de respaldo con la inicial del nombre (se muestra si la foto no carga) */
 function makeAvatar(name){
   const initial = escapeHtml((String(name || "?")[0] || "?").toUpperCase());
   let h = 217;
@@ -504,7 +1014,6 @@ function makeAvatar(name){
   return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg);
 }
 
-/* Fecha de ingreso en formato corto español (entrada: YYYY-MM-DD) */
 function formatDate(iso){
   if (!iso) return "—";
   const d = new Date(String(iso) + "T00:00:00");
@@ -513,23 +1022,43 @@ function formatDate(iso){
   return `${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;
 }
 
+/* ===== Utilidades de tiempo para Misiones ===== */
+function missionEndMs(m, defaultDays){
+  if (m.endDate) return new Date(m.endDate).getTime();
+  const start = new Date(m.startDate || Date.now()).getTime();
+  const days = Number(m.days || defaultDays || 7);
+  return start + days * 86400000;
+}
+
+function isMissionActive(m, defaultDays){
+  return missionEndMs(m, defaultDays) > Date.now();
+}
+
+function formatRemaining(ms){
+  if (ms <= 0) return "Expirada";
+  const totalSec = Math.floor(ms / 1000);
+  const d = Math.floor(totalSec / 86400);
+  const h = Math.floor((totalSec % 86400) / 3600);
+  const m = Math.floor((totalSec % 3600) / 60);
+  const s = totalSec % 60;
+  const pad = n => String(n).padStart(2, "0");
+  return `${d}d ${pad(h)}h ${pad(m)}m ${pad(s)}s`;
+}
+
 /* ===== Medalla (trofeo) para el top 3 del ranking ===== */
 const TROPHY_SVG = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8m-4-4v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 5H4.6a2.6 2.6 0 0 0 2.5 4M17 5h2.4a2.6 2.6 0 0 1-2.5 4"/></svg>`;
 
-/* ===== Dificultad estilo Geometry Dash (caritas) =====
-   En cada nivel/reto puedes forzar la etiqueta con:  diff: "harder"
-   Valores: easy, normal, hard, harder, insane, demon, extreme.
-   Si se omite, se calcula automáticamente según el número de "difficulty". */
+/* ===== Dificultad estilo Geometry Dash (caritas) ===== */
 const DIFFS = {
-  easy:          { label: "Easy" },
-  normal:        { label: "Normal" },
-  hard:          { label: "Hard" },
-  harder:        { label: "Harder" },
-  insane:        { label: "Insane" },
-  "easy-demon":  { label: "Easy Demon" },
-  "medium-demon":{ label: "Medium Demon" },
-  "hard-demon":  { label: "Hard Demon" },
-  "insane-demon":{ label: "Insane Demon" },
+  easy:           { label: "Easy" },
+  normal:         { label: "Normal" },
+  hard:           { label: "Hard" },
+  harder:         { label: "Harder" },
+  insane:         { label: "Insane" },
+  "easy-demon":   { label: "Easy Demon" },
+  "medium-demon": { label: "Medium Demon" },
+  "hard-demon":   { label: "Hard Demon" },
+  "insane-demon": { label: "Insane Demon" },
   "extreme-demon":{ label: "Extreme Demon" }
 };
 function diffKey(item){
@@ -550,9 +1079,6 @@ function diffKey(item){
   if (d >= 20)  return "normal";
   return "easy";
 }
-/* Carita SVG estilo GD: Easy/Normal/Hard/Harder son caritas sonrientes;
-   Insane/Demon/Extreme tienen mirada aguda; Demon y Extreme llevan cuernos;
-   Extreme además brilla. */
 function diffFace(kind, size){
   const faces = {
     easy:           { fill:"#3ddc6b", dark:"#1f9d4a", mouth:"smile",  eyes:"round"  },
@@ -588,13 +1114,96 @@ function diffChip(item, size){
   return `<span class="diff-chip diff-${k}">${diffFace(k, size || 18)}${DIFFS[k].label}</span>`;
 }
 
+/* ================= MOTOR AUTOMÁTICO DE RANKING Y MISIONES ================= */
+function sortItems(arr){
+  return arr.slice().sort((a, b) => (b.points || 0) - (a.points || 0) || (b.difficulty || 0) - (a.difficulty || 0));
+}
+
+function didPlayerClear(item, playerNorm, includeVerifier){
+  if (includeVerifier && normName(item.verifier) === playerNorm) return true;
+  return (item.records || []).some(r => normName(r.player) === playerNorm && Number(r.pct || 0) >= MIN_PCT_TO_CLEAR);
+}
+
+function sortedPlayers(){
+  const sortedLevels = sortItems(levelsData);
+  const sortedChallenges = sortItems(challengesData);
+  const sortedImpossible = sortItems(impossibleData);
+
+  const map = new Map();
+  playersData.forEach(p => {
+    map.set(normName(p.name), {
+      name: p.name,
+      flag: p.flag || "🌐",
+      avatar: p.avatar || "",
+      joinDate: p.joinDate || ""
+    });
+  });
+
+  [...levelsData, ...challengesData, ...impossibleData].forEach(item => {
+    if (AUTO_INCLUDE_VERIFIER && item.verifier && normName(item.verifier) !== "por verificar"){
+      const k = normName(item.verifier);
+      if (!map.has(k)) map.set(k, { name: item.verifier.trim(), flag: "🌐", avatar: "", joinDate: "" });
+    }
+    (item.records || []).forEach(r => {
+      if (r.player && Number(r.pct || 0) >= MIN_PCT_TO_CLEAR){
+        const k = normName(r.player);
+        if (!map.has(k)) map.set(k, { name: r.player.trim(), flag: "🌐", avatar: "", joinDate: "" });
+      }
+    });
+  });
+
+  [...weeklyMissionsData, ...monthlyMissionsData].forEach(m => {
+    (m.records || []).forEach(r => {
+      if (r.player && Number(r.pct || 0) >= MIN_PCT_TO_CLEAR){
+        const k = normName(r.player);
+        if (!map.has(k)) map.set(k, { name: r.player.trim(), flag: "🌐", avatar: "", joinDate: "" });
+      }
+    });
+  });
+
+  const computed = Array.from(map.entries()).map(([pNorm, base]) => {
+    const lvls = sortedLevels.filter(item => didPlayerClear(item, pNorm, AUTO_INCLUDE_VERIFIER));
+    const chals = sortedChallenges.filter(item => didPlayerClear(item, pNorm, AUTO_INCLUDE_VERIFIER));
+    const imps = sortedImpossible.filter(item => didPlayerClear(item, pNorm, AUTO_INCLUDE_VERIFIER));
+    const weeklyDone = weeklyMissionsData.filter(m => didPlayerClear(m, pNorm, false));
+    const monthlyDone = monthlyMissionsData.filter(m => didPlayerClear(m, pNorm, false));
+
+    const listPoints = lvls.reduce((acc, item) => acc + (Number(item.points) || 0), 0);
+    const challengePoints = chals.reduce((acc, item) => acc + (Number(item.points) || 0), 0);
+    const impossiblePoints = IMPOSSIBLE_GIVES_POINTS
+      ? imps.reduce((acc, item) => acc + (Number(item.points) || 0), 0)
+      : 0;
+    const missionPoints =
+      weeklyDone.reduce((acc, m) => acc + (Number(m.points) || 0), 0) +
+      monthlyDone.reduce((acc, m) => acc + (Number(m.points) || 0), 0);
+
+    return {
+      ...base,
+      listPoints,
+      challengePoints,
+      impossiblePoints,
+      missionPoints,
+      points: listPoints + challengePoints + impossiblePoints + missionPoints,
+      hardest: lvls[0] ? lvls[0].name : "",
+      hardestChallenge: chals[0] ? chals[0].name : "",
+      hardestImpossible: imps[0] ? imps[0].name : "",
+      levelsCleared: lvls.map(x => x.name),
+      challengesCleared: chals.map(x => x.name),
+      impossibleCleared: imps.map(x => x.name),
+      weeklyCleared: weeklyDone.map(m => ({ name: m.name, levelId: m.levelId, kind: "Semanal" })),
+      monthlyCleared: monthlyDone.map(m => ({ name: m.name, levelId: m.levelId, kind: "Mensual" }))
+    };
+  });
+
+  return computed.sort((a, b) => b.points - a.points || b.levelsCleared.length - a.levelsCleared.length);
+}
+
 /* ================= NAVEGACIÓN ================= */
 function showPage(name){
   Object.values(sections).forEach(s => s.classList.add("hidden"));
   sections[name].classList.remove("hidden");
-  document.querySelectorAll(".nav-link").forEach(b => b.classList.remove("active"));
-  const btn = document.querySelector(`.nav-link[data-page="${name}"]`);
-  if (btn) btn.classList.add("active");
+  document.querySelectorAll(".nav-link, .mission-banner").forEach(b => b.classList.remove("active"));
+  document.querySelectorAll(`[data-page="${name}"]`).forEach(b => b.classList.add("active"));
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 
@@ -616,7 +1225,7 @@ document.querySelectorAll("[data-goto]").forEach(btn => {
 function renderLevels(filter){
   const box = document.getElementById("levelsContainer");
   const q = (filter || "").trim().toLowerCase();
-  const sorted = levelsData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+  const sorted = sortItems(levelsData);
   const list = sorted.filter(l =>
     !q ||
     l.name.toLowerCase().includes(q) ||
@@ -639,7 +1248,7 @@ function renderLevels(filter){
         <div class="card-meta">
           ${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> ·
           Verificador: ${escapeHtml(l.verifier)} ·
-          <span class="pts">${l.points.toFixed(2)} pts</span>
+          <span class="pts">${Number(l.points || 0).toFixed(2)} pts</span>
         </div>
       </div>`;
     card.addEventListener("click", () => renderDetail(l, pos, "levels"));
@@ -656,7 +1265,7 @@ document.getElementById("searchInput").addEventListener("input", e => renderLeve
 function renderChallenges(filter){
   const box = document.getElementById("challengesContainer");
   const q = (filter || "").trim().toLowerCase();
-  const sorted = challengesData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+  const sorted = sortItems(challengesData);
   const list = sorted.filter(c =>
     !q ||
     c.name.toLowerCase().includes(q) ||
@@ -669,17 +1278,17 @@ function renderChallenges(filter){
   list.forEach((c, idx) => {
     const pos = sorted.indexOf(c) + 1;
     const card = document.createElement("div");
-    card.className = "card";
+    card.className = "card card-challenge";
     const thumbSrc = c.thumbnail ? escapeHtml(c.thumbnail) : makeThumb(c.name, idx);
     card.innerHTML = `
-      <div class="rank">#${pos}</div>
+      <div class="rank rank-challenge">#${pos}</div>
       <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div>
       <div class="card-body">
         <div class="card-title">${escapeHtml(c.name)}</div>
         <div class="card-meta">
           ${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> ·
           Verificador: ${escapeHtml(c.verifier)} ·
-          <span class="pts">${c.points.toFixed(2)} pts</span>
+          <span class="pts">${Number(c.points || 0).toFixed(2)} pts</span>
         </div>
       </div>`;
     card.addEventListener("click", () => renderDetail(c, pos, "challenges"));
@@ -692,54 +1301,210 @@ function renderChallenges(filter){
 
 document.getElementById("searchChallengeInput").addEventListener("input", e => renderChallenges(e.target.value));
 
+/* ================= IMPOSSIBLE LIST ================= */
+function renderImpossible(filter){
+  const box = document.getElementById("impossibleContainer");
+  const q = (filter || "").trim().toLowerCase();
+  const sorted = sortItems(impossibleData);
+  const list = sorted.filter(item =>
+    !q ||
+    item.name.toLowerCase().includes(q) ||
+    item.creator.toLowerCase().includes(q) ||
+    item.verifier.toLowerCase().includes(q)
+  );
+  document.getElementById("counterImpossible").innerHTML =
+    `<b>${impossibleData.length}</b> de <b>${IMPOSSIBLE_SLOTS}</b> espacios ocupados · envía niveles imposibles por Discord`;
+  box.innerHTML = "";
+  list.forEach((item, idx) => {
+    const pos = sorted.indexOf(item) + 1;
+    const card = document.createElement("div");
+    card.className = "card card-impossible";
+    const thumbSrc = item.thumbnail ? escapeHtml(item.thumbnail) : makeThumb(item.name, idx);
+    card.innerHTML = `
+      <div class="rank rank-impossible">#${pos}</div>
+      <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(item.name, idx)}'"></div>
+      <div class="card-body">
+        <div class="card-title">${escapeHtml(item.name)}</div>
+        <div class="card-meta">
+          ${diffChip(item)} Creador: <span class="creator">${escapeHtml(item.creator)}</span> ·
+          Verificador: ${escapeHtml(item.verifier)}${Number(item.points) > 0 ? ` · <span class="pts">${Number(item.points).toFixed(2)} pts</span>` : ""}
+        </div>
+      </div>`;
+    card.addEventListener("click", () => renderDetail(item, pos, "impossible"));
+    box.appendChild(card);
+  });
+  if (!list.length){
+    box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">${impossibleData.length ? "Sin resultados" : "Aún no hay niveles en Impossible List"}</div><div class="card-meta">${impossibleData.length ? "Prueba con otro nombre o creador." : "Próximamente se agregarán los niveles imposibles de la comunidad por Discord."}</div></div></div>`;
+  }
+}
+
+document.getElementById("searchImpossibleInput").addEventListener("input", e => renderImpossible(e.target.value));
+
+/* ================= MISIONES SEMANALES Y MENSUALES ================= */
+function renderMissionSection(kind){
+  const isWeekly = kind === "weekly";
+  const source = isWeekly ? weeklyMissionsData : monthlyMissionsData;
+  const defaultDays = isWeekly ? 7 : 30;
+  const container = document.getElementById(isWeekly ? "weeklyContainer" : "monthlyContainer");
+  const countdownBox = document.getElementById(isWeekly ? "weeklyCountdownBox" : "monthlyCountdownBox");
+
+  const activeList = source.filter(m => isMissionActive(m, defaultDays));
+
+  if (activeList.length){
+    const soonest = Math.min(...activeList.map(m => missionEndMs(m, defaultDays)));
+    const rem = soonest - Date.now();
+    countdownBox.innerHTML = `
+      <div class="mission-countdown-box ${kind}">
+        <div class="mc-info"><strong>${activeList.length}</strong> ${activeList.length === 1 ? "misión activa" : "misiones activas"} · Pásala y manda tu video por Discord antes de que llegue a cero.</div>
+        <div class="mc-clock" data-end="${soonest}">${formatRemaining(rem)}</div>
+      </div>`;
+  } else {
+    countdownBox.innerHTML = "";
+  }
+
+  container.innerHTML = "";
+  activeList.forEach((m, idx) => {
+    const endMs = missionEndMs(m, defaultDays);
+    const rem = endMs - Date.now();
+    const card = document.createElement("div");
+    card.className = `card card-${kind}`;
+    const thumbSrc = m.thumbnail ? escapeHtml(m.thumbnail) : makeThumb(m.name, idx);
+    card.innerHTML = `
+      <div class="rank rank-${kind}">#${idx + 1}</div>
+      <div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(m.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(m.name, idx)}'"></div>
+      <div class="card-body">
+        <div class="card-title">
+          ${escapeHtml(m.name)}
+          <span class="timer-inline ${kind}" data-end="${endMs}">${formatRemaining(rem)}</span>
+        </div>
+        <div class="card-meta">
+          ${diffChip(m)} ID: <b>${escapeHtml(m.levelId)}</b> ·
+          Recompensa: <span class="${isWeekly ? "pts-amber" : "pts-pink"}">+${Number(m.points || 0).toFixed(0)} pts</span> ·
+          Récords: ${(m.records || []).length}
+        </div>
+      </div>`;
+    card.addEventListener("click", () => renderDetail(m, idx + 1, kind));
+    container.appendChild(card);
+  });
+
+  if (!activeList.length){
+    container.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">No hay misiones ${isWeekly ? "semanales" : "mensuales"} activas ahora</div><div class="card-meta">Las misiones anteriores expiraron y desaparecieron automáticamente. Pronto habrá nuevas.</div></div></div>`;
+  }
+}
+
+function updateMissionTimers(){
+  const now = Date.now();
+  const activeWeekly = weeklyMissionsData.filter(m => missionEndMs(m, 7) > now);
+  const activeMonthly = monthlyMissionsData.filter(m => missionEndMs(m, 30) > now);
+
+  document.getElementById("weeklyDockSub").textContent = activeWeekly.length
+    ? `${activeWeekly.length} ${activeWeekly.length === 1 ? "nivel activo" : "niveles activos"} · Clic para ver`
+    : "Sin misiones activas";
+  document.getElementById("monthlyDockSub").textContent = activeMonthly.length
+    ? `${activeMonthly.length} ${activeMonthly.length === 1 ? "nivel activo" : "niveles activos"} · Clic para ver`
+    : "Sin misiones activas";
+
+  document.getElementById("weeklyDockTimer").textContent = activeWeekly.length
+    ? formatRemaining(Math.min(...activeWeekly.map(m => missionEndMs(m, 7))) - now)
+    : "Sin ciclo";
+  document.getElementById("monthlyDockTimer").textContent = activeMonthly.length
+    ? formatRemaining(Math.min(...activeMonthly.map(m => missionEndMs(m, 30))) - now)
+    : "Sin ciclo";
+
+  let expiredFound = false;
+  document.querySelectorAll("[data-end]").forEach(el => {
+    const end = Number(el.dataset.end);
+    const diff = end - now;
+    if (diff <= 0) expiredFound = true;
+    else el.textContent = formatRemaining(diff);
+  });
+  if (expiredFound){
+    renderMissionSection("weekly");
+    renderMissionSection("monthly");
+  }
+}
+
 /* ================= DETALLE ================= */
 let detailOrigin = "levels";
 function renderDetail(l, pos, origin){
   detailOrigin = origin || "levels";
   const isChallenge = detailOrigin === "challenges" || challengesData.includes(l);
+  const isImpossible = detailOrigin === "impossible" || impossibleData.includes(l);
+  const isWeekly = detailOrigin === "weekly" || weeklyMissionsData.includes(l);
+  const isMonthly = detailOrigin === "monthly" || monthlyMissionsData.includes(l);
+  const isMission = isWeekly || isMonthly;
+
   showPage("detail");
   const backBtn = document.getElementById("backBtn");
   const backLabel = detailOrigin === "challenges" ? "Volver a Retos"
+    : detailOrigin === "impossible" ? "Volver a Impossible List"
+    : detailOrigin === "weekly" ? "Volver a Misiones Semanales"
+    : detailOrigin === "monthly" ? "Volver a Misiones Mensuales"
     : detailOrigin === "player" ? "Volver al perfil"
     : "Volver a la lista";
   backBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> ${backLabel}`;
+
   const detail = document.getElementById("levelDetail");
-  const recordsHtml = l.records.map(r => `
+  const recordsHtml = (l.records || []).map(r => `
     <div class="record ${r.first ? "first" : ""}">
       <span>${r.first ? '<span class="tag-first">PRIMER CLEAR</span>' : ""}${escapeHtml(r.player)}</span>
       <span><b>${r.pct}%</b></span>
-    </div>`).join("");
+    </div>`).join("") || `<div class="cleared-empty">Aún no hay récords registrados.</div>`;
+
   const vid = extractVideoId(l.videoId);
   const videoEmptyText = isChallenge
     ? "Video del reto (se agrega al publicarse cada reto)"
-    : "Video de verificación del nivel (se agrega al publicarse cada nivel)";
+    : isImpossible
+      ? "Showcase del nivel imposible (se agrega al publicarse)"
+      : isMission
+        ? "Video showcase de la misión"
+        : "Video de verificación del nivel (se agrega al publicarse cada nivel)";
   const videoHtml = vid
-    ? `<iframe src="https://www.youtube.com/embed/${vid}" title="Video de verificación de ${escapeHtml(l.name)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
+    ? `<iframe src="https://www.youtube.com/embed/${vid}" title="Video de ${escapeHtml(l.name)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
     : `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="6" width="18" height="12" rx="3"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>
       <span>${videoEmptyText}</span>`;
   const videoLink = vid ? `<a class="video-link" href="https://www.youtube.com/watch?v=${vid}" target="_blank" rel="noopener">Ver el video en YouTube ↗</a>` : "";
+
+  const missionTimerRow = isMission
+    ? `<div class="detail-row"><span class="k">Tiempo restante de misión</span><span class="v"><span class="timer-inline ${isWeekly ? "weekly" : "monthly"}" data-end="${missionEndMs(l, isWeekly ? 7 : 30)}">${formatRemaining(missionEndMs(l, isWeekly ? 7 : 30) - Date.now())}</span></span></div>`
+    : "";
+
   detail.innerHTML = `
     <div class="video-box">${videoHtml}</div>
     ${videoLink}
-    <h3>#${pos || l.rank} · ${escapeHtml(l.name)}</h3>
+    <h3>#${pos || l.rank || 1} · ${escapeHtml(l.name)}</h3>
     <div class="diff-detail">${diffChip(l, 24)}</div>
+    ${missionTimerRow}
     <div class="detail-row"><span class="k">Creador</span><span class="v creator">${escapeHtml(l.creator)}</span></div>
     <div class="detail-row"><span class="k">Verificador</span><span class="v">${escapeHtml(l.verifier)}</span></div>
     <div class="detail-row"><span class="k">${isChallenge ? "ID del reto" : "ID del nivel"}</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
     <div class="detail-row"><span class="k">Duración</span><span class="v">${escapeHtml(l.duration)}</span></div>
-    <div class="detail-row"><span class="k">Puntos de dificultad</span><span class="v">${l.difficulty.toFixed(2)}</span></div>
-    <div class="detail-row"><span class="k">Puntos que otorga</span><span class="v pts">${l.points.toFixed(2)}</span></div>
+    <div class="detail-row"><span class="k">Puntos de dificultad</span><span class="v">${Number(l.difficulty || 0).toFixed(2)}</span></div>
+    <div class="detail-row"><span class="k">Puntos que otorga</span><span class="v pts">${Number(l.points || 0).toFixed(2)}</span></div>
     <div class="records">
-      <h4>${isChallenge ? "Récords del reto" : "Récords del nivel"}</h4>
+      <h4>${isMission ? "Récords actuales de la misión" : isChallenge ? "Récords del reto" : "Récords del nivel"}</h4>
       ${recordsHtml}
     </div>`;
+
   detail.querySelectorAll(".copy-btn").forEach(btn => {
     btn.addEventListener("click", () => {
-      navigator.clipboard.writeText(btn.dataset.id).then(() => {
+      const text = btn.dataset.id;
+      const done = () => {
         const old = btn.textContent;
         btn.textContent = "Copiado";
         setTimeout(() => btn.textContent = old, 1400);
-      });
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText){
+        navigator.clipboard.writeText(text).then(done).catch(() => {});
+      } else {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        done();
+      }
     });
   });
 }
@@ -753,6 +1518,12 @@ document.getElementById("backBtn").addEventListener("click", () => {
   if (detailOrigin === "challenges"){
     showPage("challenges");
     renderChallenges(document.getElementById("searchChallengeInput").value);
+  } else if (detailOrigin === "impossible"){
+    showPage("impossible");
+    renderImpossible(document.getElementById("searchImpossibleInput").value);
+  } else if (detailOrigin === "weekly" || detailOrigin === "monthly"){
+    showPage(detailOrigin);
+    renderMissionSection(detailOrigin);
   } else {
     showPage("levels");
     renderLevels(document.getElementById("searchInput").value);
@@ -760,10 +1531,6 @@ document.getElementById("backBtn").addEventListener("click", () => {
 });
 
 /* ================= RANKING ================= */
-function sortedPlayers(){
-  return playersData.slice().sort((a, b) => b.points - a.points);
-}
-
 function renderPlayers(){
   const box = document.getElementById("playersContainer");
   box.innerHTML = "";
@@ -783,7 +1550,13 @@ function renderPlayers(){
       <img class="avatar-sm" src="${escapeHtml(avatarSrc)}" alt="${escapeHtml(p.name)}" loading="lazy"
            onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
       <div class="card-body">
-        <div class="card-title">${p.flag} ${escapeHtml(p.name)}</div>
+        <div class="card-title">
+          ${p.flag} ${escapeHtml(p.name)}
+          <span class="mission-mini-badges">
+            <span class="m-badge w">Semanales: ${p.weeklyCleared.length}</span>
+            <span class="m-badge m">Mensuales: ${p.monthlyCleared.length}</span>
+          </span>
+        </div>
         <div class="card-meta">
           <span class="pts">${p.points.toLocaleString()} pts</span> · Nivel más difícil: ${escapeHtml(p.hardest || "—")}
         </div>
@@ -791,7 +1564,8 @@ function renderPlayers(){
         <div class="card-meta">
           Lista: <span class="pts">${(p.listPoints || 0).toLocaleString()}</span> ·
           Retos: <span class="pts">${(p.challengePoints || 0).toLocaleString()}</span> ·
-          Niveles: ${(p.levelsCleared || []).length} · Retos: ${(p.challengesCleared || []).length}
+          Misiones: <span class="pts">${(p.missionPoints || 0).toLocaleString()}</span> ·
+          Niveles: ${p.levelsCleared.length} · Retos: ${p.challengesCleared.length}
         </div>
       </div>`;
     card.addEventListener("click", () => renderPlayer(i));
@@ -802,14 +1576,9 @@ function renderPlayers(){
 /* ================= PERFIL DE JUGADOR ================= */
 let playerIndex = 0;
 
-function findLevelByName(name){
-  const s = levelsData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
+function findItemByName(arr, name){
+  const s = sortItems(arr);
   const item = s.find(l => l.name === name);
-  return item ? { item, pos: s.indexOf(item) + 1 } : null;
-}
-function findChallengeByName(name){
-  const s = challengesData.slice().sort((a, b) => b.points - a.points || b.difficulty - a.difficulty);
-  const item = s.find(c => c.name === name);
   return item ? { item, pos: s.indexOf(item) + 1 } : null;
 }
 
@@ -820,29 +1589,50 @@ function renderPlayer(i){
   showPage("player");
   const box = document.getElementById("playerProfile");
   const avatarSrc = p.avatar || DEFAULT_AVATAR;
-  const listPts = p.listPoints || 0;
-  const chalPts = p.challengePoints || 0;
   const levels = p.levelsCleared || [];
   const challenges = p.challengesCleared || [];
+  const impossibles = p.impossibleCleared || [];
+  const allMissions = [...p.weeklyCleared, ...p.monthlyCleared];
   const rankCls = i === 0 ? "rank-gold" : i === 1 ? "rank-silver" : i === 2 ? "rank-bronze" : "";
 
   const levelRows = levels.map(name => {
-    const f = findLevelByName(name);
+    const f = findItemByName(levelsData, name);
     if (!f) return `<div class="cleared-item"><span class="nm">${escapeHtml(name)}</span><span class="meta">—</span></div>`;
     return `<div class="cleared-item" data-kind="levels" data-name="${escapeHtml(f.item.name)}">
       <span class="nm">#${f.pos} · ${escapeHtml(f.item.name)}</span>
-      <span class="meta"><span class="pts">${f.item.points.toFixed(2)} pts</span> · Ver nivel →</span>
+      <span class="meta"><span class="pts">${Number(f.item.points || 0).toFixed(2)} pts</span> · Ver nivel →</span>
     </div>`;
   }).join("") || `<div class="cleared-empty">Aún no ha completado niveles de la lista.</div>`;
 
   const challengeRows = challenges.map(name => {
-    const f = findChallengeByName(name);
+    const f = findItemByName(challengesData, name);
     if (!f) return `<div class="cleared-item"><span class="nm">${escapeHtml(name)}</span><span class="meta">—</span></div>`;
     return `<div class="cleared-item" data-kind="challenges" data-name="${escapeHtml(f.item.name)}">
       <span class="nm">#${f.pos} · ${escapeHtml(f.item.name)}</span>
-      <span class="meta"><span class="pts">${f.item.points.toFixed(2)} pts</span> · Ver reto →</span>
+      <span class="meta"><span class="pts">${Number(f.item.points || 0).toFixed(2)} pts</span> · Ver reto →</span>
     </div>`;
   }).join("") || `<div class="cleared-empty">Aún no ha completado retos challenge.</div>`;
+
+  const impossibleSection = impossibles.length ? `
+    <div class="cleared-list">
+      <h4>Niveles Impossible List</h4>
+      ${impossibles.map(name => {
+        const f = findItemByName(impossibleData, name);
+        if (!f) return "";
+        return `<div class="cleared-item" data-kind="impossible" data-name="${escapeHtml(f.item.name)}">
+          <span class="nm">#${f.pos} · ${escapeHtml(f.item.name)}</span>
+          <span class="meta">Ver nivel →</span>
+        </div>`;
+      }).join("")}
+    </div>` : "";
+
+  const missionIdsListHtml = allMissions.length
+    ? allMissions.map(m => `
+        <div class="mission-id-row">
+          <span><span class="m-kind ${m.kind === "Semanal" ? "w" : "m"}">${m.kind}</span>${escapeHtml(m.name)}</span>
+          <code>ID: ${escapeHtml(m.levelId)}</code>
+        </div>`).join("")
+    : `<div class="cleared-empty">Aún no ha completado misiones semanales ni mensuales.</div>`;
 
   box.innerHTML = `
     <div class="profile-head">
@@ -861,15 +1651,33 @@ function renderPlayer(i){
         <div class="lbl">Challenge más difícil pasado</div>
         <div class="val">${escapeHtml(p.hardestChallenge || "—")}</div>
       </div>
+      ${p.hardestImpossible ? `
+      <div class="hardest-chip impossible-chip">
+        <div class="lbl">Impossible más difícil</div>
+        <div class="val">${escapeHtml(p.hardestImpossible)}</div>
+      </div>` : ""}
     </div>
 
     <div class="stats-grid">
       <div class="stat-box"><div class="n purple">${p.points.toLocaleString()}</div><div class="l">Puntos totales</div></div>
-      <div class="stat-box"><div class="n">${listPts.toLocaleString()}</div><div class="l">Puntos de la lista</div></div>
-      <div class="stat-box"><div class="n green">${chalPts.toLocaleString()}</div><div class="l">Puntos de challenges</div></div>
-      <div class="stat-box"><div class="n">${levels.length}</div><div class="l">Niveles pasados (lista)</div></div>
-      <div class="stat-box"><div class="n green">${challenges.length}</div><div class="l">Retos pasados (challenge)</div></div>
+      <div class="stat-box"><div class="n">${p.listPoints.toLocaleString()}</div><div class="l">Puntos de la lista</div></div>
+      <div class="stat-box"><div class="n green">${p.challengePoints.toLocaleString()}</div><div class="l">Puntos de challenges</div></div>
+      <div class="stat-box"><div class="n amber">${p.weeklyCleared.length}</div><div class="l">Misiones semanales</div></div>
+      <div class="stat-box"><div class="n pink">${p.monthlyCleared.length}</div><div class="l">Misiones mensuales</div></div>
       <div class="stat-box"><div class="n" style="font-size:1.05rem">${formatDate(p.joinDate)}</div><div class="l">Fecha de ingreso</div></div>
+    </div>
+
+    <div class="missions-profile-card">
+      <div class="missions-summary-row">
+        <div class="missions-summary-counts">
+          <span>Semanales completadas: <b style="color:#fcd34d">${p.weeklyCleared.length}</b></span>
+          <span>Mensuales completadas: <b style="color:#f9a8d4">${p.monthlyCleared.length}</b></span>
+        </div>
+        <button class="toggle-ids-btn" id="toggleMissionIdsBtn" type="button">Ver más (IDs)</button>
+      </div>
+      <div class="missions-ids-panel hidden" id="missionsIdsPanel">
+        ${missionIdsListHtml}
+      </div>
     </div>
 
     <div class="cleared-list">
@@ -879,13 +1687,24 @@ function renderPlayer(i){
     <div class="cleared-list">
       <h4>Challenges completados</h4>
       ${challengeRows}
-    </div>`;
+    </div>
+    ${impossibleSection}`;
+
+  const toggleBtn = document.getElementById("toggleMissionIdsBtn");
+  const idsPanel = document.getElementById("missionsIdsPanel");
+  if (toggleBtn && idsPanel){
+    toggleBtn.addEventListener("click", () => {
+      const hidden = idsPanel.classList.toggle("hidden");
+      toggleBtn.textContent = hidden ? "Ver más (IDs)" : "Ocultar IDs";
+    });
+  }
 
   box.querySelectorAll(".cleared-item[data-kind]").forEach(el => {
     el.addEventListener("click", () => {
       const kind = el.dataset.kind;
       const name = el.dataset.name;
-      const f = kind === "levels" ? findLevelByName(name) : findChallengeByName(name);
+      const arr = kind === "levels" ? levelsData : kind === "challenges" ? challengesData : impossibleData;
+      const f = findItemByName(arr, name);
       if (f) renderDetail(f.item, f.pos, "player");
     });
   });
@@ -896,11 +1715,321 @@ document.getElementById("playerBackBtn").addEventListener("click", () => {
   renderPlayers();
 });
 
+/* ================= CARGA DESDE SUPABASE ================= */
+async function loadFromSupabase(){
+  const url = String(SUPABASE_URL || "").trim().replace(/\/$/, "");
+  const key = String(SUPABASE_ANON_KEY || "").trim();
+  if (!url || !key) return;
+  try {
+    const headers = key.startsWith("sb_publishable_") ? { apikey: key } : { apikey: key, Authorization: "Bearer " + key };
+    const [itemsRes, playersRes] = await Promise.all([
+      fetch(`${url}/rest/v1/hal_items?select=*&order=id.asc`, { headers }),
+      fetch(`${url}/rest/v1/hal_players?select=*&order=id.asc`, { headers })
+    ]);
+    if (!itemsRes.ok || !playersRes.ok) return;
+    const items = await itemsRes.json();
+    const players = await playersRes.json();
+    if (Array.isArray(items) && items.length){
+      const mapItem = row => ({
+        id: row.id,
+        name: row.name || "",
+        creator: row.creator || "",
+        verifier: row.verifier || "",
+        diff: row.diff || "hard",
+        thumbnail: row.thumbnail || "",
+        points: Number(row.points || 0),
+        difficulty: Number(row.difficulty || 0),
+        videoId: row.video_id || "",
+        levelId: row.level_id || "",
+        duration: row.duration || "00:00",
+        objects: row.objects || "",
+        startDate: row.start_date || "",
+        days: Number(row.days || 7),
+        records: Array.isArray(row.records) ? row.records : []
+      });
+      levelsData = items.filter(r => r.list_type === "levels").map(mapItem);
+      challengesData = items.filter(r => r.list_type === "challenges").map(mapItem);
+      impossibleData = items.filter(r => r.list_type === "impossible").map(mapItem);
+      weeklyMissionsData = items.filter(r => r.list_type === "weekly").map(mapItem);
+      monthlyMissionsData = items.filter(r => r.list_type === "monthly").map(mapItem);
+    }
+    if (Array.isArray(players) && players.length){
+      playersData = players.map(p => ({
+        id: p.id,
+        name: p.name || "",
+        flag: p.flag || "🌐",
+        avatar: p.avatar || "",
+        joinDate: p.join_date || ""
+      }));
+    }
+    renderLevels(document.getElementById("searchInput").value);
+    renderChallenges(document.getElementById("searchChallengeInput").value);
+    renderImpossible(document.getElementById("searchImpossibleInput").value);
+    renderMissionSection("weekly");
+    renderMissionSection("monthly");
+    renderPlayers();
+    updateMissionTimers();
+  } catch (err) {
+    console.warn("Usando datos locales (no se pudo conectar a Supabase):", err);
+  }
+}
+
+/* ================= PANEL ADMIN (SUPABASE AUTH + REST) ================= */
+let adminToken = "";
+try { adminToken = sessionStorage.getItem("hal_admin_token") || ""; } catch(e) {}
+
+function setAdminMsg(elId, text, ok){
+  const el = document.getElementById(elId);
+  if (!el) return;
+  el.innerHTML = text ? `<div class="admin-msg ${ok ? "ok" : "err"}">${escapeHtml(text)}</div>` : "";
+}
+
+function sbConfig(){
+  return {
+    url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""),
+    key: String(SUPABASE_ANON_KEY || "").trim()
+  };
+}
+
+function updateAdminUI(){
+  const authBox = document.getElementById("adminAuthBox");
+  const panelBox = document.getElementById("adminPanelBox");
+  if (!authBox || !panelBox) return;
+  if (adminToken){
+    authBox.classList.add("hidden");
+    panelBox.classList.remove("hidden");
+    populateAdminSelects();
+    renderAdminManageList();
+  } else {
+    authBox.classList.remove("hidden");
+    panelBox.classList.add("hidden");
+  }
+}
+
+function populateAdminSelects(){
+  const sel = document.getElementById("admRecItem");
+  if (!sel) return;
+  const groups = [
+    ["Lista", "levels", levelsData],
+    ["Challenge", "challenges", challengesData],
+    ["Impossible", "impossible", impossibleData],
+    ["Semanal", "weekly", weeklyMissionsData],
+    ["Mensual", "monthly", monthlyMissionsData]
+  ];
+  sel.innerHTML = "";
+  groups.forEach(([label, type, arr]) => {
+    arr.forEach(item => {
+      const opt = document.createElement("option");
+      opt.value = `${type}|||${item.name}`;
+      opt.textContent = `[${label}] ${item.name}`;
+      sel.appendChild(opt);
+    });
+  });
+}
+
+function renderAdminManageList(){
+  const box = document.getElementById("admManageList");
+  if (!box) return;
+  const all = [
+    ...levelsData.map(x => ({ ...x, listType: "levels" })),
+    ...challengesData.map(x => ({ ...x, listType: "challenges" })),
+    ...impossibleData.map(x => ({ ...x, listType: "impossible" })),
+    ...weeklyMissionsData.map(x => ({ ...x, listType: "weekly" })),
+    ...monthlyMissionsData.map(x => ({ ...x, listType: "monthly" }))
+  ];
+  box.innerHTML = all.map(item => `
+    <div class="admin-list-row">
+      <span><b>[${escapeHtml(item.listType)}]</b> ${escapeHtml(item.name)} · Récords: ${(item.records || []).length}</span>
+      <button class="admin-del-btn" data-del-type="${escapeHtml(item.listType)}" data-del-name="${escapeHtml(item.name)}" type="button">Eliminar</button>
+    </div>`).join("") || `<div class="cleared-empty">No hay elementos aún.</div>`;
+
+  box.querySelectorAll(".admin-del-btn").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const { url, key } = sbConfig();
+      if (!url || !key) return setAdminMsg("adminPanelMsg", "Primero pega SUPABASE_URL y SUPABASE_ANON_KEY en el HTML.", false);
+      const t = btn.dataset.delType;
+      const n = btn.dataset.delName;
+      try {
+        const res = await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(t)}&name=eq.${encodeURIComponent(n)}`, {
+          method: "DELETE",
+          headers: { apikey: key, Authorization: "Bearer " + adminToken }
+        });
+        if (!res.ok) throw new Error("No autorizado o error al eliminar.");
+        setAdminMsg("adminPanelMsg", `Eliminado: ${n}`, true);
+        await loadFromSupabase();
+        populateAdminSelects();
+        renderAdminManageList();
+      } catch (err) {
+        setAdminMsg("adminPanelMsg", err.message, false);
+      }
+    });
+  });
+}
+
+document.querySelectorAll(".admin-tab").forEach(tab => {
+  tab.addEventListener("click", () => {
+    document.querySelectorAll(".admin-tab").forEach(t => t.classList.remove("active"));
+    tab.classList.add("active");
+    ["item", "record", "player", "manage"].forEach(k => {
+      document.getElementById("atab-" + k).classList.toggle("hidden", tab.dataset.atab !== k);
+    });
+    setAdminMsg("adminPanelMsg", "", true);
+  });
+});
+
+document.getElementById("adminLoginBtn").addEventListener("click", async () => {
+  const { url, key } = sbConfig();
+  if (!url || !key) return setAdminMsg("adminAuthMsg", "Primero pega tu SUPABASE_URL y SUPABASE_ANON_KEY arriba en index.html.", false);
+  const email = document.getElementById("adminEmail").value.trim();
+  const password = document.getElementById("adminPass").value;
+  if (!email || !password) return setAdminMsg("adminAuthMsg", "Ingresa correo y contraseña.", false);
+  try {
+    const res = await fetch(`${url}/auth/v1/token?grant_type=password`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json" },
+      body: JSON.stringify({ email, password })
+    });
+    const data = await res.json();
+    if (!res.ok || !data.access_token) throw new Error(data.error_description || data.msg || "Credenciales incorrectas.");
+    adminToken = data.access_token;
+    try { sessionStorage.setItem("hal_admin_token", adminToken); } catch(e) {}
+    document.getElementById("adminUserLabel").textContent = "Conectado como " + email;
+    setAdminMsg("adminAuthMsg", "", true);
+    updateAdminUI();
+  } catch (err) {
+    setAdminMsg("adminAuthMsg", err.message, false);
+  }
+});
+
+document.getElementById("adminLogoutBtn").addEventListener("click", () => {
+  adminToken = "";
+  try { sessionStorage.removeItem("hal_admin_token"); } catch(e) {}
+  updateAdminUI();
+});
+
+document.getElementById("admSaveItemBtn").addEventListener("click", async () => {
+  const { url, key } = sbConfig();
+  if (!url || !key) return setAdminMsg("adminPanelMsg", "Falta configurar SUPABASE_URL y SUPABASE_ANON_KEY.", false);
+  const list_type = document.getElementById("admType").value;
+  const name = document.getElementById("admName").value.trim();
+  if (!name) return setAdminMsg("adminPanelMsg", "Escribe el nombre del nivel.", false);
+  const payload = {
+    list_type,
+    name,
+    creator: document.getElementById("admCreator").value.trim(),
+    verifier: document.getElementById("admVerifier").value.trim(),
+    diff: document.getElementById("admDiff").value,
+    level_id: document.getElementById("admLevelId").value.trim(),
+    points: Number(document.getElementById("admPoints").value || 0),
+    difficulty: Number(document.getElementById("admDifficulty").value || 0),
+    duration: document.getElementById("admDuration").value.trim() || "00:00",
+    thumbnail: document.getElementById("admThumb").value.trim(),
+    video_id: document.getElementById("admVideo").value.trim(),
+    start_date: (list_type === "weekly" || list_type === "monthly") ? new Date().toISOString() : null,
+    days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
+    records: []
+  };
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_items?on_conflict=list_type,name`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + adminToken,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates"
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("No se pudo guardar. Verifica tu sesión de admin.");
+    setAdminMsg("adminPanelMsg", `Guardado "${name}" en Supabase.`, true);
+    await loadFromSupabase();
+    populateAdminSelects();
+    renderAdminManageList();
+  } catch (err) {
+    setAdminMsg("adminPanelMsg", err.message, false);
+  }
+});
+
+document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
+  const { url, key } = sbConfig();
+  if (!url || !key) return setAdminMsg("adminPanelMsg", "Falta configurar SUPABASE_URL y SUPABASE_ANON_KEY.", false);
+  const val = document.getElementById("admRecItem").value;
+  if (!val) return setAdminMsg("adminPanelMsg", "Selecciona un nivel o misión.", false);
+  const [list_type, name] = val.split("|||");
+  const player = document.getElementById("admRecPlayer").value.trim();
+  const pct = Number(document.getElementById("admRecPct").value || 100);
+  const first = document.getElementById("admRecFirst").value === "true";
+  if (!player) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
+
+  const pools = { levels: levelsData, challenges: challengesData, impossible: impossibleData, weekly: weeklyMissionsData, monthly: monthlyMissionsData };
+  const target = (pools[list_type] || []).find(x => x.name === name);
+  if (!target) return setAdminMsg("adminPanelMsg", "No se encontró el nivel.", false);
+
+  const nextRecords = (target.records || []).filter(r => normName(r.player) !== normName(player));
+  nextRecords.push({ player, pct, first });
+
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(list_type)}&name=eq.${encodeURIComponent(name)}`, {
+      method: "PATCH",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + adminToken,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({ records: nextRecords })
+    });
+    if (!res.ok) throw new Error("No se pudo guardar el récord.");
+    setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado en ${name}.`, true);
+    await loadFromSupabase();
+    populateAdminSelects();
+    renderAdminManageList();
+  } catch (err) {
+    setAdminMsg("adminPanelMsg", err.message, false);
+  }
+});
+
+document.getElementById("admSavePlBtn").addEventListener("click", async () => {
+  const { url, key } = sbConfig();
+  if (!url || !key) return setAdminMsg("adminPanelMsg", "Falta configurar SUPABASE_URL y SUPABASE_ANON_KEY.", false);
+  const name = document.getElementById("admPlName").value.trim();
+  if (!name) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
+  const payload = {
+    name,
+    flag: document.getElementById("admPlFlag").value.trim() || "🌐",
+    avatar: document.getElementById("admPlAvatar").value.trim(),
+    join_date: document.getElementById("admPlDate").value || null
+  };
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_players?on_conflict=name`, {
+      method: "POST",
+      headers: {
+        apikey: key,
+        Authorization: "Bearer " + adminToken,
+        "Content-Type": "application/json",
+        Prefer: "resolution=merge-duplicates"
+      },
+      body: JSON.stringify(payload)
+    });
+    if (!res.ok) throw new Error("No se pudo guardar el jugador.");
+    setAdminMsg("adminPanelMsg", `Perfil de ${name} guardado en Supabase.`, true);
+    await loadFromSupabase();
+  } catch (err) {
+    setAdminMsg("adminPanelMsg", err.message, false);
+  }
+});
+
 /* ================= ARRANQUE ================= */
 renderLevels("");
 renderChallenges("");
+renderImpossible("");
+renderMissionSection("weekly");
+renderMissionSection("monthly");
 renderPlayers();
+updateMissionTimers();
+setInterval(updateMissionTimers, 1000);
+updateAdminUI();
 showPage("home");
+loadFromSupabase();
 </script>
 </body>
 </html>
