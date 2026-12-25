@@ -639,6 +639,35 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 @keyframes numPop{from{opacity:.4;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
 .sr-item .num{animation:numPop .45s ease both}
+
+/* ===== Selector de Escala / Puntajes (Admin) ===== */
+.scale-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:.8rem;margin-bottom:1rem}
+.scale-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:.6rem;margin:.8rem 0 1.2rem}
+.scale-card{
+  background:rgba(17,22,42,.82);border:1px solid rgba(168,85,247,.28);border-radius:12px;
+  padding:.68rem .6rem;text-align:center;cursor:pointer;transition:all .18s ease;color:#f8fafc;font-family:inherit;
+}
+.scale-card:hover{transform:translateY(-2px);border-color:#38bdf8;background:rgba(30,41,78,.92);box-shadow:0 6px 18px rgba(56,189,248,.16)}
+.scale-card.anchor{border-color:#fbbf24;background:rgba(251,191,36,.1);box-shadow:0 0 14px rgba(251,191,36,.18)}
+.scale-card .sc-lvl{font-size:.68rem;font-weight:800;text-transform:uppercase;letter-spacing:.6px;color:#94a3b8;margin-bottom:.25rem}
+.scale-card .sc-diff{font-size:1.05rem;font-weight:900;color:#c4b5fd}
+.scale-card .sc-pts{font-size:.82rem;font-weight:700;color:#4ade80;margin-top:.12rem}
+.scale-card .sc-tag{display:inline-block;margin-top:.28rem;font-size:.62rem;font-weight:800;padding:1px 6px;border-radius:999px;background:rgba(251,191,36,.2);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
+.scale-mid-box{
+  background:rgba(15,23,42,.78);border:1px solid rgba(56,189,248,.28);border-radius:14px;
+  padding:1rem;margin-top:.8rem
+}
+.scale-mid-box h4{font-size:.94rem;color:#7dd3fc;margin-bottom:.25rem}
+.scale-mid-box p{font-size:.8rem;color:#94a3b8;margin-bottom:.75rem}
+.scale-preview{
+  margin-top:.7rem;padding:.65rem .85rem;border-radius:10px;
+  background:rgba(124,58,237,.14);border:1px solid rgba(168,85,247,.32);
+  font-size:.83rem;color:#e9d5ff;display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap
+}
+.scale-reserve-note{
+  font-size:.79rem;color:#cbd5e1;background:rgba(56,189,248,.08);
+  border-left:3px solid #38bdf8;padding:.55rem .8rem;border-radius:0 8px 8px 0;margin-bottom:.9rem
+}
 </style>
 </head>
 <body>
@@ -843,6 +872,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="record" type="button">+ Récord / Vencedor</button>
         <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
+        <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
       </div>
 
       <div id="atab-item">
@@ -894,7 +924,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           </div>
           <div class="admin-field">
             <label for="admDifficulty">Puntos de dificultad (para orden)</label>
-            <input type="number" id="admDifficulty" value="50" step="1">
+            <input type="number" id="admDifficulty" value="50" step="0.01">
           </div>
           <div class="admin-field">
             <label for="admDuration">Duración</label>
@@ -971,6 +1001,62 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
       <div id="atab-manage" class="hidden">
         <div id="admManageList"></div>
+      </div>
+
+      <div id="atab-scale" class="hidden">
+        <div class="scale-controls">
+          <div class="admin-field">
+            <label for="scaleModeSel">Lista / Modo</label>
+            <select id="scaleModeSel">
+              <option value="levels">Lista Principal</option>
+              <option value="challenges">Challenge List</option>
+              <option value="impossible">Impossible List</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="scaleCatSel">Categoría de dificultad</label>
+            <select id="scaleCatSel">
+              <option value="easy">Easy</option>
+              <option value="normal">Normal</option>
+              <option value="hard">Hard</option>
+              <option value="harder">Harder</option>
+              <option value="insane">Insane</option>
+              <option value="easy-demon">Easy Demon</option>
+              <option value="medium-demon" selected>Medium Demon</option>
+              <option value="hard-demon">Hard Demon</option>
+              <option value="insane-demon">Insane Demon</option>
+              <option value="extreme-demon">Extreme Demon</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="scale-reserve-note" id="scaleReserveNote">
+          Haz clic en cualquier tarjeta (<strong>1/10 a 10/10</strong>) para cargar automáticamente su <strong>Dificultad (diff)</strong> y sus <strong>Puntos (pts)</strong> al formulario de nivel.
+        </div>
+
+        <div class="scale-grid" id="scaleGrid"></div>
+
+        <div class="scale-mid-box">
+          <h4>¿Más de 10 niveles o uno intermedio? (Escala infinita)</h4>
+          <p>Como <code>difficulty</code> acepta decimales, siempre puedes insertar niveles entre dos existentes o crear un nuevo Top #1 sin tocar los niveles anteriores.</p>
+          <div class="scale-controls" style="margin-bottom:.5rem">
+            <div class="admin-field">
+              <label for="scaleLowSel">Nivel más fácil (A)</label>
+              <select id="scaleLowSel"></select>
+            </div>
+            <div class="admin-field">
+              <label for="scaleHighSel">Nivel más difícil (B)</label>
+              <select id="scaleHighSel"></select>
+            </div>
+          </div>
+          <div class="admin-actions" style="margin-top:.4rem">
+            <button class="btn btn-primary" id="scaleApplyMidBtn" type="button" style="padding:.55rem 1.05rem;font-size:.86rem">Aplicar punto intermedio</button>
+            <button class="btn btn-ghost" id="scaleNewTopBtn" type="button" style="padding:.55rem 1.05rem;font-size:.86rem">+ Nuevo Top #1 (sobre el máximo)</button>
+          </div>
+          <div class="scale-preview" id="scalePreview">
+            <span>Selecciona dos niveles o pulsa <strong>+ Nuevo Top #1</strong> para calcular.</span>
+          </div>
+        </div>
       </div>
 
       <div id="adminPanelMsg"></div>
@@ -1884,7 +1970,11 @@ async function throwSbError(res, fallback){
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","manage"].forEach(k => document.getElementById("atab-" + k).classList.toggle("hidden", t !== k));
+  ["item","record","player","manage","scale"].forEach(k => {
+    const el = document.getElementById("atab-" + k);
+    if (el) el.classList.toggle("hidden", t !== k);
+  });
+  if (t === "scale") renderScaleTab();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -2064,6 +2154,218 @@ setInterval(updateMissionTimers, 1000);
 updateAdminUI();
 showPage("home");
 loadFromSupabase();
+
+/* ===== Selector de Escala y Puntos (Base real Hall of List) ===== */
+const HAL_SCALES = {
+  levels: {
+    label: "Lista Principal",
+    reserve: "Reserva futura (+50 niveles encima de Extreme #10): diff 330–820 (+10 c/u) · pts 600–1600 (+20 c/u). Puedes usar decimales (ej: 82.5) entre cualquier par de niveles.",
+    cats: {
+      "easy":          { d:[1,1.4,1.9,2.3,2.8,3.2,3.7,4.1,4.6,5],      p:[10,12,13,15,17,18,20,22,23,25] },
+      "normal":        { d:[6,6.3,6.7,7,7.3,7.7,8,8.3,8.7,9],          p:[28,30,32,34,36,38,40,42,44,46] },
+      "hard":          { d:[10,12,14,16,18,20,22,24,25,27],            p:[50,52,55,57,60,62,65,67,70,72], anchors:{0:"HOUSE OF BLOOD"} },
+      "harder":        { d:[28,30,32,34,36,38,40,41,43,44],            p:[75,77,79,82,84,86,88,91,93,95] },
+      "insane":        { d:[45,47,49,51,53,55,57,58,60,61],            p:[98,100,102,105,107,109,111,114,116,118] },
+      "easy-demon":    { d:[62,65,67,69,71,73,74,76,77,79],            p:[120,125,128,130,133,135,138,140,143,145], anchors:{1:"850"} },
+      "medium-demon":  { d:[80,84,88,92,96,100,104,108,111,115],       p:[150,156,161,167,172,178,183,189,194,200], anchors:{0:"SPITERMAN"} },
+      "hard-demon":    { d:[120,125,130,135,140,145,150,155,160,165],  p:[210,218,226,233,241,249,257,264,272,280] },
+      "insane-demon":  { d:[170,176,182,188,194,200,206,212,218,225],  p:[290,300,310,320,330,340,350,360,370,380] },
+      "extreme-demon": { d:[230,240,250,260,270,280,290,300,310,320],  p:[400,420,440,460,480,500,520,540,560,580] }
+    }
+  },
+  challenges: {
+    label: "Challenge List",
+    reserve: "Reserva futura (+50 challenges encima de Extreme #10): diff 510–1000 (+10 c/u) · pts 620–1600 (+20 c/u).",
+    cats: {
+      "easy":          { d:[5,6,7,8,9,10,11,12,13,14],                 p:[5,6,7,8,9,10,11,12,13,14] },
+      "normal":        { d:[15,16.5,18,19.5,21,22.5,24,26,27.5,29],    p:[16,18,20,22,24,26,28,30,32,34] },
+      "hard":          { d:[35,36,37,38,39,40,41,42,43,44],            p:[40,42,45,47,50,52,55,57,60,62], anchors:{0:"JUMP"} },
+      "harder":        { d:[45,46,48,50,55,59,63,68,72,76],            p:[65,70,75,80,83,86,89,92,95,98], anchors:{3:"FLOATING BALL Z"} },
+      "insane":        { d:[80,83,87,90,93,97,100,103,107,110],        p:[100,105,110,115,120,125,130,135,140,145], anchors:{0:"WAVED TRIALS"} },
+      "easy-demon":    { d:[115,120,125,130,135,140,145,150,155,160],  p:[150,155,160,165,170,175,180,185,190,195] },
+      "medium-demon":  { d:[165,171,177,183,189,195,201,207,214,220],  p:[205,211,217,223,229,235,241,248,254,260] },
+      "hard-demon":    { d:[225,232,239,246,253,260,267,275,282,290],  p:[270,278,286,294,302,310,318,325,333,340] },
+      "insane-demon":  { d:[300,309,318,327,336,345,354,363,371,380],  p:[350,360,370,380,390,400,410,420,430,440] },
+      "extreme-demon": { d:[390,402,414,426,438,450,462,475,487,500],  p:[460,476,491,507,522,538,553,569,584,600] }
+    }
+  },
+  impossible: {
+    label: "Impossible List",
+    reserve: "Reserva futura (+50 niveles encima de Pure Impossible #10): diff 860–1850 (+20 c/u) · pts IMP 2600–7500 (+100 c/u).",
+    cats: {
+      "entry": { label:"Entry Impossible",      d:[350,365,380,395,410,425,440,455,470,485], p:[700,760,820,880,940,1000,1060,1120,1180,1240] },
+      "mid":   { label:"Mid Impossible",        d:[500,518,536,554,572,590,608,626,644,662], p:[1300,1365,1430,1495,1560,1625,1690,1755,1820,1885] },
+      "high":  { label:"High / Pure Impossible",d:[680,699,718,737,756,775,794,813,831,850], p:[1950,2010,2070,2130,2190,2250,2310,2370,2430,2500] }
+    }
+  }
+};
+
+function getScaleListArr(mode){
+  if (mode === "challenges") return challengesData;
+  if (mode === "impossible") return impossibleData;
+  return levelsData;
+}
+
+function estimateRankForDiff(mode, diffVal){
+  const arr = getScaleListArr(mode).slice().sort((a,b) => (b.difficulty||0) - (a.difficulty||0));
+  let rank = 1;
+  for (const it of arr){
+    if ((Number(it.difficulty) || 0) > diffVal) rank++;
+  }
+  return rank;
+}
+
+function populateScaleCategories(){
+  const modeSel = document.getElementById("scaleModeSel");
+  const catSel = document.getElementById("scaleCatSel");
+  if (!modeSel || !catSel) return;
+  const mode = modeSel.value;
+  const prev = catSel.value;
+  if (mode === "impossible"){
+    catSel.innerHTML = `
+      <option value="entry">Entry Impossible</option>
+      <option value="mid">Mid Impossible</option>
+      <option value="high">High / Pure Impossible</option>`;
+    if (["entry","mid","high"].includes(prev)) catSel.value = prev;
+  } else {
+    catSel.innerHTML = `
+      <option value="easy">Easy</option>
+      <option value="normal">Normal</option>
+      <option value="hard">Hard</option>
+      <option value="harder">Harder</option>
+      <option value="insane">Insane</option>
+      <option value="easy-demon">Easy Demon</option>
+      <option value="medium-demon">Medium Demon</option>
+      <option value="hard-demon">Hard Demon</option>
+      <option value="insane-demon">Insane Demon</option>
+      <option value="extreme-demon">Extreme Demon</option>`;
+    catSel.value = HAL_SCALES[mode].cats[prev] ? prev : "medium-demon";
+  }
+}
+
+function renderScaleTab(){
+  const modeSel = document.getElementById("scaleModeSel");
+  const catSel = document.getElementById("scaleCatSel");
+  const grid = document.getElementById("scaleGrid");
+  const note = document.getElementById("scaleReserveNote");
+  const lowSel = document.getElementById("scaleLowSel");
+  const highSel = document.getElementById("scaleHighSel");
+  if (!modeSel || !catSel || !grid) return;
+
+  const mode = modeSel.value;
+  if (!HAL_SCALES[mode].cats[catSel.value]) populateScaleCategories();
+  const cat = catSel.value;
+  const info = HAL_SCALES[mode].cats[cat];
+
+  if (note) note.innerHTML = `<strong>${HAL_SCALES[mode].label}:</strong> ${HAL_SCALES[mode].reserve}`;
+
+  grid.innerHTML = info.d.map((dv, i) => {
+    const pv = info.p[i];
+    const anchorName = info.anchors && info.anchors[i];
+    const est = estimateRankForDiff(mode, dv);
+    return `<button type="button" class="scale-card${anchorName ? " anchor" : ""}" data-sdiff="${dv}" data-spts="${pv}">
+      <div class="sc-lvl">Nivel ${i+1}/10 · ~#${est}</div>
+      <div class="sc-diff">diff ${dv}</div>
+      <div class="sc-pts">${pv} pts</div>
+      ${anchorName ? `<div class="sc-tag">${anchorName}</div>` : ""}
+    </button>`;
+  }).join("");
+
+  grid.querySelectorAll(".scale-card").forEach(btn => {
+    btn.addEventListener("click", () => {
+      const dv = btn.dataset.sdiff;
+      const pv = btn.dataset.spts;
+      document.getElementById("admType").value = mode;
+      if (mode !== "impossible") document.getElementById("admDiff").value = cat;
+      else document.getElementById("admDiff").value = "extreme-demon";
+      document.getElementById("admDifficulty").value = dv;
+      document.getElementById("admPoints").value = pv;
+      switchAdminTab("item");
+      const msg = document.getElementById("adminPanelMsg");
+      if (msg) msg.innerHTML = `<div class="admin-msg ok">Aplicado desde Escala: <strong>diff ${dv}</strong> · <strong>${pv} pts</strong> (${HAL_SCALES[mode].label}).</div>`;
+    });
+  });
+
+  // Populate midpoint dropdowns with real items in the selected list
+  const arr = getScaleListArr(mode).slice().sort((a,b) => (a.difficulty||0) - (b.difficulty||0));
+  if (lowSel && highSel){
+    if (!arr.length){
+      lowSel.innerHTML = `<option value="">(Sin niveles aún)</option>`;
+      highSel.innerHTML = `<option value="">(Sin niveles aún)</option>`;
+    } else {
+      const opts = arr.map(it => `<option value="${it.difficulty}|${it.points}">${it.name} (diff ${it.difficulty} · ${it.points} pts)</option>`).join("");
+      lowSel.innerHTML = opts;
+      highSel.innerHTML = opts;
+      if (arr.length >= 2){ lowSel.selectedIndex = 0; highSel.selectedIndex = arr.length - 1; }
+    }
+    updateScaleMidPreview();
+  }
+}
+
+function updateScaleMidPreview(){
+  const mode = document.getElementById("scaleModeSel")?.value || "levels";
+  const lowVal = document.getElementById("scaleLowSel")?.value || "";
+  const highVal = document.getElementById("scaleHighSel")?.value || "";
+  const box = document.getElementById("scalePreview");
+  if (!box) return;
+  if (!lowVal || !highVal){
+    box.innerHTML = `<span>Agrega al menos 1 nivel o usa <strong>+ Nuevo Top #1</strong>.</span>`;
+    return;
+  }
+  const [d1, p1] = lowVal.split("|").map(Number);
+  const [d2, p2] = highVal.split("|").map(Number);
+  const midD = Number(((d1 + d2) / 2).toFixed(2));
+  const midP = Number(((p1 + p2) / 2).toFixed(2));
+  const est = estimateRankForDiff(mode, midD);
+  box.innerHTML = `<span>Punto medio sugerido: <strong>diff ${midD}</strong> · <strong>${midP} pts</strong></span><span>Puesto estimado: <strong>#${est}</strong></span>`;
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const modeSel = document.getElementById("scaleModeSel");
+  const catSel = document.getElementById("scaleCatSel");
+  const lowSel = document.getElementById("scaleLowSel");
+  const highSel = document.getElementById("scaleHighSel");
+  const applyMid = document.getElementById("scaleApplyMidBtn");
+  const newTop = document.getElementById("scaleNewTopBtn");
+
+  if (modeSel) modeSel.addEventListener("change", () => { populateScaleCategories(); renderScaleTab(); });
+  if (catSel) catSel.addEventListener("change", renderScaleTab);
+  if (lowSel) lowSel.addEventListener("change", updateScaleMidPreview);
+  if (highSel) highSel.addEventListener("change", updateScaleMidPreview);
+
+  if (applyMid) applyMid.addEventListener("click", () => {
+    const mode = modeSel.value;
+    const lv = lowSel.value, hv = highSel.value;
+    if (!lv || !hv) return;
+    const [d1, p1] = lv.split("|").map(Number);
+    const [d2, p2] = hv.split("|").map(Number);
+    const midD = Number(((d1 + d2) / 2).toFixed(2));
+    const midP = Number(((p1 + p2) / 2).toFixed(2));
+    document.getElementById("admType").value = mode;
+    document.getElementById("admDifficulty").value = midD;
+    document.getElementById("admPoints").value = midP;
+    switchAdminTab("item");
+    const msg = document.getElementById("adminPanelMsg");
+    if (msg) msg.innerHTML = `<div class="admin-msg ok">Punto intermedio cargado: <strong>diff ${midD}</strong> · <strong>${midP} pts</strong>.</div>`;
+  });
+
+  if (newTop) newTop.addEventListener("click", () => {
+    const mode = modeSel.value;
+    const arr = getScaleListArr(mode);
+    const maxD = arr.length ? Math.max(...arr.map(x => Number(x.difficulty) || 0)) : (mode === "impossible" ? 330 : 0);
+    const maxP = arr.length ? Math.max(...arr.map(x => Number(x.points) || 0)) : (mode === "impossible" ? 600 : 0);
+    const stepD = mode === "impossible" ? 20 : 10;
+    const stepP = mode === "impossible" ? 100 : 20;
+    const nextD = Number((maxD + stepD).toFixed(2));
+    const nextP = Number((maxP + stepP).toFixed(2));
+    document.getElementById("admType").value = mode;
+    document.getElementById("admDifficulty").value = nextD;
+    document.getElementById("admPoints").value = nextP;
+    switchAdminTab("item");
+    const msg = document.getElementById("adminPanelMsg");
+    if (msg) msg.innerHTML = `<div class="admin-msg ok">Nuevo Top #1 cargado sobre el máximo actual: <strong>diff ${nextD}</strong> · <strong>${nextP} pts</strong>.</div>`;
+  });
+});
 </script>
 </body>
 </html>
