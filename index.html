@@ -1160,6 +1160,70 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .tag-log-entry{padding:.26rem 0;border-bottom:1px solid rgba(148,163,184,.12);color:#cbd5e1}
 .tag-log-entry:last-child{border-bottom:none}
 .tag-log-entry strong{color:#fde68a}
+
+/* ===== Página pública Enviar Récord & Bandeja Admin Envíos ===== */
+.submit-wrap{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:1rem}
+.submit-rules{
+  background:linear-gradient(135deg, rgba(124,58,237,.16), rgba(15,23,42,.88));
+  border:1px solid rgba(168,85,247,.42);border-radius:16px;padding:1rem 1.15rem;
+}
+.submit-rules h3{font-size:.98rem;font-weight:900;color:#fde68a;margin:0 0 .5rem}
+.submit-rules ul{margin:0;padding-left:1.2rem;color:#e2e8f0;font-size:.86rem;line-height:1.58}
+.submit-discord-row{
+  margin-top:.75rem;padding-top:.7rem;border-top:1px solid rgba(148,163,184,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap;font-size:.82rem;color:#cbd5e1
+}
+.submit-discord-btn{
+  display:inline-flex;align-items:center;gap:.4rem;padding:.45rem .85rem;border-radius:10px;
+  background:#5865F2;color:#fff;font-weight:800;font-size:.8rem;border:none;cursor:pointer;text-decoration:none;
+}
+.submit-discord-btn:hover{filter:brightness(1.1)}
+.submit-card{
+  background:rgba(13,18,38,.9);border:1px solid rgba(148,163,184,.22);border-radius:18px;
+  padding:1.2rem;display:grid;grid-template-columns:1fr 1fr;gap:.88rem;
+  box-shadow:0 16px 40px rgba(0,0,0,.42);
+}
+.submit-card .full{grid-column:1 / -1}
+@media(max-width:640px){.submit-card{grid-template-columns:1fr}}
+.submit-upload-row{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap}
+.submit-upload-btn{
+  display:inline-flex;align-items:center;gap:.38rem;padding:.52rem .85rem;border-radius:10px;
+  background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.5);color:#e0f2fe;
+  font-size:.8rem;font-weight:800;cursor:pointer;white-space:nowrap;font-family:inherit;
+}
+.submit-upload-btn:hover{background:rgba(56,189,248,.28)}
+.submit-preview-img{max-width:220px;max-height:130px;border-radius:10px;border:1px solid rgba(148,163,184,.28);margin-top:.45rem;object-fit:cover;display:block}
+.sub-filter-bar{display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.85rem}
+.sub-filter-btn{
+  padding:.32rem .72rem;border-radius:999px;border:1px solid rgba(148,163,184,.26);
+  background:rgba(15,23,42,.7);color:#cbd5e1;font-size:.76rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.sub-filter-btn.active{background:linear-gradient(135deg,#7c3aed,#2563eb);border-color:#93c5fd;color:#fff}
+.sub-card{
+  background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.2);border-left:4px solid #38bdf8;
+  border-radius:12px;padding:.82rem .95rem;margin-bottom:.6rem;display:flex;flex-direction:column;gap:.48rem;
+}
+.sub-card.st-approved{border-left-color:#10b981;opacity:.88}
+.sub-card.st-rejected{border-left-color:#ef4444;opacity:.75}
+.sub-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
+.sub-title{font-size:.96rem;font-weight:900;color:#fff}
+.sub-badges{display:flex;gap:.35rem;flex-wrap:wrap;align-items:center}
+.sub-pill{font-size:.68rem;font-weight:800;padding:.18rem .52rem;border-radius:999px;background:rgba(168,85,247,.2);border:1px solid rgba(168,85,247,.45);color:#e9d5ff}
+.sub-pill.ok{background:rgba(16,185,129,.18);border-color:rgba(52,211,153,.5);color:#a7f3d0}
+.sub-pill.bad{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
+.sub-pill.pend{background:rgba(245,158,11,.18);border-color:rgba(251,191,36,.5);color:#fde68a}
+.sub-meta{font-size:.78rem;color:#94a3b8;display:flex;gap:.75rem;flex-wrap:wrap;align-items:center}
+.sub-meta a{color:#7dd3fc;font-weight:800;text-decoration:none}
+.sub-meta a:hover{text-decoration:underline}
+.sub-actions{display:flex;gap:.42rem;flex-wrap:wrap}
+.sub-btn{
+  padding:.34rem .68rem;border-radius:8px;border:1px solid rgba(148,163,184,.28);
+  background:rgba(30,41,59,.8);color:#e2e8f0;font-size:.74rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.sub-btn.ok{background:rgba(16,185,129,.22);border-color:rgba(52,211,153,.6);color:#d1fae5}
+.sub-btn.load{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.55);color:#e0f2fe}
+.sub-btn.bad{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
+
 </style>
 </head>
 <body>
@@ -1190,7 +1254,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <button class="icon-pill" id="soundToggleBtn" type="button" title="Activar o silenciar efectos de sonido" aria-label="SFX">
         <span id="soundIcon">🔊</span>
       </button>
-      <button class="nav-cta" data-discord="1">Enviar Nivel</button>
+      <button class="nav-cta" data-page="submit">Enviar Récord</button>
     </div>
   </div>
 </nav>
@@ -1375,6 +1439,71 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   </section>
 
   <!-- ===== PANEL ADMIN ===== -->
+  <section id="sec-submit" class="hidden">
+    <div class="sec-head">
+      <h2>ENVIAR RÉCORD</h2>
+      <p>Envía tu progreso de Lista, Challenge, Misión o Impossible directo al equipo de revisión.</p>
+    </div>
+    <div class="submit-wrap">
+      <div class="submit-rules">
+        <h3>Reglas para que tu récord sea aprobado</h3>
+        <ul>
+          <li><strong>Cheat Indicator obligatorio</strong> visible durante toda la run.</li>
+          <li>Video completo <strong>sin cortes ni ediciones</strong> (desde antes del intento hasta el final).</li>
+          <li>Pega el <strong>enlace directo</strong> de YouTube, Google Drive o plataforma de video.</li>
+          <li>Solo <strong>1 envío cada 5 minutos</strong> y sin repetir el mismo nivel.</li>
+        </ul>
+        <div class="submit-discord-row">
+          <span>¿Todavía <strong>no estás agregado en la lista</strong>? Envía tus datos primero en Discord.</span>
+          <a class="submit-discord-btn" href="https://discord.gg/AMUnJUNvd" target="_blank" rel="noopener">Unirse a Discord</a>
+        </div>
+      </div>
+
+      <div class="submit-card">
+        <div class="admin-field">
+          <label for="subPlayerName">Tu nombre exacto en el juego (de la lista)</label>
+          <input type="text" id="subPlayerName" list="subPlayerList" placeholder="Ej: XESS20" autocomplete="off">
+          <datalist id="subPlayerList"></datalist>
+        </div>
+        <div class="admin-field">
+          <label for="subCategory">Categoría del nivel</label>
+          <select id="subCategory">
+            <option value="levels">Lista Principal</option>
+            <option value="challenges">Challenge</option>
+            <option value="missions">Misión (Semanal / Mensual)</option>
+            <option value="impossible">Impossible</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label for="subLevelSelect">Elige el nivel</label>
+          <select id="subLevelSelect"></select>
+        </div>
+        <div class="admin-field">
+          <label for="subPct">Porcentaje conseguido (%)</label>
+          <input type="number" id="subPct" min="1" max="100" value="100">
+        </div>
+        <div class="admin-field full">
+          <label for="subVideoUrl">Link del video (YouTube, Drive, etc.)</label>
+          <input type="url" id="subVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+        <div class="admin-field full">
+          <label for="subShotUrl">Foto / captura de prueba (opcional)</label>
+          <div class="submit-upload-row">
+            <input type="file" id="subFileInput" accept="image/*" style="display:none">
+            <button type="button" class="submit-upload-btn" id="subUploadBtn">📤 Subir captura</button>
+            <input type="url" id="subShotUrl" placeholder="O pega aquí el enlace de la imagen" style="flex:1;min-width:190px">
+          </div>
+          <div id="subUploadStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.25rem"></div>
+          <img id="subShotPreview" class="submit-preview-img hidden" alt="Vista previa captura">
+        </div>
+        <div class="full" style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
+          <button type="button" class="btn-main" id="subSendBtn">Enviar récord a revisión</button>
+        </div>
+        <div class="full" id="subMsg"></div>
+      </div>
+    </div>
+  </section>
+
   <section id="sec-admin" class="hidden">
     <div class="section-head">
       <h2>Panel Administrador</h2>
@@ -1406,6 +1535,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div class="admin-tabs">
         <button class="admin-tab active" data-atab="item" type="button">+ Nivel / Misión</button>
         <button class="admin-tab" data-atab="record" type="button">+ Récord / Vencedor</button>
+        <button class="admin-tab" data-atab="subs" type="button">📥 Envíos</button>
         <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
@@ -1576,6 +1706,15 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <div class="admin-actions">
           <button class="btn btn-primary" id="admSavePlBtn" type="button">Guardar Jugador</button>
         </div>
+      </div>
+
+      <div id="atab-subs" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem">
+          <div style="font-size:.86rem;color:#cbd5e1">Revisa los récords enviados por la comunidad, ordenados del más reciente al más antiguo.</div>
+          <button type="button" class="btn-soft" id="admRefreshSubsBtn">Actualizar</button>
+        </div>
+        <div class="sub-filter-bar" id="admSubsFilterBar"></div>
+        <div id="admSubsList"></div>
       </div>
 
       <div id="atab-manage" class="hidden">
@@ -2046,6 +2185,7 @@ const sections = {
   impossible: document.getElementById("sec-impossible"),
   famous: document.getElementById("sec-famous"),
   achievements: document.getElementById("sec-achievements"),
+  submit: document.getElementById("sec-submit"),
   weekly: document.getElementById("sec-weekly"),
   monthly: document.getElementById("sec-monthly"),
   detail: document.getElementById("sec-detail"),
@@ -2653,6 +2793,8 @@ async function loadFromSupabase(){
     renderMissionSection("monthly");
     renderMissionsPopover();
     renderPlayers();
+    if (typeof populateSubmitPlayers === "function") populateSubmitPlayers();
+    if (typeof populateSubmitLevels === "function") populateSubmitLevels();
     updateMissionTimers();
     updateHomeStats();
   } catch (err) {
@@ -2703,13 +2845,14 @@ function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/
 function switchAdminTab(t){
   if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach" || t === "tags")) t = "item";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","manage","scale","ach","tags"].forEach(k => {
+  ["item","record","player","subs","manage","scale","ach","tags"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
   if (t === "scale") renderScaleTab();
   if (t === "ach") renderAchievementsFeed();
   if (t === "tags") renderTagsAdminTab();
+  if (t === "subs") loadSubmissions();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -2875,7 +3018,15 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
   if (!player) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
   const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
   const target = (pools[list_type] || []).find(x => x.name === name); if (!target) return;
-  const nextRecords = (target.records || []).filter(r => normName(r.player) !== normName(player));
+  const existingRec = (target.records || []).find(r => normName(r.player) === normName(player));
+  if (existingRec){
+    return setAdminMsg("adminPanelMsg", `El jugador "${player}" ya está registrado en este récord (${Number(existingRec.pct || 0)}%). Para modificarlo, usa Gestionar.`, false);
+  }
+  const isMissionType = (list_type === "weekly" || list_type === "monthly");
+  if (!isMissionType && typeof AUTO_INCLUDE_VERIFIER !== "undefined" && AUTO_INCLUDE_VERIFIER && target.verifier && normName(target.verifier) === normName(player)){
+    return setAdminMsg("adminPanelMsg", `El jugador "${player}" ya figura como Verificador (100%) de "${name}". No es necesario agregarlo de nuevo.`, false);
+  }
+  const nextRecords = (target.records || []).slice();
   nextRecords.push({ player, pct, first });
   try {
     const res = await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(list_type)}&name=eq.${encodeURIComponent(name)}`, {
@@ -3827,6 +3978,313 @@ document.addEventListener("DOMContentLoaded", () => {
     setAdminMsg("adminPanelMsg", `Etiqueta "${name}" creada.`, true);
   });
 });
+
+/* ================= SISTEMA ENVIAR RÉCORD + STORAGE + BANDEJA ADMIN ================= */
+var SUB_COOLDOWN_MS = 5 * 60 * 1000;
+var SUB_COOLDOWN_KEY = "hal_last_sub_ts";
+var SUB_SENT_KEY = "hal_sent_subs_v1";
+var submissionsData = [];
+var subsFilter = "pending";
+
+var SUB_CAT_LABELS = {
+  levels: "Lista Principal",
+  challenges: "Challenge",
+  missions: "Misión",
+  weekly: "Misión Semanal",
+  monthly: "Misión Mensual",
+  impossible: "Impossible"
+};
+
+function populateSubmitPlayers(){
+  const dl = document.getElementById("subPlayerList");
+  if (!dl || typeof sortedPlayers !== "function") return;
+  const list = sortedPlayers();
+  dl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name)}"></option>`).join("");
+}
+
+function populateSubmitLevels(){
+  const catSel = document.getElementById("subCategory");
+  const lvlSel = document.getElementById("subLevelSelect");
+  if (!catSel || !lvlSel) return;
+  const cat = catSel.value;
+  let items = [];
+  if (cat === "levels") items = (levelsData || []).map(x => ({ name:x.name, type:"levels", label:`${x.name} (${x.points || 0} pts)` }));
+  else if (cat === "challenges") items = (challengesData || []).map(x => ({ name:x.name, type:"challenges", label:`${x.name} (${x.points || 0} pts)` }));
+  else if (cat === "impossible") items = (impossibleData || []).map(x => ({ name:x.name, type:"impossible", label:`${x.name} (${x.points || 0} pts)` }));
+  else if (cat === "missions"){
+    const w = (weeklyMissionsData || []).map(x => ({ name:x.name, type:"weekly", label:`[Semanal] ${x.name} (${x.points || 0} pts)` }));
+    const m = (monthlyMissionsData || []).map(x => ({ name:x.name, type:"monthly", label:`[Mensual] ${x.name} (${x.points || 0} pts)` }));
+    items = [...w, ...m];
+  }
+  if (!items.length){
+    lvlSel.innerHTML = `<option value="">(Aún no hay niveles en esta categoría)</option>`;
+    return;
+  }
+  lvlSel.innerHTML = items.map(it => `<option value="${escapeHtml(it.type)}|||${escapeHtml(it.name)}">${escapeHtml(it.label)}</option>`).join("");
+}
+
+async function uploadImageToSupabase(file){
+  const { url, key } = sbConfig();
+  if (!url || !key) throw new Error("Supabase no está configurado.");
+  const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const safeName = `sub_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const endpoint = `${url}/storage/v1/object/hal-images/${safeName}`;
+  const res = await fetch(endpoint, {
+    method: "POST",
+    headers: {
+      apikey: key,
+      Authorization: "Bearer " + (adminToken || key),
+      "Content-Type": file.type || "image/png",
+      "x-upsert": "true"
+    },
+    body: file
+  });
+  if (!res.ok){
+    throw new Error("No se pudo subir la imagen. Asegúrate de haber creado el bucket público 'hal-images' en Supabase → Storage, o pega el enlace directo.");
+  }
+  return `${url}/storage/v1/object/public/hal-images/${safeName}`;
+}
+
+function setSubMsg(text, ok){
+  const box = document.getElementById("subMsg");
+  if (!box) return;
+  box.innerHTML = text ? `<div class="admin-msg ${ok ? "ok" : "err"}">${escapeHtml(text)}</div>` : "";
+}
+
+async function loadSubmissions(){
+  const listEl = document.getElementById("admSubsList");
+  if (!adminToken){
+    if (listEl) listEl.innerHTML = `<div style="color:#94a3b8;font-size:.82rem">Inicia sesión para ver los envíos.</div>`;
+    return;
+  }
+  const { url, key } = sbConfig();
+  if (listEl) listEl.innerHTML = `<div style="color:#94a3b8;font-size:.82rem">Cargando envíos...</div>`;
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_submissions?select=*&order=created_at.desc`, {
+      headers: { apikey: key, Authorization: "Bearer " + adminToken }
+    });
+    if (!res.ok) throw new Error("Aún no se encuentra la tabla hal_submissions en Supabase. Ejecuta el SQL primero.");
+    submissionsData = await res.json();
+    renderSubmissionsAdmin();
+  } catch(err){
+    if (listEl) listEl.innerHTML = `<div class="admin-msg err">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function updateSubmissionStatus(id, status){
+  const { url, key } = sbConfig();
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_submissions?id=eq.${id}`, {
+      method: "PATCH",
+      headers: { apikey: key, Authorization: "Bearer " + adminToken, "Content-Type": "application/json" },
+      body: JSON.stringify({ status })
+    });
+    if (!res.ok) throw new Error("No se pudo actualizar el estado.");
+    await loadSubmissions();
+  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+}
+
+async function deleteSubmission(id){
+  if (!confirm("¿Eliminar este envío permanentemente?")) return;
+  const { url, key } = sbConfig();
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_submissions?id=eq.${id}`, {
+      method: "DELETE",
+      headers: { apikey: key, Authorization: "Bearer " + adminToken }
+    });
+    if (!res.ok) throw new Error("No se pudo eliminar el envío.");
+    await loadSubmissions();
+  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+}
+
+function renderSubmissionsAdmin(){
+  const filterBar = document.getElementById("admSubsFilterBar");
+  const listEl = document.getElementById("admSubsList");
+  if (!listEl) return;
+  const arr = Array.isArray(submissionsData) ? submissionsData : [];
+  if (filterBar){
+    const pendCount = arr.filter(x => x.status === "pending").length;
+    const pills = [
+      { k:"pending", l:`Pendientes (${pendCount})` },
+      { k:"all", l:`Todos (${arr.length})` },
+      { k:"levels", l:"Lista" },
+      { k:"challenges", l:"Challenge" },
+      { k:"missions", l:"Misión" },
+      { k:"impossible", l:"Impossible" },
+      { k:"approved", l:"✓ Listos" },
+      { k:"rejected", l:"Rechazados" }
+    ];
+    filterBar.innerHTML = pills.map(p => `<button type="button" class="sub-filter-btn ${subsFilter === p.k ? "active" : ""}" data-sf="${p.k}">${p.l}</button>`).join("");
+    filterBar.querySelectorAll("[data-sf]").forEach(btn => {
+      btn.addEventListener("click", () => { subsFilter = btn.dataset.sf; renderSubmissionsAdmin(); });
+    });
+  }
+  const filtered = arr.filter(s => {
+    if (subsFilter === "all") return true;
+    if (subsFilter === "pending" || subsFilter === "approved" || subsFilter === "rejected") return s.status === subsFilter;
+    if (subsFilter === "missions") return s.category === "weekly" || s.category === "monthly" || s.category === "missions";
+    return s.category === subsFilter;
+  });
+  if (!filtered.length){
+    listEl.innerHTML = `<div style="color:#94a3b8;text-align:center;padding:1rem;font-size:.84rem">No hay envíos en esta vista.</div>`;
+    return;
+  }
+  listEl.innerHTML = filtered.map(s => {
+    const dt = s.created_at ? new Date(s.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+    const stCls = s.status === "approved" ? "ok" : s.status === "rejected" ? "bad" : "pend";
+    const stLbl = s.status === "approved" ? "✓ Listo" : s.status === "rejected" ? "Rechazado" : "Pendiente";
+    const catLbl = SUB_CAT_LABELS[s.category] || s.category;
+    const shotHtml = s.screenshot_url ? `<a href="${escapeHtml(s.screenshot_url)}" target="_blank" rel="noopener">🖼 Ver captura</a>` : "";
+    return `<div class="sub-card st-${escapeHtml(s.status || "pending")}">
+      <div class="sub-top">
+        <div class="sub-title">${escapeHtml(s.player_name)} · ${escapeHtml(s.level_name)} (${Number(s.pct || 100)}%)</div>
+        <div class="sub-badges">
+          <span class="sub-pill">${escapeHtml(catLbl)}</span>
+          <span class="sub-pill ${stCls}">${stLbl}</span>
+        </div>
+      </div>
+      <div class="sub-meta">
+        <span>🕒 ${escapeHtml(dt)}</span>
+        <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver video</a>
+        ${shotHtml}
+      </div>
+      <div class="sub-actions">
+        <button type="button" class="sub-btn ok" data-sub-ok="${s.id}">✓ Listo</button>
+        <button type="button" class="sub-btn load" data-sub-load="${s.id}">Cargar en + Récord</button>
+        <button type="button" class="sub-btn bad" data-sub-bad="${s.id}">✕ Rechazar</button>
+        <button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  listEl.querySelectorAll("[data-sub-ok]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subOk, "approved")));
+  listEl.querySelectorAll("[data-sub-bad]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subBad, "rejected")));
+  listEl.querySelectorAll("[data-sub-del]").forEach(b => b.addEventListener("click", () => deleteSubmission(b.dataset.subDel)));
+  listEl.querySelectorAll("[data-sub-load]").forEach(b => b.addEventListener("click", () => {
+    const item = (submissionsData || []).find(x => String(x.id) === String(b.dataset.subLoad));
+    if (!item) return;
+    switchAdminTab("record");
+    populateAdminSelects();
+    const sel = document.getElementById("admRecItem");
+    const targetVal = `${item.category}|||${item.level_name}`;
+    if (sel) sel.value = targetVal;
+    const plInp = document.getElementById("admRecPlayer");
+    if (plInp) plInp.value = item.player_name || "";
+    const pctInp = document.getElementById("admRecPct");
+    if (pctInp) pctInp.value = Number(item.pct || 100);
+    if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
+    setAdminMsg("adminPanelMsg", `Cargado envío de "${item.player_name}" para "${item.level_name}". Revisa y dale Guardar.`, true);
+  }));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const catSel = document.getElementById("subCategory");
+  if (catSel) catSel.addEventListener("change", populateSubmitLevels);
+
+  // Also refresh when opening Enviar Récord
+  document.querySelectorAll('[data-page="submit"]').forEach(btn => {
+    btn.addEventListener("click", () => { populateSubmitPlayers(); populateSubmitLevels(); });
+  });
+
+  // Upload screenshot directly to Supabase Storage
+  const upBtn = document.getElementById("subUploadBtn");
+  const fileInp = document.getElementById("subFileInput");
+  const shotUrl = document.getElementById("subShotUrl");
+  const shotPrev = document.getElementById("subShotPreview");
+  const upStatus = document.getElementById("subUploadStatus");
+  if (upBtn && fileInp){
+    upBtn.addEventListener("click", () => fileInp.click());
+    fileInp.addEventListener("change", async () => {
+      const f = fileInp.files && fileInp.files[0];
+      if (!f) return;
+      if (upStatus) upStatus.textContent = "Subiendo imagen a internet...";
+      upBtn.disabled = true;
+      try {
+        const publicUrl = await uploadImageToSupabase(f);
+        if (shotUrl) shotUrl.value = publicUrl;
+        if (shotPrev){ shotPrev.src = publicUrl; shotPrev.classList.remove("hidden"); }
+        if (upStatus) upStatus.textContent = "Captura subida correctamente.";
+      } catch(err){
+        if (upStatus) upStatus.textContent = err.message;
+      } finally {
+        upBtn.disabled = false;
+      }
+    });
+  }
+  if (shotUrl && shotPrev){
+    shotUrl.addEventListener("input", () => {
+      const v = shotUrl.value.trim();
+      if (v){ shotPrev.src = v; shotPrev.classList.remove("hidden"); }
+      else shotPrev.classList.add("hidden");
+    });
+  }
+
+  // Send submission
+  const sendBtn = document.getElementById("subSendBtn");
+  if (sendBtn){
+    sendBtn.addEventListener("click", async () => {
+      const player = (document.getElementById("subPlayerName").value || "").trim();
+      const lvlVal = (document.getElementById("subLevelSelect").value || "").trim();
+      const pct = Math.max(1, Math.min(100, Number(document.getElementById("subPct").value || 100)));
+      const video = (document.getElementById("subVideoUrl").value || "").trim();
+      const shot = (document.getElementById("subShotUrl").value || "").trim();
+
+      if (!player) return setSubMsg("Escribe tu nombre de usuario exacto de la lista.", false);
+      if (!lvlVal || !lvlVal.includes("|||")) return setSubMsg("Elige un nivel de la lista.", false);
+      if (!video || !/^https?:\/\//i.test(video)) return setSubMsg("Pega un enlace de video válido (que empiece con http:// o https://).", false);
+
+      const [category, level_name] = lvlVal.split("|||");
+      const dupKey = `${normName(player)}||${normName(level_name)}`;
+      let sent = [];
+      try { sent = JSON.parse(localStorage.getItem(SUB_SENT_KEY) || "[]"); } catch(e){}
+      if (sent.includes(dupKey)){
+        return setSubMsg("Ya enviaste este nivel con ese usuario. Espera a que el Admin lo revise.", false);
+      }
+
+      const lastTs = Number(localStorage.getItem(SUB_COOLDOWN_KEY) || 0);
+      const waitMs = SUB_COOLDOWN_MS - (Date.now() - lastTs);
+      if (waitMs > 0){
+        const mins = Math.floor(waitMs / 60000);
+        const secs = Math.ceil((waitMs % 60000) / 1000);
+        return setSubMsg(`Espera ${mins}:${String(secs).padStart(2,"0")} antes de enviar otro récord.`, false);
+      }
+
+      sendBtn.disabled = true;
+      setSubMsg("Enviando récord...", true);
+      try {
+        const { url, key } = sbConfig();
+        const res = await fetch(`${url}/rest/v1/hal_submissions`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            category, player_name: player, level_name, pct,
+            video_url: video, screenshot_url: shot || null, status: "pending"
+          })
+        });
+        if (!res.ok) throw new Error("No se pudo enviar. Verifica que la tabla hal_submissions ya esté creada en Supabase.");
+        sent.push(dupKey);
+        try {
+          localStorage.setItem(SUB_SENT_KEY, JSON.stringify(sent));
+          localStorage.setItem(SUB_COOLDOWN_KEY, String(Date.now()));
+        } catch(e){}
+        SFX.success();
+        setSubMsg(`¡Enviado! Tu récord de "${level_name}" (${pct}%) quedó en revisión. Podrás enviar otro en 5 minutos.`, true);
+        document.getElementById("subVideoUrl").value = "";
+        document.getElementById("subShotUrl").value = "";
+        if (shotPrev) shotPrev.classList.add("hidden");
+        if (upStatus) upStatus.textContent = "";
+      } catch(err){
+        setSubMsg(err.message, false);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  }
+
+  const refBtn = document.getElementById("admRefreshSubsBtn");
+  if (refBtn) refBtn.addEventListener("click", loadSubmissions);
+});
+
 /* ================= ARRANQUE ================= */
 renderLevels("");
 renderChallenges("");
