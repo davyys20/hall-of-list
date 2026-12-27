@@ -1013,23 +1013,30 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
 /* ===== Botón lateral + Drawer izquierdo de Etiquetas ===== */
 .tags-side-btn{
-  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:125;
-  display:flex;flex-direction:column;align-items:center;gap:.25rem;
-  padding:.62rem .42rem;border-radius:0 14px 14px 0;cursor:pointer;
-  background:linear-gradient(180deg, rgba(49,16,95,.96), rgba(15,23,42,.96));
-  border:1px solid rgba(168,85,247,.52);border-left:none;color:#f3e8ff;
-  font-family:inherit;font-size:.68rem;font-weight:900;letter-spacing:.5px;
-  box-shadow:6px 0 22px rgba(0,0,0,.48), 0 0 14px rgba(168,85,247,.26);
-  transition:transform .18s,padding .18s,border-color .18s;
-  writing-mode:vertical-rl;text-orientation:mixed;
+  position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:130;
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.62rem 1rem;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
+  border:1.5px solid rgba(251,191,36,.75);color:#ffffff;
+  font-family:inherit;font-size:.82rem;font-weight:900;letter-spacing:.45px;
+  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 20px rgba(124,58,237,.52);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
 }
-.tags-side-btn:hover{padding-left:.6rem;border-color:#38bdf8;color:#fff}
+.tags-side-btn:hover{
+  transform:translateY(-50%) scale(1.06);
+  border-color:#fde047;
+  box-shadow:0 14px 34px rgba(0,0,0,.65), 0 0 28px rgba(56,189,248,.58);
+}
+@media(max-width:640px){
+  .tags-side-btn{right:12px;top:auto;bottom:76px;transform:none;padding:.5rem .85rem;font-size:.76rem}
+  .tags-side-btn:hover{transform:scale(1.04)}
+}
 .tags-drawer-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.62);backdrop-filter:blur(3px);z-index:270}
 .tags-drawer{
-  position:fixed;left:0;top:0;bottom:0;width:min(365px, 90vw);z-index:280;
+  position:fixed;right:0;top:0;bottom:0;width:min(370px, 92vw);z-index:280;
   background:linear-gradient(180deg, #0f1328 0%, #090b1a 100%);
-  border-right:1.5px solid rgba(168,85,247,.42);
-  box-shadow:18px 0 50px rgba(0,0,0,.72);
+  border-left:1.5px solid rgba(168,85,247,.48);
+  box-shadow:-18px 0 50px rgba(0,0,0,.72);
   display:flex;flex-direction:column;overflow:hidden;
   transform:translateX(0);transition:transform .25s cubic-bezier(.22,1,.36,1);
 }
@@ -1645,7 +1652,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 <!-- ===== Botón flotante y panel compacto de Misiones en esquina ===== -->
 <div class="missions-backdrop hidden" id="missionsBackdrop"></div>
 
-<button class="tags-side-btn" id="tagsSideBtn" type="button" title="Ver Etiquetas">🏷 ETIQUETAS</button>
+<button class="tags-side-btn" id="tagsSideBtn" type="button" title="Ver Etiquetas">🏷 Etiquetas</button>
 <div class="tags-drawer-backdrop hidden" id="tagsDrawerBackdrop"></div>
 <aside class="tags-drawer hidden" id="tagsDrawer" aria-label="Catálogo de Etiquetas">
   <div class="td-head">
@@ -2428,7 +2435,7 @@ function renderPlayers(){
   }
 }
 
-let playerIndex = 0;
+var playerIndex = 0;
 function findItemByName(arr, name){ const s = sortItems(arr); const item = s.find(l => l.name === name); return item ? { item, pos: s.indexOf(item) + 1 } : null; }
 function getPlayerBadges(p, rankIdx){
   const badges = [];
@@ -2557,7 +2564,7 @@ async function loadFromSupabase(){
 }
 
 /* ================= PANEL ADMIN ================= */
-let adminToken = "", editingItemState = null;
+var adminToken = "", editingItemState = null;
 try { adminToken = sessionStorage.getItem("hal_admin_token") || ""; } catch(e) {}
 function setAdminMsg(elId, text, ok){ const el = document.getElementById(elId); if (el) el.innerHTML = text ? `<div class="admin-msg ${ok ? "ok" : "err"}">${escapeHtml(text)}</div>` : ""; }
 async function throwSbError(res, fallback){
@@ -2570,10 +2577,10 @@ async function throwSbError(res, fallback){
    Agrega aquí el correo exacto del usuario creado en Supabase Auth para limitar sus pestañas.
    Solo verá: + Nivel / Misión, + Récord / Vencedor y + Jugador.
    (NO guardes contraseñas en este archivo: Supabase las encripta en el servidor). */
-const LIMITED_ADMIN_EMAILS = [
+var LIMITED_ADMIN_EMAILS = [
   "hackerblk@hall-of-list.local"
 ];
-let adminEmail = "";
+var adminEmail = "";
 try { adminEmail = sessionStorage.getItem("hal_admin_email") || ""; } catch(e) {}
 function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
@@ -2614,7 +2621,7 @@ function updateAdminUI(){
   p.classList.toggle("hidden", !adminToken);
   if (adminToken){ populateAdminSelects(); renderAdminManageList(); applyAdminRoleUI(); }
 }
-let recCatFilter = "all";
+var recCatFilter = "all";
 function populateAdminSelects(){
   const sel = document.getElementById("admRecItem"); if (!sel) return;
   sel.innerHTML = "";
@@ -2798,23 +2805,10 @@ document.getElementById("admSavePlBtn").addEventListener("click", async () => {
   } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
 });
 
-/* ================= ARRANQUE ================= */
-renderLevels("");
-renderChallenges("");
-renderImpossible("");
-renderMissionSection("weekly");
-renderMissionSection("monthly");
-renderMissionsPopover();
-renderPlayers();
-updateMissionTimers();
-updateHomeStats();
-setInterval(updateMissionTimers, 1000);
-updateAdminUI();
-showPage("home");
-loadFromSupabase();
+/* (Bloque ARRANQUE movido al final del script para evitar errores de inicialización) */
 
 /* ===== Selector de Escala y Puntos (Base real Hall of List) ===== */
-const HAL_SCALES = {
+var HAL_SCALES = {
   levels: {
     label: "Lista Principal",
     reserve: "Reserva futura (+50 niveles encima de Extreme #10): diff 330–820 (+10 c/u) · pts 600–1600 (+20 c/u). Puedes usar decimales (ej: 82.5) entre cualquier par de niveles.",
@@ -3026,7 +3020,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ===== Pickers desplegables de Banderas y Jugadores (Admin) ===== */
-const HAL_FLAGS = [
+var HAL_FLAGS = [
   ["🇪🇨","Ecuador"],["🇨🇴","Colombia"],["🇲🇽","México"],["🇦🇷","Argentina"],["🇨🇱","Chile"],
   ["🇵🇪","Perú"],["🇪🇸","España"],["🇺🇸","Estados Unidos"],["🇧🇷","Brasil"],["🇻🇪","Venezuela"],
   ["🇺🇾","Uruguay"],["🇵🇾","Paraguay"],["🇧🇴","Bolivia"],["🇨🇷","Costa Rica"],["🇵🇦","Panamá"],
@@ -3216,9 +3210,9 @@ function bindGenericPlayerPicker(btnId, menuId, searchId, listId, inputId, wrapI
 }
 
 /* ===== Sección Logros (Supabase hal_achievements con respaldo localStorage) ===== */
-const ACH_STORAGE_KEY = "hal_achievements_local_v1";
-let achievementsData = [];
-let achFilterCat = "all";
+var ACH_STORAGE_KEY = "hal_achievements_local_v1";
+var achievementsData = [];
+var achFilterCat = "all";
 
 function loadLocalAchievements(){
   try {
@@ -3261,7 +3255,7 @@ async function loadAchievements(){
 function renderAchievementsFeed(){
   const feed = document.getElementById("achFeed");
   if (!feed) return;
-  const list = achievementsData.filter(a => achFilterCat === "all" || a.category === achFilterCat);
+  const list = (Array.isArray(achievementsData) ? achievementsData : []).filter(a => achFilterCat === "all" || a.category === achFilterCat);
   if (!list.length){
     feed.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin publicaciones en esta categoría</div><div class="card-meta">Cuando el Owner publique logros aquí, aparecerán ordenados de más reciente a más antiguo.</div></div></div>`;
     return;
@@ -3294,7 +3288,7 @@ function renderAchievementsFeed(){
 
   const homeGrid = document.getElementById("homeAchGrid");
   if (homeGrid){
-    const recent = achievementsData.slice(0, 3);
+    const recent = (Array.isArray(achievementsData) ? achievementsData : []).slice(0, 3);
     homeGrid.innerHTML = recent.map(a => {
       const dt = a.created_at ? new Date(a.created_at).toLocaleDateString("es-ES", { day:"numeric", month:"short" }) : "";
       return `<div class="home-ach-card" data-open-ach="1">
@@ -3464,21 +3458,21 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ===== Sistema de Etiquetas (Flairs estilo Reddit · 3 por carita GD = 30 base) ===== */
-const TAGS_STORAGE_KEY = "hal_tags_state_v1";
-const TAG_ICON_MAP = {
+var TAGS_STORAGE_KEY = "hal_tags_state_v1";
+var TAG_ICON_MAP = {
   "easy":"assets/Easy.png","normal":"assets/Normal.png","hard":"assets/HARD.png",
   "harder":"assets/HARDER%20feature.png","insane":"assets/INSANE%20epic.png",
   "easy-demon":"assets/EASY%20DEMON%20feature.png","medium-demon":"assets/MEDIUM%20DEMON.png",
   "hard-demon":"assets/HARD%20DEMON%20feature.png","insane-demon":"assets/INSANE%20DEMON.png",
   "extreme-demon":"assets/EXTREME%20DEMON%20epic.png"
 };
-const TAG_DIFF_LABELS = {
+var TAG_DIFF_LABELS = {
   "easy":"Easy","normal":"Normal","hard":"Hard","harder":"Harder","insane":"Insane",
   "easy-demon":"Easy Demon","medium-demon":"Medium Demon","hard-demon":"Hard Demon",
   "insane-demon":"Insane Demon","extreme-demon":"Extreme Demon"
 };
 
-const HAL_DEFAULT_TAGS = [
+var HAL_DEFAULT_TAGS = [
   // Easy (3)
   { id:"e1", name:"Recién Llegado", diff:"easy", color:"#0ea5e9", req:"Aparecer en el Ranking", auto:p => p.points >= 1 },
   { id:"e2", name:"Primer Paso",    diff:"easy", color:"#0284c7", req:"Completar 1 nivel de la Lista", auto:p => p.levelsCleared.length >= 1 },
@@ -3521,13 +3515,13 @@ const HAL_DEFAULT_TAGS = [
   { id:"xd3", name:"Inmortal",      diff:"extreme-demon", color:"#e11d48", req:"Completar 1 nivel de la Impossible List", auto:p => p.impossibleCleared.length >= 1 }
 ];
 
-let tagsState = { autoEnabled:true, customTags:[], manualGrants:{}, logs:[] };
+var tagsState = { autoEnabled:true, customTags:[], manualGrants:{}, logs:[] };
 try {
   const raw = localStorage.getItem(TAGS_STORAGE_KEY);
   if (raw) tagsState = { ...tagsState, ...JSON.parse(raw) };
 } catch(e){}
 function saveTagsState(){ try { localStorage.setItem(TAGS_STORAGE_KEY, JSON.stringify(tagsState)); } catch(e){} }
-function getAllTags(){ return [...HAL_DEFAULT_TAGS, ...(tagsState.customTags || [])]; }
+function getAllTags(){ return [...(Array.isArray(HAL_DEFAULT_TAGS) ? HAL_DEFAULT_TAGS : []), ...((tagsState && Array.isArray(tagsState.customTags)) ? tagsState.customTags : [])]; }
 function getPlayerEarnedTags(p, rankIdx){
   const all = getAllTags();
   const manualList = tagsState.manualGrants[normName(p.name)] || [];
@@ -3674,6 +3668,20 @@ document.addEventListener("DOMContentLoaded", () => {
     setAdminMsg("adminPanelMsg", `Etiqueta "${name}" creada.`, true);
   });
 });
+/* ================= ARRANQUE ================= */
+renderLevels("");
+renderChallenges("");
+renderImpossible("");
+renderMissionSection("weekly");
+renderMissionSection("monthly");
+renderMissionsPopover();
+renderPlayers();
+updateMissionTimers();
+updateHomeStats();
+setInterval(updateMissionTimers, 1000);
+updateAdminUI();
+showPage("home");
+loadFromSupabase();
 </script>
 </body>
 </html>
