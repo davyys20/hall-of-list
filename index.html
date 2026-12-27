@@ -1711,7 +1711,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div id="atab-subs" class="hidden">
         <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem">
           <div style="font-size:.86rem;color:#cbd5e1">Revisa los récords enviados por la comunidad, ordenados del más reciente al más antiguo.</div>
-          <button type="button" class="btn-soft" id="admRefreshSubsBtn">Actualizar</button>
+          <button type="button" class="sub-btn load" id="admRefreshSubsBtn" style="padding:.42rem .85rem">↻ Actualizar</button>
         </div>
         <div class="sub-filter-bar" id="admSubsFilterBar"></div>
         <div id="admSubsList"></div>
@@ -4063,7 +4063,11 @@ async function loadSubmissions(){
     const res = await fetch(`${url}/rest/v1/hal_submissions?select=*&order=created_at.desc`, {
       headers: { apikey: key, Authorization: "Bearer " + adminToken }
     });
-    if (!res.ok) throw new Error("Aún no se encuentra la tabla hal_submissions en Supabase. Ejecuta el SQL primero.");
+    if (!res.ok){
+      let detail = "";
+      try { const j = await res.json(); detail = j.message || j.error || j.hint || JSON.stringify(j); } catch(e){ try { detail = await res.text(); } catch(_){} }
+      throw new Error(`Error Supabase (${res.status}): ${detail || "No se pudo leer hal_submissions"}`);
+    }
     submissionsData = await res.json();
     renderSubmissionsAdmin();
   } catch(err){
