@@ -892,7 +892,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div class="admin-grid">
         <div class="admin-field">
           <label for="adminEmail">Correo de administrador</label>
-          <input type="email" id="adminEmail" placeholder="tu-correo@ejemplo.com">
+          <input type="email" id="adminEmail" placeholder="correo@ejemplo.com (Admin o Mod)">
         </div>
         <div class="admin-field">
           <label for="adminPass">Contraseña</label>
@@ -2030,8 +2030,38 @@ async function throwSbError(res, fallback){
   if (res.status === 401){ adminToken = ""; try { sessionStorage.removeItem("hal_admin_token"); } catch(e) {} updateAdminUI(); msg = "Sesión expirada (401). Vuelve a iniciar sesión."; }
   throw new Error(msg + " (HTTP " + res.status + ")");
 }
+/* ===== Control de roles del Panel Admin (moderadores con acceso limitado) =====
+   Agrega aquí el correo exacto del usuario creado en Supabase Auth para limitar sus pestañas.
+   Solo verá: + Nivel / Misión, + Récord / Vencedor y + Jugador.
+   (NO guardes contraseñas en este archivo: Supabase las encripta en el servidor). */
+const LIMITED_ADMIN_EMAILS = [
+  "hackerblk@hall-of-list.local"
+];
+let adminEmail = "";
+try { adminEmail = sessionStorage.getItem("hal_admin_email") || ""; } catch(e) {}
+function isLimitedAdmin(){
+  return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
+}
+function applyAdminRoleUI(){
+  const limited = isLimitedAdmin();
+  ["manage","scale"].forEach(k => {
+    const btn = document.querySelector(`.admin-tab[data-atab="${k}"]`);
+    if (btn) btn.classList.toggle("hidden", limited);
+    const panel = document.getElementById("atab-" + k);
+    if (limited && panel) panel.classList.add("hidden");
+  });
+  const active = document.querySelector(".admin-tab.active");
+  if (limited && (!active || ["manage","scale"].includes(active.dataset.atab))){
+    switchAdminTab("item");
+  }
+  const lbl = document.getElementById("adminUserLabel");
+  if (lbl && adminEmail){
+    lbl.textContent = "Conectado como " + adminEmail + (limited ? " (Moderador)" : " (Admin)");
+  }
+}
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
+  if (isLimitedAdmin() && (t === "manage" || t === "scale")) t = "item";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
   ["item","record","player","manage","scale"].forEach(k => {
     const el = document.getElementById("atab-" + k);
@@ -2044,7 +2074,7 @@ function updateAdminUI(){
   if (!a || !p) return;
   a.classList.toggle("hidden", !!adminToken);
   p.classList.toggle("hidden", !adminToken);
-  if (adminToken){ populateAdminSelects(); renderAdminManageList(); }
+  if (adminToken){ populateAdminSelects(); renderAdminManageList(); applyAdminRoleUI(); }
 }
 function populateAdminSelects(){
   const sel = document.getElementById("admRecItem"); if (!sel) return;
@@ -2121,12 +2151,13 @@ document.getElementById("adminLoginBtn").addEventListener("click", async () => {
     const res = await fetch(`${url}/auth/v1/token?grant_type=password`, { method:"POST", headers:{ apikey:key, "Content-Type":"application/json" }, body:JSON.stringify({ email, password }) });
     const data = await res.json();
     if (!res.ok || !data.access_token) throw new Error(data.error_description || data.msg || "Credenciales incorrectas.");
-    adminToken = data.access_token; try { sessionStorage.setItem("hal_admin_token", adminToken); } catch(e) {}
-    document.getElementById("adminUserLabel").textContent = "Conectado como " + email;
+    adminToken = data.access_token; adminEmail = email;
+    try { sessionStorage.setItem("hal_admin_token", adminToken); sessionStorage.setItem("hal_admin_email", adminEmail); } catch(e) {}
+    applyAdminRoleUI();
     setAdminMsg("adminAuthMsg", "", true); SFX.success(); updateAdminUI();
   } catch (err) { setAdminMsg("adminAuthMsg", err.message, false); }
 });
-document.getElementById("adminLogoutBtn").addEventListener("click", () => { adminToken = ""; editingItemState = null; try { sessionStorage.removeItem("hal_admin_token"); } catch(e) {} updateAdminUI(); });
+document.getElementById("adminLogoutBtn").addEventListener("click", () => { adminToken = ""; adminEmail = ""; editingItemState = null; try { sessionStorage.removeItem("hal_admin_token"); sessionStorage.removeItem("hal_admin_email"); } catch(e) {} updateAdminUI(); });
 document.getElementById("admSaveItemBtn").addEventListener("click", async () => {
   const { url, key } = sbConfig();
   const list_type = document.getElementById("admType").value, name = document.getElementById("admName").value.trim();
