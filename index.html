@@ -1682,6 +1682,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="record" type="button">+ Récord / Vencedor</button>
         <button class="admin-tab" data-atab="subs" type="button">📥 Envíos Récords</button>
         <button class="admin-tab" data-atab="lvlsubs" type="button">📦 Envíos Niveles</button>
+        <button class="admin-tab" data-atab="modcheck" type="button">🛡️ Verificación Mod</button>
         <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
@@ -1876,6 +1877,19 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         </div>
         <div class="sub-filter-bar" id="admLvlSubsFilterBar"></div>
         <div id="admLvlSubsList"></div>
+      </div>
+
+      <div id="atab-modcheck" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem">
+          <div style="font-size:.86rem;color:#cbd5e1">Revisa en tiempo real qué marcó el <strong>Moderador</strong> como verificado (✓) o falso (✕), separado por récords y niveles.</div>
+          <button type="button" class="sub-btn load" id="admRefreshModCheckBtn" style="padding:.42rem .85rem">↻ Actualizar</button>
+        </div>
+        <div class="sub-filter-bar" id="modBranchBar">
+          <button type="button" class="sub-filter-btn active" data-mb="records">📥 Envíos de Récords</button>
+          <button type="button" class="sub-filter-btn" data-mb="levels">📦 Envíos de Niveles</button>
+        </div>
+        <div class="sub-filter-bar" id="modStatusBar"></div>
+        <div id="modCheckList"></div>
       </div>
 
       <div id="atab-manage" class="hidden">
@@ -2979,35 +2993,38 @@ async function throwSbError(res, fallback){
    Solo verá: + Nivel / Misión, + Récord / Vencedor y + Jugador.
    (NO guardes contraseñas en este archivo: Supabase las encripta en el servidor). */
 var LIMITED_ADMIN_EMAILS = [
-  "hackerblk@hall-of-list.local"
+  "hackerblk@hall-of-list.local",
+  "hackerblk@hardoflistening.local"
 ];
 var adminEmail = "";
 try { adminEmail = sessionStorage.getItem("hal_admin_email") || ""; } catch(e) {}
 function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
 }
+var MOD_ALLOWED_TABS = ["subs", "lvlsubs"];
+var OWNER_BLOCKED_FOR_MOD = ["item","record","player","manage","scale","ach","tags","modcheck"];
 function applyAdminRoleUI(){
   const limited = isLimitedAdmin();
-  ["manage","scale","ach","tags"].forEach(k => {
+  OWNER_BLOCKED_FOR_MOD.forEach(k => {
     const btn = document.querySelector(`.admin-tab[data-atab="${k}"]`);
     if (btn) btn.classList.toggle("hidden", limited);
     const panel = document.getElementById("atab-" + k);
     if (limited && panel) panel.classList.add("hidden");
   });
   const active = document.querySelector(".admin-tab.active");
-  if (limited && (!active || ["manage","scale","ach","tags"].includes(active.dataset.atab))){
-    switchAdminTab("item");
+  if (limited && (!active || !MOD_ALLOWED_TABS.includes(active.dataset.atab))){
+    switchAdminTab("subs");
   }
   const lbl = document.getElementById("adminUserLabel");
   if (lbl && adminEmail){
-    lbl.textContent = "Conectado como " + adminEmail + (limited ? " (Moderador)" : " (Admin)");
+    lbl.textContent = "Conectado como " + adminEmail + (limited ? " (Moderador · Solo Revisión)" : " (Admin)");
   }
 }
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
-  if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach" || t === "tags")) t = "item";
+  if (isLimitedAdmin() && !MOD_ALLOWED_TABS.includes(t)) t = "subs";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","subs","lvlsubs","manage","scale","ach","tags"].forEach(k => {
+  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
@@ -3016,6 +3033,7 @@ function switchAdminTab(t){
   if (t === "tags") renderTagsAdminTab();
   if (t === "subs") loadSubmissions();
   if (t === "lvlsubs") loadLevelSubmissions();
+  if (t === "modcheck") loadModCheckAll();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -4298,6 +4316,7 @@ async function updateSubmissionStatus(id, status){
 }
 
 async function deleteSubmission(id){
+  if (isLimitedAdmin()) return;
   if (!confirm("¿Eliminar este envío permanentemente?")) return;
   const { url, key } = sbConfig();
   try {
@@ -4362,10 +4381,10 @@ function renderSubmissionsAdmin(){
         ${shotHtml}
       </div>
       <div class="sub-actions">
-        <button type="button" class="sub-btn ok" data-sub-ok="${s.id}">✓ Listo</button>
-        <button type="button" class="sub-btn load" data-sub-load="${s.id}">Cargar en + Récord</button>
-        <button type="button" class="sub-btn bad" data-sub-bad="${s.id}">✕ Rechazar</button>
-        <button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>
+        <button type="button" class="sub-btn ok" data-sub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-sub-load="${s.id}">Cargar en + Récord</button>`}
+        <button type="button" class="sub-btn bad" data-sub-bad="${s.id}">${isLimitedAdmin() ? "✕ Falso" : "✕ Rechazar"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
       </div>
     </div>`;
   }).join("");
@@ -4604,6 +4623,7 @@ async function updateLevelSubStatus(id, status){
 }
 
 async function deleteLevelSub(id){
+  if (isLimitedAdmin()) return;
   if (!confirm("¿Eliminar este envío de nivel permanentemente?")) return;
   const { url, key } = sbConfig();
   try {
@@ -4670,10 +4690,10 @@ function renderLevelSubmissionsAdmin(){
         ${imgHtml}
       </div>
       <div class="sub-actions">
-        <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">✓ Listo</button>
-        <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
-        <button type="button" class="sub-btn bad" data-lsub-bad="${s.id}">✕ Rechazar</button>
-        <button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>
+        <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>`}
+        <button type="button" class="sub-btn bad" data-lsub-bad="${s.id}">${isLimitedAdmin() ? "✕ Falso" : "✕ Rechazar"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
       </div>
     </div>`;
   }).join("");
@@ -4809,6 +4829,153 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const refBtn = document.getElementById("admRefreshLvlSubsBtn");
   if (refBtn) refBtn.addEventListener("click", loadLevelSubmissions);
+});
+
+
+/* ================= VERIFICACIÓN DE MODERADORES (SOLO OWNER) ================= */
+var modCheckBranch = "records";
+var modCheckStatus = "approved";
+
+async function loadModCheckAll(){
+  await Promise.all([loadSubmissions(), loadLevelSubmissions()]);
+  renderModCheckPanel();
+}
+
+function renderModCheckPanel(){
+  const listEl = document.getElementById("modCheckList");
+  const statusBar = document.getElementById("modStatusBar");
+  if (!listEl) return;
+  const source = modCheckBranch === "records"
+    ? (Array.isArray(submissionsData) ? submissionsData : [])
+    : (Array.isArray(levelSubmissionsData) ? levelSubmissionsData : []);
+
+  const okCnt = source.filter(x => x.status === "approved").length;
+  const badCnt = source.filter(x => x.status === "rejected").length;
+  const pendCnt = source.filter(x => x.status === "pending").length;
+
+  document.querySelectorAll("#modBranchBar .sub-filter-btn").forEach(b => {
+    b.classList.toggle("active", b.dataset.mb === modCheckBranch);
+  });
+
+  if (statusBar){
+    const pills = [
+      { k:"approved", l:`✓ Aceptados (${okCnt})` },
+      { k:"rejected", l:`✕ Rechazados (${badCnt})` },
+      { k:"pending", l:`⏳ Pendientes (${pendCnt})` },
+      { k:"all", l:`Todos (${source.length})` }
+    ];
+    statusBar.innerHTML = pills.map(p => `<button type="button" class="sub-filter-btn ${modCheckStatus === p.k ? "active" : ""}" data-ms="${p.k}">${p.l}</button>`).join("");
+    statusBar.querySelectorAll("[data-ms]").forEach(b => b.addEventListener("click", () => {
+      modCheckStatus = b.dataset.ms;
+      renderModCheckPanel();
+    }));
+  }
+
+  const filtered = source.filter(x => modCheckStatus === "all" || x.status === modCheckStatus);
+  if (!filtered.length){
+    listEl.innerHTML = `<div style="color:#94a3b8;text-align:center;padding:1rem;font-size:.84rem">No hay elementos en esta rama.</div>`;
+    return;
+  }
+
+  if (modCheckBranch === "records"){
+    listEl.innerHTML = filtered.map(s => {
+      const dt = s.created_at ? new Date(s.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+      const stCls = s.status === "approved" ? "ok" : s.status === "rejected" ? "bad" : "pend";
+      const stLbl = s.status === "approved" ? "✓ Verificado por Mod" : s.status === "rejected" ? "✕ Rechazado por Mod" : "Pendiente";
+      const shot = s.screenshot_url ? `<a href="${escapeHtml(s.screenshot_url)}" target="_blank" rel="noopener">🖼 Ver captura</a>` : "";
+      return `<div class="sub-card st-${escapeHtml(s.status || "pending")}">
+        <div class="sub-top">
+          <div class="sub-title">${escapeHtml(s.player_name)} · ${escapeHtml(s.level_name)} (${Number(s.pct || 100)}%)</div>
+          <div class="sub-badges">
+            <span class="sub-pill">${escapeHtml(SUB_CAT_LABELS[s.category] || s.category)}</span>
+            <span class="sub-pill ${stCls}">${stLbl}</span>
+          </div>
+        </div>
+        <div class="sub-meta">
+          <span>🕒 ${escapeHtml(dt)}</span>
+          <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver video</a>
+          ${shot}
+        </div>
+        <div class="sub-actions">
+          <button type="button" class="sub-btn load" data-mc-loadrec="${s.id}">Cargar en + Récord</button>
+          <button type="button" class="sub-btn ok" data-mc-okrec="${s.id}">✓ Aprobar</button>
+          <button type="button" class="sub-btn bad" data-mc-badrec="${s.id}">✕ Rechazar</button>
+          <button type="button" class="sub-btn" data-mc-delrec="${s.id}">Eliminar</button>
+        </div>
+      </div>`;
+    }).join("");
+    listEl.querySelectorAll("[data-mc-okrec]").forEach(b => b.addEventListener("click", async () => { await updateSubmissionStatus(b.dataset.mcOkrec, "approved"); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-badrec]").forEach(b => b.addEventListener("click", async () => { await updateSubmissionStatus(b.dataset.mcBadrec, "rejected"); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-delrec]").forEach(b => b.addEventListener("click", async () => { await deleteSubmission(b.dataset.mcDelrec); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-loadrec]").forEach(b => b.addEventListener("click", () => {
+      const item = (submissionsData || []).find(x => String(x.id) === String(b.dataset.mcLoadrec));
+      if (!item) return;
+      switchAdminTab("record"); populateAdminSelects();
+      const sel = document.getElementById("admRecItem"); if (sel) sel.value = `${item.category}|||${item.level_name}`;
+      const pl = document.getElementById("admRecPlayer"); if (pl) pl.value = item.player_name || "";
+      const pct = document.getElementById("admRecPct"); if (pct) pct.value = Number(item.pct || 100);
+      if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
+      setAdminMsg("adminPanelMsg", `Cargado desde Verificación Mod: "${item.player_name}" en "${item.level_name}".`, true);
+    }));
+  } else {
+    listEl.innerHTML = filtered.map(s => {
+      const dt = s.created_at ? new Date(s.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+      const stCls = s.status === "approved" ? "ok" : s.status === "rejected" ? "bad" : "pend";
+      const stLbl = s.status === "approved" ? "✓ Verificado por Mod" : s.status === "rejected" ? "✕ Rechazado por Mod" : "Pendiente";
+      const img = s.thumb_url ? `<a href="${escapeHtml(s.thumb_url)}" target="_blank" rel="noopener">🖼 Ver imagen</a>` : "";
+      return `<div class="sub-card st-${escapeHtml(s.status || "pending")}">
+        <div class="sub-top">
+          <div class="sub-title">${escapeHtml(s.level_name)} <span style="font-size:.78rem;color:#94a3b8">(${escapeHtml(s.duration || "—")} · ID ${escapeHtml(s.level_id || "—")})</span></div>
+          <div class="sub-badges">
+            <span class="sub-pill">${escapeHtml(LVL_DEST_LABELS[s.dest_list] || s.dest_list)}</span>
+            <span class="sub-pill ${stCls}">${stLbl}</span>
+          </div>
+        </div>
+        <div class="sub-meta">
+          <span>👤 Creador: <strong>${escapeHtml(s.creator_name)}</strong></span>
+          <span>✔ Verificador: <strong>${escapeHtml(s.verifier_name)}</strong></span>
+          <span>🕒 ${escapeHtml(dt)}</span>
+          <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver verificación</a>
+          ${img}
+        </div>
+        <div class="sub-actions">
+          <button type="button" class="sub-btn load" data-mc-loadlvl="${s.id}">Cargar en + Nivel</button>
+          <button type="button" class="sub-btn ok" data-mc-oklvl="${s.id}">✓ Aprobar</button>
+          <button type="button" class="sub-btn bad" data-mc-badlvl="${s.id}">✕ Rechazar</button>
+          <button type="button" class="sub-btn" data-mc-dellvl="${s.id}">Eliminar</button>
+        </div>
+      </div>`;
+    }).join("");
+    listEl.querySelectorAll("[data-mc-oklvl]").forEach(b => b.addEventListener("click", async () => { await updateLevelSubStatus(b.dataset.mcOklvl, "approved"); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-badlvl]").forEach(b => b.addEventListener("click", async () => { await updateLevelSubStatus(b.dataset.mcBadlvl, "rejected"); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-dellvl]").forEach(b => b.addEventListener("click", async () => { await deleteLevelSub(b.dataset.mcDellvl); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-loadlvl]").forEach(b => b.addEventListener("click", () => {
+      const it = (levelSubmissionsData || []).find(x => String(x.id) === String(b.dataset.mcLoadlvl));
+      if (!it) return;
+      switchAdminTab("item");
+      document.getElementById("admType").value = it.dest_list !== "famous" ? it.dest_list : "challenges";
+      document.getElementById("admName").value = it.level_name || "";
+      document.getElementById("admCreator").value = it.creator_name || "";
+      document.getElementById("admVerifier").value = it.verifier_name || "";
+      document.getElementById("admDiff").value = it.diff || "hard";
+      document.getElementById("admLevelId").value = it.level_id || "";
+      document.getElementById("admDuration").value = it.duration || "00:00";
+      document.getElementById("admThumb").value = it.thumb_url || "";
+      document.getElementById("admVideo").value = it.video_url || "";
+      setAdminMsg("adminPanelMsg", `Cargado desde Verificación Mod: "${it.level_name}". Asigna sus puntos y dale Guardar.`, true);
+    }));
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  document.querySelectorAll("#modBranchBar .sub-filter-btn").forEach(b => {
+    b.addEventListener("click", () => {
+      modCheckBranch = b.dataset.mb;
+      renderModCheckPanel();
+    });
+  });
+  const refMc = document.getElementById("admRefreshModCheckBtn");
+  if (refMc) refMc.addEventListener("click", loadModCheckAll);
 });
 
 /* ================= ARRANQUE ================= */
