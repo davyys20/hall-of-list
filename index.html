@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hall-of-list-1.vercel.app/">
 <meta property="og:title" content="Hall of List — HAL">
 <meta property="og:description" content="Una lista accesible de Geometry Dash para creadores, verificadores y cazadores de misiones. Podio y ranking en vivo.">
-<meta property="og:image" content="https://hall-of-list-1.vercel.app/assets/bg-hal.jpg">
+<meta property="og:image" content="https://hall-of-list-1.vercel.app/assets/fondo%20nuevo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff7b00'/%3E%3Cpath d='M7 10h10v4H7z' fill='%230b0618'/%3E%3Ccircle cx='9' cy='12' r='1.1' fill='%23ff7b00'/%3E%3Ccircle cx='15' cy='12' r='1.1' fill='%23ff7b00'/%3E%3C/svg%3E">
 <style>
@@ -53,7 +53,7 @@ a{color:inherit}
   background:
     linear-gradient(180deg,rgba(11,6,22,.36) 0%,rgba(14,7,29,.58) 52%,rgba(8,4,17,.92) 100%),
     radial-gradient(ellipse 85% 50% at 50% 22%,rgba(139,92,246,.20),transparent 70%),
-    url('assets/bg-hal.jpg') center center / cover no-repeat;
+    url('assets/fondo%20nuevo.jpg') center center / cover no-repeat;
   filter:saturate(1.12);
 }
 #bgParticles{
@@ -712,6 +712,193 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .hal-picker-item .hpi-name{font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .hal-picker-item .hpi-sub{font-size:.73rem;color:#94a3b8}
 .hal-picker-empty{padding:.8rem;text-align:center;font-size:.82rem;color:#94a3b8}
+
+/* ===== Aura animada exclusiva para Impossible List (móvil-friendly) ===== */
+#sec-impossible{
+  position:relative;padding:1.4rem 1.2rem 1.6rem;border-radius:22px;
+  background:radial-gradient(600px 260px at 50% 0%, rgba(225,29,72,.16), transparent 68%), rgba(10,7,18,.72);
+  border:1.5px solid rgba(244,63,94,.42);
+  box-shadow:0 0 28px rgba(225,29,72,.18), inset 0 0 32px rgba(126,34,206,.14);
+  animation:impPulseGlow 3.6s ease-in-out infinite;
+  overflow:hidden;
+}
+#sec-impossible::before{
+  content:"";position:absolute;inset:-2px;border-radius:24px;pointer-events:none;
+  background:linear-gradient(120deg, rgba(244,63,94,.45), transparent 32%, rgba(168,85,247,.42) 65%, transparent);
+  background-size:220% 220%;opacity:.35;
+  animation:impBorderShift 6s linear infinite;
+  -webkit-mask:linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite:xor;mask-composite:exclude;padding:2px;
+}
+@keyframes impPulseGlow{
+  0%,100%{box-shadow:0 0 22px rgba(225,29,72,.16), inset 0 0 26px rgba(126,34,206,.12)}
+  50%{box-shadow:0 0 38px rgba(244,63,94,.32), inset 0 0 36px rgba(168,85,247,.22)}
+}
+@keyframes impBorderShift{0%{background-position:0% 50%}100%{background-position:220% 50%}}
+.imp-warning-pill{
+  display:inline-flex;align-items:center;gap:.4rem;margin:.4rem auto .2rem;
+  font-size:.74rem;font-weight:800;letter-spacing:.7px;text-transform:uppercase;
+  color:#fda4af;background:rgba(159,18,57,.28);border:1px solid rgba(244,63,94,.45);
+  padding:.26rem .8rem;border-radius:999px;
+}
+@media(max-width:640px){#sec-impossible{padding:1rem .75rem 1.2rem;border-radius:16px}}
+
+/* ===== Filtros por categoría en + Récord ===== */
+.rec-cat-bar{display:flex;gap:.42rem;flex-wrap:wrap;margin-bottom:.55rem}
+.rec-cat-btn{
+  background:rgba(15,23,42,.78);border:1px solid rgba(148,163,184,.26);color:#cbd5e1;
+  border-radius:999px;padding:.3rem .78rem;font-size:.78rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .16s ease;
+}
+.rec-cat-btn:hover{border-color:#38bdf8;color:#fff}
+.rec-cat-btn.active{background:linear-gradient(135deg,#7c3aed,#2563eb);border-color:transparent;color:#fff;box-shadow:0 4px 14px rgba(124,58,237,.35)}
+
+/* ===== Sección Logros (Feed Comunitario estilo publicaciones) ===== */
+.ach-filters{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center;margin-bottom:1.35rem}
+.ach-filter-btn{
+  background:rgba(15,23,42,.82);border:1px solid rgba(168,85,247,.28);color:#cbd5e1;
+  border-radius:999px;padding:.42rem 1rem;font-size:.84rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .18s ease;
+}
+.ach-filter-btn:hover{border-color:#fbbf24;color:#fff}
+.ach-filter-btn.active{background:linear-gradient(135deg,#f59e0b,#db2777);border-color:transparent;color:#fff;box-shadow:0 6px 18px rgba(245,158,11,.28)}
+.ach-feed{max-width:740px;margin:0 auto;display:flex;flex-direction:column;gap:1.1rem}
+.ach-post{
+  background:rgba(15,21,40,.9);border:1px solid rgba(168,85,247,.26);border-radius:18px;
+  padding:1.1rem 1.2rem;box-shadow:0 12px 30px rgba(0,0,0,.38);transition:transform .18s,border-color .18s;
+}
+.ach-post:hover{transform:translateY(-2px);border-color:rgba(251,191,36,.45)}
+.ach-post-head{display:flex;align-items:center;justify-content:space-between;gap:.75rem;margin-bottom:.75rem;flex-wrap:wrap}
+.ach-author{display:flex;align-items:center;gap:.62rem}
+.ach-avatar{width:40px;height:40px;border-radius:50%;object-fit:cover;border:2px solid #fbbf24;background:#0f172a}
+.ach-author-name{font-weight:800;font-size:.95rem;color:#f8fafc;display:flex;align-items:center;gap:.4rem;flex-wrap:wrap}
+.ach-owner-badge{font-size:.66rem;font-weight:900;text-transform:uppercase;letter-spacing:.5px;background:linear-gradient(135deg,#fbbf24,#f97316);color:#0f172a;padding:.1rem .48rem;border-radius:999px}
+.ach-date{font-size:.75rem;color:#94a3b8}
+.ach-cat-pill{font-size:.72rem;font-weight:800;padding:.2rem .68rem;border-radius:999px;background:rgba(56,189,248,.16);color:#7dd3fc;border:1px solid rgba(56,189,248,.32)}
+.ach-title{font-size:1.16rem;font-weight:900;color:#fff;margin-bottom:.38rem;line-height:1.28}
+.ach-desc{font-size:.93rem;color:#cbd5e1;white-space:pre-line;line-height:1.55;margin-bottom:.75rem}
+.ach-img{width:100%;max-height:420px;object-fit:cover;border-radius:12px;border:1px solid rgba(148,163,184,.2);display:block;margin-top:.3rem}
+.ach-del-btn{background:rgba(244,63,94,.16);color:#fda4af;border:1px solid rgba(244,63,94,.35);border-radius:8px;padding:.25rem .6rem;font-size:.74rem;font-weight:700;cursor:pointer;font-family:inherit;margin-top:.65rem}
+.ach-del-btn:hover{background:rgba(244,63,94,.3)}
+
+/* ===== Mejora visual botón flotante Misiones ===== */
+.missions-fab{
+  background:linear-gradient(135deg, rgba(24,18,52,.96), rgba(49,16,95,.96))!important;
+  border:1.5px solid rgba(251,191,36,.52)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.55), 0 0 18px rgba(168,85,247,.32)!important;
+  transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease!important;
+}
+.missions-fab:hover{
+  transform:translateY(-3px) scale(1.03)!important;
+  border-color:#38bdf8!important;
+  box-shadow:0 14px 36px rgba(0,0,0,.62), 0 0 26px rgba(56,189,248,.42)!important;
+}
+
+/* ===== Botón flotante de esquina para Impossible List (con caras de diablo) ===== */
+.impossible-corner-btn{
+  position:fixed;left:18px;bottom:18px;z-index:120;
+  display:flex;align-items:center;gap:.55rem;
+  padding:.52rem .92rem .52rem .56rem;border-radius:14px;cursor:pointer;
+  font-family:inherit;font-size:.82rem;font-weight:900;letter-spacing:.6px;text-transform:uppercase;
+  color:#ffe4e6;
+  background:
+    linear-gradient(135deg, rgba(69,10,10,.92), rgba(30,6,34,.92)),
+    url("assets/EXTREME%20DEMON%20epic.png") center/cover no-repeat;
+  border:1.5px solid rgba(244,63,94,.62);
+  box-shadow:0 10px 28px rgba(0,0,0,.62), 0 0 18px rgba(225,29,72,.35);
+  overflow:hidden;transition:transform .2s ease, box-shadow .2s ease, border-color .2s ease;
+  animation:impCornerPulse 3.2s ease-in-out infinite;
+}
+.impossible-corner-btn::before{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.18;
+  background:
+    url("assets/HARD%20DEMON%20feature.png") 12% 50%/40px no-repeat,
+    url("assets/INSANE%20DEMON.png") 88% 50%/42px no-repeat;
+  filter:saturate(1.3);
+}
+.impossible-corner-btn img{
+  width:28px;height:28px;object-fit:contain;position:relative;z-index:1;
+  filter:drop-shadow(0 0 8px rgba(244,63,94,.7));
+}
+.impossible-corner-btn span{position:relative;z-index:1;text-shadow:0 1px 6px rgba(0,0,0,.85)}
+.impossible-corner-btn:hover{
+  transform:translateY(-3px) scale(1.04);
+  border-color:#fb7185;
+  box-shadow:0 14px 34px rgba(0,0,0,.7), 0 0 28px rgba(244,63,94,.55);
+}
+@keyframes impCornerPulse{
+  0%,100%{box-shadow:0 10px 26px rgba(0,0,0,.6), 0 0 14px rgba(225,29,72,.28)}
+  50%{box-shadow:0 10px 30px rgba(0,0,0,.68), 0 0 26px rgba(244,63,94,.48)}
+}
+@media(max-width:640px){
+  .impossible-corner-btn{left:12px;bottom:14px;padding:.46rem .72rem .46rem .46rem;font-size:.74rem}
+  .impossible-corner-btn img{width:23px;height:23px}
+}
+
+/* ===== Bloque de Logros Recientes en Inicio ===== */
+.home-ach-section{margin-top:2rem}
+.home-ach-head{display:flex;align-items:center;justify-content:space-between;gap:.8rem;margin-bottom:.9rem;flex-wrap:wrap}
+.home-ach-head h3{font-size:1.18rem;font-weight:900;color:#fde68a;letter-spacing:.3px;margin:0}
+.home-ach-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:.95rem}
+.home-ach-card{
+  background:rgba(15,21,40,.88);border:1px solid rgba(251,191,36,.24);border-radius:14px;
+  padding:.95rem 1rem;cursor:pointer;transition:transform .18s,border-color .18s;
+}
+.home-ach-card:hover{transform:translateY(-2px);border-color:rgba(251,191,36,.58)}
+.home-ach-card .hac-top{display:flex;justify-content:space-between;align-items:center;gap:.5rem;margin-bottom:.4rem}
+.home-ach-card .hac-title{font-weight:800;font-size:.98rem;color:#fff;margin-bottom:.25rem}
+.home-ach-card .hac-desc{font-size:.83rem;color:#cbd5e1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.home-ach-card .hac-date{font-size:.72rem;color:#94a3b8}
+
+/* ===== Encabezado Demon faces detrás de Impossible ===== */
+#sec-impossible::after{
+  content:"";position:absolute;inset:0;pointer-events:none;opacity:.08;
+  background:
+    url("assets/EXTREME%20DEMON%20epic.png") 6% 18%/130px no-repeat,
+    url("assets/INSANE%20DEMON.png") 94% 22%/115px no-repeat,
+    url("assets/HARD%20DEMON%20feature.png") 86% 84%/110px no-repeat;
+}
+#sec-impossible > *{position:relative;z-index:1}
+
+/* ===== Sección Famous Challenges ===== */
+.famous-head h2{background:linear-gradient(90deg,#fbbf24,#f472b6,#38bdf8);-webkit-background-clip:text;background-clip:text;color:transparent}
+.famous-pill{
+  display:inline-flex;align-items:center;gap:.4rem;margin:.35rem auto .2rem;
+  font-size:.74rem;font-weight:800;letter-spacing:.6px;text-transform:uppercase;
+  color:#fde68a;background:rgba(251,191,36,.16);border:1px solid rgba(251,191,36,.42);
+  padding:.24rem .8rem;border-radius:999px;
+}
+
+/* ===== Resumen + Ver más del nivel seleccionado en + Récord ===== */
+.rec-info-box{
+  margin-top:.6rem;padding:.72rem .88rem;border-radius:12px;
+  background:rgba(15,23,42,.8);border:1px solid rgba(56,189,248,.28);
+  font-size:.83rem;color:#e2e8f0;
+}
+.rec-info-top{display:flex;align-items:center;justify-content:space-between;gap:.65rem;flex-wrap:wrap}
+.rec-info-stats{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
+.rec-stat-pill{
+  display:inline-flex;align-items:center;gap:.28rem;padding:.18rem .55rem;border-radius:999px;
+  font-size:.75rem;font-weight:700;background:rgba(124,58,237,.18);color:#e9d5ff;border:1px solid rgba(168,85,247,.34)
+}
+.rec-stat-pill.pts{background:rgba(34,197,94,.16);color:#86efac;border-color:rgba(34,197,94,.34)}
+.rec-stat-pill.cnt{background:rgba(56,189,248,.16);color:#7dd3fc;border-color:rgba(56,189,248,.34)}
+.rec-more-btn{
+  background:transparent;border:1px solid rgba(148,163,184,.34);color:#cbd5e1;
+  border-radius:8px;padding:.24rem .62rem;font-size:.75rem;font-weight:700;cursor:pointer;
+  font-family:inherit;transition:all .15s;
+}
+.rec-more-btn:hover{border-color:#38bdf8;color:#fff}
+.rec-more-list{
+  margin-top:.55rem;padding-top:.5rem;border-top:1px solid rgba(148,163,184,.18);
+  display:flex;flex-direction:column;gap:.3rem;max-height:175px;overflow-y:auto
+}
+.rec-more-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+  font-size:.8rem;padding:.26rem .45rem;border-radius:7px;background:rgba(30,41,59,.55)
+}
+.rec-more-row strong{color:#fff}
+.rec-fc{font-size:.66rem;font-weight:800;padding:.08rem .38rem;border-radius:999px;background:rgba(251,191,36,.2);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
 </style>
 </head>
 <body>
@@ -730,7 +917,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <button class="nav-link active" data-page="home">Inicio</button>
       <button class="nav-link" data-page="levels">Lista</button>
       <button class="nav-link" data-page="challenges">Challenge</button>
-      <button class="nav-link" data-page="impossible">Impossible</button>
+      <button class="nav-link" data-page="famous">Famous Challenges</button>
+      <button class="nav-link" data-page="achievements">Logros</button>
       <button class="nav-link" data-page="ranking">Ranking</button>
     </div>
     <div class="nav-right">
@@ -789,7 +977,16 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <div class="staff-pills" id="homeTopPlayers"></div>
       </div>
     </div>
+      <div class="home-ach-section" id="homeAchSection">
+      <div class="home-ach-head">
+        <h3>🏆 Logros recientes</h3>
+        <button type="button" class="btn btn-ghost" data-page="achievements" style="padding:.4rem .95rem;font-size:.82rem">Ver todos →</button>
+      </div>
+      <div class="home-ach-grid" id="homeAchGrid"></div>
+    </div>
   </section>
+
+
 
   <!-- ===== LISTA ===== -->
   <section id="sec-levels" class="hidden">
@@ -819,10 +1016,43 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
     <div class="cards" id="challengesContainer"></div>
   </section>
 
+
+
+  <!-- ===== FAMOUS CHALLENGES (Niveles famosos en versión challenge) ===== -->
+  <section id="sec-famous" class="hidden">
+    <div class="section-head famous-head">
+      <h2>Famous Challenges</h2>
+      <div class="famous-pill">★ Cortes de niveles famosos</div>
+      <p>Challenges creados a partir de fragmentos icónicos de niveles famosos de Geometry Dash.</p>
+    </div>
+    <div class="cards" id="famousContainer">
+      <div class="card card-static">
+        <div class="card-body">
+          <div class="card-title">Próximamente: Famous Challenges</div>
+          <div class="card-meta">Esta categoría ya está lista. Cuando quieras empezar a subir retos basados en niveles famosos, los agregamos aquí con su propio ranking y puntaje.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== LOGROS DE LA COMUNIDAD ===== -->
+  <section id="sec-achievements" class="hidden">
+    <div class="section-head">
+      <h2>Logros de la Comunidad</h2>
+      <p>Publicaciones oficiales del Owner y hazañas destacadas de Hall of List.</p>
+    </div>
+    <div class="ach-filters" id="achFilters">
+      <button type="button" class="ach-filter-btn active" data-acat="all">Para ti</button>
+    </div>
+    <div class="ach-feed" id="achFeed"></div>
+  </section>
+
   <!-- ===== IMPOSSIBLE LIST ===== -->
   <section id="sec-impossible" class="hidden">
+    <!-- Espacio reservado para marco PNG decorativo: <img src="assets/impossible-frame.png" class="imp-frame-png" alt=""> -->
     <div class="section-head impossible-head">
       <h2>Impossible List</h2>
+      <div class="imp-warning-pill">⚠ Solo exhibición · Niveles extremos</div>
       <p>Niveles imposibles o de dificultad extrema sin verificar de la comunidad.</p>
     </div>
     <div class="counter" id="counterImpossible"></div>
@@ -917,6 +1147,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
+        <button class="admin-tab" data-atab="ach" type="button">🏆 Logros</button>
       </div>
 
       <div id="atab-item">
@@ -937,11 +1168,29 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           </div>
           <div class="admin-field">
             <label for="admCreator">Creador</label>
-            <input type="text" id="admCreator" placeholder="Ej: XESS20">
+            <div class="hal-picker" id="creatorPickerWrap">
+              <div style="display:flex;gap:.38rem">
+                <input type="text" id="admCreator" placeholder="Ej: XESS20" style="flex:1">
+                <button type="button" class="hal-picker-btn" id="creatorPickerBtn" style="width:auto;padding:.5rem .68rem;white-space:nowrap" aria-expanded="false">▾</button>
+              </div>
+              <div class="hal-picker-menu hidden" id="creatorPickerMenu">
+                <input type="text" class="hal-picker-search" id="creatorPickerSearch" placeholder="🔍 Buscar creador...">
+                <div class="hal-picker-list" id="creatorPickerList"></div>
+              </div>
+            </div>
           </div>
           <div class="admin-field">
             <label for="admVerifier">Verificador</label>
-            <input type="text" id="admVerifier" placeholder="Ej: XESS20">
+            <div class="hal-picker" id="verifierPickerWrap">
+              <div style="display:flex;gap:.38rem">
+                <input type="text" id="admVerifier" placeholder="Ej: XESS20" style="flex:1">
+                <button type="button" class="hal-picker-btn" id="verifierPickerBtn" style="width:auto;padding:.5rem .68rem;white-space:nowrap" aria-expanded="false">▾</button>
+              </div>
+              <div class="hal-picker-menu hidden" id="verifierPickerMenu">
+                <input type="text" class="hal-picker-search" id="verifierPickerSearch" placeholder="🔍 Buscar verificador...">
+                <div class="hal-picker-list" id="verifierPickerList"></div>
+              </div>
+            </div>
           </div>
           <div class="admin-field">
             <label for="admDiff">Dificultad</label>
@@ -995,8 +1244,16 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div id="atab-record" class="hidden">
         <div class="admin-grid">
           <div class="admin-field full">
-            <label for="admRecItem">Nivel o Misión</label>
+            <label for="admRecItem">Nivel o Misión (filtrado por categoría)</label>
+            <div class="rec-cat-bar" id="recCatBar">
+              <button type="button" class="rec-cat-btn active" data-rcat="all">Todos</button>
+              <button type="button" class="rec-cat-btn" data-rcat="levels">Lista</button>
+              <button type="button" class="rec-cat-btn" data-rcat="challenges">Challenges</button>
+              <button type="button" class="rec-cat-btn" data-rcat="missions">Misiones</button>
+              <button type="button" class="rec-cat-btn" data-rcat="impossible">Impossible</button>
+            </div>
             <select id="admRecItem"></select>
+            <div class="rec-info-box hidden" id="recItemInfoBox"></div>
           </div>
           <div class="admin-field">
             <label for="admRecPlayer">Jugador</label>
@@ -1122,6 +1379,40 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         </div>
       </div>
 
+
+      <div id="atab-ach" class="hidden">
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admAchTitle">Título de la publicación</label>
+            <input type="text" id="admAchTitle" placeholder="Ej: ¡Primer clear de SPITERMAN!">
+          </div>
+          <div class="admin-field">
+            <label for="admAchCat">Categoría</label>
+            <select id="admAchCat">
+              <option value="Récords">Récords</option>
+              <option value="Verificaciones">Verificaciones</option>
+              <option value="Comunidad">Comunidad</option>
+              <option value="Hitos">Hitos</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admAchAuthor">Autor (visible)</label>
+            <input type="text" id="admAchAuthor" value="XESS20" placeholder="Owner / Admin">
+          </div>
+          <div class="admin-field">
+            <label for="admAchImage">Enlace de foto (opcional)</label>
+            <input type="text" id="admAchImage" placeholder="https://...">
+          </div>
+          <div class="admin-field full">
+            <label for="admAchDesc">Descripción (qué pasó / logro completado)</label>
+            <textarea id="admAchDesc" rows="3" style="width:100%;background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.28);border-radius:10px;color:#f8fafc;padding:.65rem .8rem;font-family:inherit;font-size:.92rem;resize:vertical" placeholder="Cuenta la historia del logro, quién lo pasó, porcentaje o detalles..."></textarea>
+          </div>
+        </div>
+        <div class="admin-actions">
+          <button class="btn btn-primary" id="admPublishAchBtn" type="button">Publicar Logro</button>
+        </div>
+      </div>
+
       <div id="adminPanelMsg"></div>
     </div>
   </section>
@@ -1130,6 +1421,10 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
 <!-- ===== Botón flotante y panel compacto de Misiones en esquina ===== -->
 <div class="missions-backdrop hidden" id="missionsBackdrop"></div>
+<button class="impossible-corner-btn" id="impossibleCornerBtn" type="button" data-page="impossible" title="Ver Impossible List">
+  <img src="assets/imposible.png" alt="Impossible" onerror="this.onerror=null;this.src='assets/EXTREME%20DEMON%20epic.png'">
+  <span>Impossible</span>
+</button>
 <button class="missions-fab" id="missionsFab" type="button" aria-expanded="false" aria-controls="missionsPopover">
   <span class="mf-dot"></span>
   <span>Misiones</span>
@@ -1338,7 +1633,7 @@ function diffChip(item, size){
   let pos = 0; // avanza en un solo sentido continuo
   let lastCenter = -1;
   let lastTime = performance.now();
-  const speed = 0.55; // caritas por segundo
+  const speed = 0.28; // caritas por segundo (más suave y lento)
 
   function frame(now){
     const dt = Math.min(0.08, (now - lastTime) / 1000);
@@ -1346,7 +1641,7 @@ function diffChip(item, size){
     pos = (pos + dt * speed) % N;
 
     const w = wrap.clientWidth || 720;
-    const stepX = Math.max(66, Math.min(112, w / 8.2));
+    const stepX = Math.max(88, Math.min(148, w / 6.2));
     let bestIdx = 0, bestDist = Infinity;
 
     for (let i = 0; i < N; i++){
@@ -1407,6 +1702,8 @@ const sections = {
   levels: document.getElementById("sec-levels"),
   challenges: document.getElementById("sec-challenges"),
   impossible: document.getElementById("sec-impossible"),
+  famous: document.getElementById("sec-famous"),
+  achievements: document.getElementById("sec-achievements"),
   weekly: document.getElementById("sec-weekly"),
   monthly: document.getElementById("sec-monthly"),
   detail: document.getElementById("sec-detail"),
@@ -2044,14 +2341,14 @@ function isLimitedAdmin(){
 }
 function applyAdminRoleUI(){
   const limited = isLimitedAdmin();
-  ["manage","scale"].forEach(k => {
+  ["manage","scale","ach"].forEach(k => {
     const btn = document.querySelector(`.admin-tab[data-atab="${k}"]`);
     if (btn) btn.classList.toggle("hidden", limited);
     const panel = document.getElementById("atab-" + k);
     if (limited && panel) panel.classList.add("hidden");
   });
   const active = document.querySelector(".admin-tab.active");
-  if (limited && (!active || ["manage","scale"].includes(active.dataset.atab))){
+  if (limited && (!active || ["manage","scale","ach"].includes(active.dataset.atab))){
     switchAdminTab("item");
   }
   const lbl = document.getElementById("adminUserLabel");
@@ -2061,13 +2358,14 @@ function applyAdminRoleUI(){
 }
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
-  if (isLimitedAdmin() && (t === "manage" || t === "scale")) t = "item";
+  if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach")) t = "item";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","manage","scale"].forEach(k => {
+  ["item","record","player","manage","scale","ach"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
   if (t === "scale") renderScaleTab();
+  if (t === "ach") renderAchievementsFeed();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -2076,13 +2374,38 @@ function updateAdminUI(){
   p.classList.toggle("hidden", !adminToken);
   if (adminToken){ populateAdminSelects(); renderAdminManageList(); applyAdminRoleUI(); }
 }
+let recCatFilter = "all";
 function populateAdminSelects(){
   const sel = document.getElementById("admRecItem"); if (!sel) return;
   sel.innerHTML = "";
-  [["Lista","levels",levelsData],["Challenge","challenges",challengesData],["Impossible","impossible",impossibleData],["Semanal","weekly",weeklyMissionsData],["Mensual","monthly",monthlyMissionsData]]
-    .forEach(([label, type, arr]) => arr.forEach(item => {
-      const opt = document.createElement("option"); opt.value = `${type}|||${item.name}`; opt.textContent = `[${label}] ${item.name}`; sel.appendChild(opt);
-    }));
+  const groups = [
+    { key:"levels",     label:"Lista Principal",     items:[["Lista","levels",levelsData]] },
+    { key:"challenges", label:"Challenges",          items:[["Challenge","challenges",challengesData]] },
+    { key:"missions",   label:"Misiones (Sem/Men)",  items:[["Semanal","weekly",weeklyMissionsData],["Mensual","monthly",monthlyMissionsData]] },
+    { key:"impossible", label:"Impossible List",     items:[["Impossible","impossible",impossibleData]] }
+  ];
+  let count = 0;
+  groups.forEach(g => {
+    if (recCatFilter !== "all" && recCatFilter !== g.key) return;
+    const og = document.createElement("optgroup");
+    og.label = g.label;
+    g.items.forEach(([label, type, arr]) => {
+      (arr || []).forEach(item => {
+        const opt = document.createElement("option");
+        opt.value = `${type}|||${item.name}`;
+        opt.textContent = `[${label}] ${item.name}`;
+        og.appendChild(opt);
+        count++;
+      });
+    });
+    if (og.children.length) sel.appendChild(og);
+  });
+  if (!count){
+    const opt = document.createElement("option");
+    opt.value = ""; opt.textContent = "(Sin niveles en esta categoría)";
+    sel.appendChild(opt);
+  }
+  if (typeof renderRecItemInfo === "function") renderRecItemInfo();
 }
 function renderAdminManageList(){
   const box = document.getElementById("admManageList"); if (!box) return;
@@ -2597,6 +2920,305 @@ document.addEventListener("DOMContentLoaded", () => {
     if (fw && !fw.contains(e.target)){ fMenu?.classList.add("hidden"); fBtn?.setAttribute("aria-expanded", "false"); }
     if (pw && !pw.contains(e.target)){ pMenu?.classList.add("hidden"); pBtn?.setAttribute("aria-expanded", "false"); }
   });
+});
+
+/* ===== Pickers reutilizables para Creador y Verificador ===== */
+function bindGenericPlayerPicker(btnId, menuId, searchId, listId, inputId, wrapId){
+  const btn = document.getElementById(btnId);
+  const menu = document.getElementById(menuId);
+  const search = document.getElementById(searchId);
+  const listEl = document.getElementById(listId);
+  const input = document.getElementById(inputId);
+  const wrap = document.getElementById(wrapId);
+  if (!btn || !menu || !listEl || !input) return;
+
+  function render(q=""){
+    const query = String(q || "").trim().toLowerCase();
+    const ranked = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+    const seen = new Set();
+    const merged = [];
+    ranked.forEach(p => { const k = normName(p.name); if (!seen.has(k)){ seen.add(k); merged.push(p); } });
+    (typeof playersData !== "undefined" ? playersData : []).forEach(p => {
+      const k = normName(p.name); if (!seen.has(k)){ seen.add(k); merged.push({ ...p, points:0 }); }
+    });
+    const filtered = merged.filter(p => !query || String(p.name || "").toLowerCase().includes(query));
+    if (!filtered.length){ listEl.innerHTML = `<div class="hal-picker-empty">Sin coincidencias.</div>`; return; }
+    listEl.innerHTML = filtered.map(p => {
+      const av = escapeHtml(p.avatar || DEFAULT_AVATAR);
+      const nm = escapeHtml(p.name || "");
+      return `<button type="button" class="hal-picker-item" data-pname="${nm}">
+        <img class="hpi-avatar" src="${av}" alt="${nm}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+        <span class="hpi-info"><span class="hpi-name">${p.flag || "🌍"} ${nm}</span><span class="hpi-sub">${(p.points||0).toLocaleString()} pts</span></span>
+      </button>`;
+    }).join("");
+    listEl.querySelectorAll(".hal-picker-item").forEach(b => {
+      b.addEventListener("click", () => {
+        input.value = b.dataset.pname;
+        menu.classList.add("hidden");
+        btn.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+
+  btn.addEventListener("click", e => {
+    e.stopPropagation();
+    const willOpen = menu.classList.contains("hidden");
+    document.querySelectorAll(".hal-picker-menu").forEach(m => m.classList.add("hidden"));
+    menu.classList.toggle("hidden", !willOpen);
+    btn.setAttribute("aria-expanded", String(willOpen));
+    if (willOpen){ render(search ? search.value : ""); setTimeout(() => search && search.focus(), 40); }
+  });
+  if (search) search.addEventListener("input", () => render(search.value));
+  document.addEventListener("click", e => {
+    if (wrap && !wrap.contains(e.target)){ menu.classList.add("hidden"); btn.setAttribute("aria-expanded", "false"); }
+  });
+}
+
+/* ===== Sección Logros (Supabase hal_achievements con respaldo localStorage) ===== */
+const ACH_STORAGE_KEY = "hal_achievements_local_v1";
+let achievementsData = [];
+let achFilterCat = "all";
+
+function loadLocalAchievements(){
+  try {
+    const raw = localStorage.getItem(ACH_STORAGE_KEY);
+    return raw ? JSON.parse(raw) : [];
+  } catch(e){ return []; }
+}
+function saveLocalAchievements(arr){
+  try { localStorage.setItem(ACH_STORAGE_KEY, JSON.stringify(arr)); } catch(e){}
+}
+
+async function loadAchievements(){
+  const { url, key } = sbConfig();
+  if (url && key){
+    try {
+      const res = await fetch(`${url}/rest/v1/hal_achievements?select=*&order=created_at.desc`, { headers:{ apikey:key } });
+      if (res.ok){
+        achievementsData = await res.json();
+        saveLocalAchievements(achievementsData);
+        renderAchievementsFeed();
+        return;
+      }
+    } catch(e){}
+  }
+  achievementsData = loadLocalAchievements();
+  if (!achievementsData.length){
+    achievementsData = [{
+      id:"welcome-1",
+      title:"¡Bienvenidos a la sección de Logros de Hall of List!",
+      description:"Aquí publicaremos los momentos épicos de la comunidad: primeros clears, verificaciones históricas y récords destacados. Publica nuevos logros desde Panel Admin → 🏆 Logros.",
+      category:"Comunidad",
+      author:"XESS20",
+      image_url:"",
+      created_at: new Date().toISOString()
+    }];
+  }
+  renderAchievementsFeed();
+}
+
+function renderAchievementsFeed(){
+  const feed = document.getElementById("achFeed");
+  if (!feed) return;
+  const list = achievementsData.filter(a => achFilterCat === "all" || a.category === achFilterCat);
+  if (!list.length){
+    feed.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin publicaciones en esta categoría</div><div class="card-meta">Cuando el Owner publique logros aquí, aparecerán ordenados de más reciente a más antiguo.</div></div></div>`;
+    return;
+  }
+  const canDel = !!adminToken && !isLimitedAdmin();
+  feed.innerHTML = list.map(a => {
+    const dt = a.created_at ? new Date(a.created_at).toLocaleDateString("es-ES", { day:"numeric", month:"short", year:"numeric" }) : "";
+    const authorName = escapeHtml(a.author || "XESS20");
+    const authorObj = (typeof playersData !== "undefined" ? playersData : []).find(p => normName(p.name) === normName(a.author || ""));
+    const av = escapeHtml((authorObj && authorObj.avatar) || DEFAULT_AVATAR);
+    const imgHtml = a.image_url ? `<img class="ach-img" src="${escapeHtml(a.image_url)}" alt="${escapeHtml(a.title || "Logro")}" loading="lazy">` : "";
+    const delBtn = canDel ? `<button type="button" class="ach-del-btn" data-achdel="${escapeHtml(String(a.id || ""))}">Eliminar publicación</button>` : "";
+    return `<article class="ach-post">
+      <div class="ach-post-head">
+        <div class="ach-author">
+          <img class="ach-avatar" src="${av}" alt="${authorName}" onerror="this.onerror=null;this.src='${makeAvatar(a.author || "Owner")}'">
+          <div>
+            <div class="ach-author-name">${authorName} <span class="ach-owner-badge">Owner</span></div>
+            <div class="ach-date">${dt}</div>
+          </div>
+        </div>
+        <span class="ach-cat-pill">${escapeHtml(a.category || "Comunidad")}</span>
+      </div>
+      <div class="ach-title">${escapeHtml(a.title || "")}</div>
+      <div class="ach-desc">${escapeHtml(a.description || "")}</div>
+      ${imgHtml}
+      ${delBtn}
+    </article>`;
+  }).join("");
+
+  const homeGrid = document.getElementById("homeAchGrid");
+  if (homeGrid){
+    const recent = achievementsData.slice(0, 3);
+    homeGrid.innerHTML = recent.map(a => {
+      const dt = a.created_at ? new Date(a.created_at).toLocaleDateString("es-ES", { day:"numeric", month:"short" }) : "";
+      return `<div class="home-ach-card" data-open-ach="1">
+        <div class="hac-top"><span class="ach-owner-badge">Owner</span><span class="hac-date">${dt}</span></div>
+        <div class="hac-title">${escapeHtml(a.title || "")}</div>
+        <div class="hac-desc">${escapeHtml(a.description || "")}</div>
+      </div>`;
+    }).join("");
+    homeGrid.querySelectorAll("[data-open-ach]").forEach(c => c.addEventListener("click", () => { SFX.nav(); showPage("achievements"); }));
+  }
+
+  feed.querySelectorAll("[data-achdel]").forEach(btn => {
+    btn.addEventListener("click", async () => {
+      const id = btn.dataset.achdel;
+      if (!confirm("¿Eliminar esta publicación de logro?")) return;
+      const { url, key } = sbConfig();
+      if (url && key && adminToken && id && !String(id).startsWith("local-") && id !== "welcome-1"){
+        try {
+          await fetch(`${url}/rest/v1/hal_achievements?id=eq.${encodeURIComponent(id)}`, {
+            method:"DELETE", headers:{ apikey:key, Authorization:`Bearer ${adminToken}` }
+          });
+        } catch(e){}
+      }
+      achievementsData = achievementsData.filter(x => String(x.id) !== String(id));
+      saveLocalAchievements(achievementsData);
+      renderAchievementsFeed();
+    });
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Bind Creator & Verifier pickers
+  bindGenericPlayerPicker("creatorPickerBtn","creatorPickerMenu","creatorPickerSearch","creatorPickerList","admCreator","creatorPickerWrap");
+  bindGenericPlayerPicker("verifierPickerBtn","verifierPickerMenu","verifierPickerSearch","verifierPickerList","admVerifier","verifierPickerWrap");
+
+  // Record category filter bar
+  document.querySelectorAll(".rec-cat-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".rec-cat-btn").forEach(b => b.classList.toggle("active", b === btn));
+      recCatFilter = btn.dataset.rcat || "all";
+      populateAdminSelects();
+    });
+  });
+
+  // Achievement feed filters
+  document.querySelectorAll(".ach-filter-btn").forEach(btn => {
+    btn.addEventListener("click", () => {
+      document.querySelectorAll(".ach-filter-btn").forEach(b => b.classList.toggle("active", b === btn));
+      achFilterCat = btn.dataset.acat || "all";
+      renderAchievementsFeed();
+    });
+  });
+
+  // Publish achievement
+  const pubBtn = document.getElementById("admPublishAchBtn");
+  if (pubBtn){
+    pubBtn.addEventListener("click", async () => {
+      if (isLimitedAdmin()) return setAdminMsg("adminPanelMsg", "No tienes permiso para publicar logros.", false);
+      const title = document.getElementById("admAchTitle").value.trim();
+      const category = document.getElementById("admAchCat").value;
+      const author = document.getElementById("admAchAuthor").value.trim() || "XESS20";
+      const image_url = document.getElementById("admAchImage").value.trim();
+      const description = document.getElementById("admAchDesc").value.trim();
+      if (!title || !description) return setAdminMsg("adminPanelMsg", "Escribe título y descripción del logro.", false);
+
+      const newPost = { title, category, author, image_url, description, created_at: new Date().toISOString() };
+      let savedRemote = false;
+      const { url, key } = sbConfig();
+      if (url && key && adminToken){
+        try {
+          const res = await fetch(`${url}/rest/v1/hal_achievements`, {
+            method:"POST",
+            headers:{ apikey:key, Authorization:`Bearer ${adminToken}`, "Content-Type":"application/json", Prefer:"return=representation" },
+            body: JSON.stringify(newPost)
+          });
+          if (res.ok){
+            const rows = await res.json();
+            if (rows && rows[0]){ achievementsData.unshift(rows[0]); savedRemote = true; }
+          }
+        } catch(e){}
+      }
+      if (!savedRemote){
+        newPost.id = "local-" + Date.now();
+        achievementsData.unshift(newPost);
+      }
+      saveLocalAchievements(achievementsData);
+      document.getElementById("admAchTitle").value = "";
+      document.getElementById("admAchImage").value = "";
+      document.getElementById("admAchDesc").value = "";
+      renderAchievementsFeed();
+      SFX.success();
+      setAdminMsg("adminPanelMsg", savedRemote
+        ? "Logro publicado en vivo en Supabase."
+        : "Logro publicado localmente (crea la tabla hal_achievements en Supabase para que lo vean todos en vivo).", true);
+    });
+  }
+
+  // Initial load of achievements
+  loadAchievements();
+});
+
+/* ===== Resumen en vivo + botón "Ver más" en + Récord / Vencedor ===== */
+function renderRecItemInfo(){
+  const sel = document.getElementById("admRecItem");
+  const box = document.getElementById("recItemInfoBox");
+  if (!sel || !box) return;
+  const val = sel.value || "";
+  if (!val || !val.includes("|||")){
+    box.classList.add("hidden");
+    return;
+  }
+  const [list_type, name] = val.split("|||");
+  const map = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
+  const arr = map[list_type] || [];
+  const item = arr.find(x => x.name === name);
+  if (!item){ box.classList.add("hidden"); return; }
+
+  const recs = Array.isArray(item.records) ? item.records.slice() : [];
+  const isMission = list_type === "weekly" || list_type === "monthly";
+  const verifierName = (!isMission && typeof AUTO_INCLUDE_VERIFIER !== "undefined" && AUTO_INCLUDE_VERIFIER && item.verifier) ? String(item.verifier).trim() : "";
+  const hasVerifierInRecs = verifierName && recs.some(r => normName(r.player) === normName(verifierName));
+  const totalCount = recs.length + (verifierName && !hasVerifierInRecs ? 1 : 0);
+
+  const diffLabel = item.diff ? String(item.diff).replace(/-/g, " ").toUpperCase() : "—";
+  const ptsVal = Number(item.points || 0);
+  const diffNum = Number(item.difficulty || 0);
+
+  let rowsHtml = "";
+  if (verifierName && !hasVerifierInRecs){
+    rowsHtml += `<div class="rec-more-row"><span><strong>${escapeHtml(verifierName)}</strong> <span class="rec-fc">Verificador</span></span><span>100%</span></div>`;
+  }
+  recs.forEach(r => {
+    const fc = r.first ? ` <span class="rec-fc">1er Clear</span>` : "";
+    rowsHtml += `<div class="rec-more-row"><span><strong>${escapeHtml(r.player || "—")}</strong>${fc}</span><span>${Number(r.pct || 0)}%</span></div>`;
+  });
+  if (!rowsHtml){
+    rowsHtml = `<div class="rec-more-row" style="color:#94a3b8;justify-content:center">Nadie lo ha pasado todavía.</div>`;
+  }
+
+  box.classList.remove("hidden");
+  box.innerHTML = `
+    <div class="rec-info-top">
+      <div class="rec-info-stats">
+        <span class="rec-stat-pill">${escapeHtml(diffLabel)} · diff ${diffNum}</span>
+        <span class="rec-stat-pill pts">+${ptsVal.toLocaleString()} pts</span>
+        <span class="rec-stat-pill cnt">${totalCount} ${totalCount === 1 ? "jugador" : "jugadores"}</span>
+      </div>
+      <button type="button" class="rec-more-btn" id="recMoreToggleBtn">Ver más ▾</button>
+    </div>
+    <div class="rec-more-list hidden" id="recMoreList">${rowsHtml}</div>
+  `;
+  const tBtn = document.getElementById("recMoreToggleBtn");
+  const mList = document.getElementById("recMoreList");
+  if (tBtn && mList){
+    tBtn.addEventListener("click", () => {
+      const open = mList.classList.contains("hidden");
+      mList.classList.toggle("hidden", !open);
+      tBtn.textContent = open ? "Ocultar ▴" : "Ver más ▾";
+    });
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sel = document.getElementById("admRecItem");
+  if (sel) sel.addEventListener("change", renderRecItemInfo);
 });
 </script>
 </body>
