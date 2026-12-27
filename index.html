@@ -1695,8 +1695,14 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
             </div>
           </div>
           <div class="admin-field full">
-            <label for="admPlAvatar">Link de foto de perfil (avatar)</label>
-            <input type="text" id="admPlAvatar" placeholder="https://...">
+            <label for="admPlAvatar">Foto de perfil (avatar)</label>
+            <div class="submit-upload-row">
+              <input type="file" id="admPlFileInput" accept="image/*" style="display:none">
+              <button type="button" class="submit-upload-btn" id="admPlUploadBtn">📤 Subir foto</button>
+              <input type="text" id="admPlAvatar" placeholder="Se llena solo al subir, o pega un link https://..." style="flex:1;min-width:190px">
+              <img id="admPlAvatarPreview" class="hidden" alt="Preview" style="width:42px;height:42px;border-radius:50%;object-fit:cover;border:2px solid #a855f7;flex-shrink:0">
+            </div>
+            <div id="admPlUploadStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.22rem"></div>
           </div>
           <div class="admin-field">
             <label for="admPlDate">Fecha de ingreso</label>
@@ -2929,6 +2935,8 @@ function renderAdminManageList(){
     document.getElementById("admPlName").value = p.name || "";
     document.getElementById("admPlFlag").value = p.flag || "🌐";
     document.getElementById("admPlAvatar").value = p.avatar || "";
+    const _pv = document.getElementById("admPlAvatarPreview");
+    if (_pv){ if (p.avatar){ _pv.src = p.avatar; _pv.classList.remove("hidden"); } else _pv.classList.add("hidden"); }
     document.getElementById("admPlDate").value = p.joinDate || "";
     switchAdminTab("player");
   }));
@@ -4023,24 +4031,53 @@ function populateSubmitLevels(){
   lvlSel.innerHTML = items.map(it => `<option value="${escapeHtml(it.type)}|||${escapeHtml(it.name)}">${escapeHtml(it.label)}</option>`).join("");
 }
 
-async function uploadImageToSupabase(file){
+function compressImageFast(file, maxSize=1280, quality=0.82){
+  return new Promise((resolve) => {
+    try {
+      const img = new Image();
+      const reader = new FileReader();
+      reader.onload = () => {
+        img.onload = () => {
+          let w = img.width, h = img.height;
+          if (w > maxSize || h > maxSize){
+            if (w >= h){ h = Math.round(h * maxSize / w); w = maxSize; }
+            else { w = Math.round(w * maxSize / h); h = maxSize; }
+          }
+          const c = document.createElement("canvas");
+          c.width = w; c.height = h;
+          const ctx = c.getContext("2d");
+          ctx.drawImage(img, 0, 0, w, h);
+          c.toBlob(blob => resolve(blob || file), "image/webp", quality);
+        };
+        img.onerror = () => resolve(file);
+        img.src = reader.result;
+      };
+      reader.onerror = () => resolve(file);
+      reader.readAsDataURL(file);
+    } catch(e){ resolve(file); }
+  });
+}
+
+async function uploadImageToSupabase(file, prefix="sub", maxSize=1280){
   const { url, key } = sbConfig();
   if (!url || !key) throw new Error("Supabase no está configurado.");
-  const ext = (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
-  const safeName = `sub_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
+  const optimized = await compressImageFast(file, maxSize, 0.84);
+  const isWebp = optimized && optimized.type === "image/webp";
+  const ext = isWebp ? "webp" : (file.name.split(".").pop() || "png").toLowerCase().replace(/[^a-z0-9]/g, "");
+  const safeName = `${prefix}_${Date.now()}_${Math.random().toString(36).slice(2,7)}.${ext}`;
   const endpoint = `${url}/storage/v1/object/hal-images/${safeName}`;
   const res = await fetch(endpoint, {
     method: "POST",
     headers: {
       apikey: key,
       Authorization: "Bearer " + (adminToken || key),
-      "Content-Type": file.type || "image/png",
+      "Content-Type": isWebp ? "image/webp" : (file.type || "image/png"),
       "x-upsert": "true"
     },
-    body: file
+    body: optimized || file
   });
   if (!res.ok){
-    throw new Error("No se pudo subir la imagen. Asegúrate de haber creado el bucket público 'hal-images' en Supabase → Storage, o pega el enlace directo.");
+    throw new Error("No se pudo subir la imagen. Crea el bucket público 'hal-images' en Supabase → Storage (con permiso de subida) o pega un enlace.");
   }
   return `${url}/storage/v1/object/public/hal-images/${safeName}`;
 }
@@ -4282,6 +4319,39 @@ document.addEventListener("DOMContentLoaded", () => {
       } finally {
         sendBtn.disabled = false;
       }
+    });
+  }
+
+  // Direct compressed avatar upload inside + Jugador
+  const plUpBtn = document.getElementById("admPlUploadBtn");
+  const plFileInp = document.getElementById("admPlFileInput");
+  const plAvInp = document.getElementById("admPlAvatar");
+  const plAvPrev = document.getElementById("admPlAvatarPreview");
+  const plUpSt = document.getElementById("admPlUploadStatus");
+  if (plUpBtn && plFileInp){
+    plUpBtn.addEventListener("click", () => plFileInp.click());
+    plFileInp.addEventListener("change", async () => {
+      const f = plFileInp.files && plFileInp.files[0];
+      if (!f) return;
+      if (plUpSt) plUpSt.textContent = "Optimizando y subiendo avatar...";
+      plUpBtn.disabled = true;
+      try {
+        const publicUrl = await uploadImageToSupabase(f, "avatar", 360);
+        if (plAvInp) plAvInp.value = publicUrl;
+        if (plAvPrev){ plAvPrev.src = publicUrl; plAvPrev.classList.remove("hidden"); }
+        if (plUpSt) plUpSt.textContent = "Foto subida y lista (optimizada en WebP).";
+      } catch(err){
+        if (plUpSt) plUpSt.textContent = err.message;
+      } finally {
+        plUpBtn.disabled = false;
+      }
+    });
+  }
+  if (plAvInp && plAvPrev){
+    plAvInp.addEventListener("input", () => {
+      const v = plAvInp.value.trim();
+      if (v){ plAvPrev.src = v; plAvPrev.classList.remove("hidden"); }
+      else plAvPrev.classList.add("hidden");
     });
   }
 
