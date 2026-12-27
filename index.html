@@ -1011,50 +1011,144 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 .pf-more-btn:hover{background:rgba(168,85,247,.36);color:#fff}
 
-/* ===== Botón lateral + Drawer izquierdo de Etiquetas ===== */
+/* ===== Botón lateral (Collar de Etiquetas) + Drawer derecho ===== */
+@keyframes tagFloat{
+  0%,100%{transform:translateY(-50%)}
+  50%{transform:translateY(calc(-50% - 5px))}
+}
+@keyframes tagFloatMob{
+  0%,100%{transform:translateY(0)}
+  50%{transform:translateY(-4px)}
+}
+@keyframes tagSwing{
+  0%,100%{transform:rotate(-8deg)}
+  50%{transform:rotate(9deg)}
+}
+@keyframes tagShimmer{
+  0%{transform:translateX(-140%) skewX(-22deg)}
+  45%,100%{transform:translateX(220%) skewX(-22deg)}
+}
+@keyframes drawerSlideIn{
+  from{transform:translateX(36px);opacity:0}
+  to{transform:translateX(0);opacity:1}
+}
 .tags-side-btn{
   position:fixed;right:16px;top:50%;transform:translateY(-50%);z-index:130;
-  display:inline-flex;align-items:center;gap:.45rem;
-  padding:.62rem 1rem;border-radius:999px;cursor:pointer;
-  background:linear-gradient(135deg, #7c3aed 0%, #2563eb 100%);
-  border:1.5px solid rgba(251,191,36,.75);color:#ffffff;
-  font-family:inherit;font-size:.82rem;font-weight:900;letter-spacing:.45px;
-  box-shadow:0 10px 28px rgba(0,0,0,.55), 0 0 20px rgba(124,58,237,.52);
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  display:inline-flex;align-items:center;gap:.5rem;overflow:hidden;
+  padding:.42rem .92rem .42rem .48rem;border-radius:999px;cursor:pointer;
+  background:linear-gradient(135deg, rgba(88,28,135,.94) 0%, rgba(126,34,206,.92) 48%, rgba(217,119,6,.88) 100%);
+  border:1.5px solid rgba(253,224,71,.78);color:#fff;
+  font-family:inherit;font-size:.82rem;font-weight:900;letter-spacing:.35px;
+  box-shadow:0 10px 28px rgba(0,0,0,.58), 0 0 22px rgba(168,85,247,.5), inset 0 1px 0 rgba(255,255,255,.28);
+  animation:tagFloat 3.4s ease-in-out infinite;
+  transition:border-color .18s ease, box-shadow .18s ease, filter .18s ease;
 }
+.tags-side-btn::after{
+  content:"";position:absolute;top:0;left:0;width:42%;height:100%;pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.26), transparent);
+  animation:tagShimmer 4.2s ease-in-out infinite;
+}
+.tags-side-btn .tag-collar-wrap{
+  width:34px;height:34px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle at 35% 30%, rgba(254,240,138,.45), rgba(168,85,247,.32) 70%);
+  border:1.5px solid rgba(253,224,71,.82);
+  box-shadow:0 0 12px rgba(251,191,36,.48);
+  flex-shrink:0;
+}
+.tags-side-btn .tag-collar-img{
+  width:24px;height:24px;object-fit:contain;display:block;
+  transform-origin:top center;
+  animation:tagSwing 2.8s ease-in-out infinite;
+  filter:drop-shadow(0 2px 4px rgba(0,0,0,.55));
+}
+.tags-side-btn .tag-btn-text{display:flex;flex-direction:column;align-items:flex-start;line-height:1.05}
+.tags-side-btn .tag-btn-main{font-size:.82rem;font-weight:900;color:#fff;text-shadow:0 1px 4px rgba(0,0,0,.45)}
+.tags-side-btn .tag-btn-sub{font-size:.6rem;font-weight:800;color:#fde68a;letter-spacing:.45px;text-transform:uppercase;opacity:.95}
 .tags-side-btn:hover{
-  transform:translateY(-50%) scale(1.06);
-  border-color:#fde047;
-  box-shadow:0 14px 34px rgba(0,0,0,.65), 0 0 28px rgba(56,189,248,.58);
+  animation-play-state:paused;
+  border-color:#fef08a;
+  filter:brightness(1.08);
+  box-shadow:0 14px 34px rgba(0,0,0,.68), 0 0 30px rgba(251,191,36,.52), 0 0 18px rgba(168,85,247,.58);
 }
 @media(max-width:640px){
-  .tags-side-btn{right:12px;top:auto;bottom:76px;transform:none;padding:.5rem .85rem;font-size:.76rem}
-  .tags-side-btn:hover{transform:scale(1.04)}
+  .tags-side-btn{
+    right:12px;top:auto;bottom:78px;transform:none;
+    padding:.36rem .78rem .36rem .38rem;gap:.42rem;
+    animation:tagFloatMob 3.2s ease-in-out infinite;
+  }
+  .tags-side-btn .tag-collar-wrap{width:28px;height:28px}
+  .tags-side-btn .tag-collar-img{width:20px;height:20px}
+  .tags-side-btn .tag-btn-main{font-size:.76rem}
+  .tags-side-btn .tag-btn-sub{font-size:.55rem}
 }
-.tags-drawer-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.62);backdrop-filter:blur(3px);z-index:270}
+.tags-drawer-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.68);backdrop-filter:blur(4px);z-index:270}
 .tags-drawer{
-  position:fixed;right:0;top:0;bottom:0;width:min(370px, 92vw);z-index:280;
-  background:linear-gradient(180deg, #0f1328 0%, #090b1a 100%);
-  border-left:1.5px solid rgba(168,85,247,.48);
-  box-shadow:-18px 0 50px rgba(0,0,0,.72);
+  position:fixed;right:0;top:0;bottom:0;width:min(395px, 94vw);z-index:280;
+  background:radial-gradient(circle at 88% 4%, rgba(168,85,247,.2), transparent 36%),
+             radial-gradient(circle at 12% 96%, rgba(245,158,11,.12), transparent 40%),
+             linear-gradient(180deg, #0e1226 0%, #070916 100%);
+  border-left:1.5px solid rgba(251,191,36,.38);
+  box-shadow:-20px 0 56px rgba(0,0,0,.78);
   display:flex;flex-direction:column;overflow:hidden;
-  transform:translateX(0);transition:transform .25s cubic-bezier(.22,1,.36,1);
+  animation:drawerSlideIn .24s cubic-bezier(.22,1,.36,1);
 }
 .tags-drawer.hidden{display:none!important}
 .td-head{
-  padding:1rem 1.1rem;border-bottom:1px solid rgba(148,163,184,.18);
-  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+  padding:.95rem 1.05rem;border-bottom:1px solid rgba(251,191,36,.2);
+  background:linear-gradient(90deg, rgba(124,58,237,.18), rgba(217,119,6,.12));
+  display:flex;align-items:center;justify-content:space-between;gap:.65rem;
 }
-.td-head h3{font-size:1.08rem;font-weight:900;color:#fff;margin:0}
-.td-intro{font-size:.79rem;color:#94a3b8;padding:.65rem 1.1rem;border-bottom:1px solid rgba(148,163,184,.12);line-height:1.45}
-.td-body{flex:1;overflow-y:auto;padding:.75rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.85rem}
-.td-group-title{display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:#cbd5e1;margin-bottom:.38rem}
-.td-group-title img{width:19px;height:19px;object-fit:contain}
+.td-head-left{display:flex;align-items:center;gap:.6rem}
+.td-head-icon{width:34px;height:34px;object-fit:contain;filter:drop-shadow(0 0 10px rgba(251,191,36,.45));animation:tagSwing 3.2s ease-in-out infinite;transform-origin:top center}
+.td-head h3{font-size:1.06rem;font-weight:900;color:#fff;margin:0;line-height:1.1}
+.td-head-sub{font-size:.7rem;color:#fde68a;font-weight:700;letter-spacing:.3px}
+.td-intro{font-size:.77rem;color:#cbd5e1;padding:.65rem 1.05rem;border-bottom:1px solid rgba(148,163,184,.14);line-height:1.45;background:rgba(15,23,42,.4)}
+.td-stats-row{display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.48rem}
+.td-stat-pill{
+  font-size:.66rem;font-weight:800;letter-spacing:.3px;padding:.18rem .52rem;border-radius:999px;
+  background:rgba(168,85,247,.18);border:1px solid rgba(168,85,247,.42);color:#e9d5ff;
+}
+.td-stat-pill.gold{background:rgba(245,158,11,.16);border-color:rgba(251,191,36,.45);color:#fde68a}
+.td-stat-pill.ok{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.45);color:#a7f3d0}
+.td-filters{
+  display:flex;gap:.32rem;padding:.55rem .95rem;overflow-x:auto;scrollbar-width:none;
+  border-bottom:1px solid rgba(148,163,184,.12);background:rgba(9,11,26,.65);flex-shrink:0;
+}
+.td-filters::-webkit-scrollbar{display:none}
+.td-filter-btn{
+  flex-shrink:0;border:1px solid rgba(148,163,184,.26);background:rgba(30,41,59,.55);color:#cbd5e1;
+  border-radius:999px;padding:.26rem .62rem;font-size:.69rem;font-weight:800;cursor:pointer;
+  font-family:inherit;transition:all .16s ease;
+}
+.td-filter-btn:hover{border-color:rgba(251,191,36,.55);color:#fff}
+.td-filter-btn.active{
+  background:linear-gradient(135deg,#7c3aed,#d97706);border-color:#fde047;color:#fff;
+  box-shadow:0 0 12px rgba(168,85,247,.38);
+}
+.td-body{flex:1;overflow-y:auto;padding:.75rem .95rem 1.3rem;display:flex;flex-direction:column;gap:.78rem}
+.td-group-card{
+  background:rgba(15,20,42,.72);border:1px solid rgba(148,163,184,.18);
+  border-left:3.5px solid var(--tier-col, #8b5cf6);
+  border-radius:14px;padding:.68rem .74rem;
+  box-shadow:0 6px 18px rgba(0,0,0,.28);
+}
+.td-group-title{
+  display:flex;align-items:center;justify-content:space-between;gap:.45rem;
+  margin-bottom:.52rem;padding-bottom:.38rem;border-bottom:1px solid rgba(148,163,184,.12);
+}
+.td-group-left{display:flex;align-items:center;gap:.46rem;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:#f8fafc}
+.td-group-title img{width:22px;height:22px;object-fit:contain;filter:drop-shadow(0 2px 5px rgba(0,0,0,.45))}
+.td-group-count{font-size:.66rem;font-weight:800;padding:.14rem .46rem;border-radius:999px;background:rgba(255,255,255,.08);color:#e2e8f0}
 .td-item{
-  background:rgba(20,26,52,.78);border:1px solid rgba(148,163,184,.16);border-radius:10px;
-  padding:.52rem .68rem;margin-bottom:.35rem;display:flex;flex-direction:column;gap:.2rem
+  background:rgba(25,33,64,.68);border:1px solid rgba(148,163,184,.14);border-radius:10px;
+  padding:.5rem .65rem;margin-bottom:.38rem;display:flex;flex-direction:column;gap:.26rem;
+  transition:border-color .16s ease, transform .16s ease, background .16s ease;
 }
-.td-item .td-req{font-size:.74rem;color:#94a3b8}
+.td-item:last-child{margin-bottom:0}
+.td-item:hover{border-color:var(--tier-col, #a855f7);background:rgba(36,46,86,.82);transform:translateX(2px)}
+.td-item-top{display:flex;align-items:center;justify-content:space-between;gap:.4rem;flex-wrap:wrap}
+.td-item .td-req{font-size:.73rem;color:#cbd5e1;line-height:1.35}
+.td-item .td-req strong{color:#fde68a;font-weight:800}
 
 /* ===== Admin Etiquetas & Logs ===== */
 .tag-admin-row{
@@ -1388,10 +1482,6 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
             <input type="number" id="admPoints" value="50" step="0.01">
           </div>
           <div class="admin-field">
-            <label for="admDifficulty">Puntos de dificultad (para orden)</label>
-            <input type="number" id="admDifficulty" value="50" step="0.01">
-          </div>
-          <div class="admin-field">
             <label for="admDuration">Duración</label>
             <input type="text" id="admDuration" placeholder="Ej: 01:06">
           </div>
@@ -1652,16 +1742,27 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 <!-- ===== Botón flotante y panel compacto de Misiones en esquina ===== -->
 <div class="missions-backdrop hidden" id="missionsBackdrop"></div>
 
-<button class="tags-side-btn" id="tagsSideBtn" type="button" title="Ver Etiquetas">🏷 Etiquetas</button>
+<button class="tags-side-btn" id="tagsSideBtn" type="button" title="Ver Etiquetas">
+  <span class="tag-collar-wrap"><img class="tag-collar-img" src="assets/etiqueta.png" alt="Etiquetas" onerror="this.style.opacity='0'"></span>
+  <span class="tag-btn-text"><span class="tag-btn-main">Etiquetas</span><span class="tag-btn-sub" id="tagsSideSub">Collar · 30</span></span>
+</button>
 <div class="tags-drawer-backdrop hidden" id="tagsDrawerBackdrop"></div>
 <aside class="tags-drawer hidden" id="tagsDrawer" aria-label="Catálogo de Etiquetas">
   <div class="td-head">
-    <h3>🏷 Etiquetas</h3>
+    <div class="td-head-left">
+      <img class="td-head-icon" src="assets/etiqueta.png" alt="" onerror="this.style.display='none'">
+      <div>
+        <h3>Etiquetas HAL</h3>
+        <div class="td-head-sub">Collar oficial del Ranking y Perfil</div>
+      </div>
+    </div>
     <button type="button" class="mp-close" id="tagsDrawerClose" aria-label="Cerrar">✕</button>
   </div>
   <div class="td-intro">
-    Las <strong>Etiquetas</strong> se muestran en tu perfil y en el Top 3 del Ranking. Se entregan automáticamente al cumplir requisitos (o manualmente por el Admin). Hay <strong>3 por cada carita de dificultad</strong>.
+    Las <strong>Etiquetas</strong> brillan en tu perfil y en el <strong>Top 3 del Ranking</strong>. Se desbloquean al cumplir cada requisito (o el Admin puede otorgarlas manualmente).
+    <div class="td-stats-row" id="tagsDrawerStats"></div>
   </div>
+  <div class="td-filters" id="tagsDrawerFilters"></div>
   <div class="td-body" id="tagsDrawerBody"></div>
 </aside>
 
@@ -2374,7 +2475,6 @@ function renderDetail(l, pos, origin){
     <div class="detail-row"><span class="k">${isChallenge ? "ID del reto" : "ID del nivel"}</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
     <div class="detail-row"><span class="k">Duración</span><span class="v">${escapeHtml(l.duration)}</span></div>
     ${objectsRow}
-    <div class="detail-row"><span class="k">Puntos de dificultad</span><span class="v">${Number(l.difficulty || 0).toFixed(2)}</span></div>
     <div class="detail-row"><span class="k">Puntos que otorga</span><span class="v pts">${Number(l.points || 0).toFixed(2)}</span></div>
     <div class="records"><h4>${isMission ? "Récords de la misión" : isChallenge ? "Récords del reto" : "Récords del nivel"}</h4>${recordsHtml}</div>`;
 
@@ -2677,7 +2777,6 @@ function renderAdminManageList(){
     document.getElementById("admDiff").value = diffKey(item);
     document.getElementById("admLevelId").value = item.levelId || "";
     document.getElementById("admPoints").value = item.points || 0;
-    document.getElementById("admDifficulty").value = item.difficulty || 0;
     document.getElementById("admDuration").value = item.duration || "00:00";
     document.getElementById("admDays").value = item.days || (item.listType === "monthly" ? 30 : 7);
     document.getElementById("admThumb").value = item.thumbnail || "";
@@ -2744,7 +2843,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     diff: document.getElementById("admDiff").value,
     level_id: document.getElementById("admLevelId").value.trim(),
     points: Number(document.getElementById("admPoints").value || 0),
-    difficulty: Number(document.getElementById("admDifficulty").value || 0),
+    difficulty: Number(document.getElementById("admPoints").value || 0),
     duration: document.getElementById("admDuration").value.trim() || "00:00",
     thumbnail: document.getElementById("admThumb").value.trim(),
     video_id: document.getElementById("admVideo").value.trim(),
@@ -2930,11 +3029,10 @@ function renderScaleTab(){
       document.getElementById("admType").value = mode;
       if (mode !== "impossible") document.getElementById("admDiff").value = cat;
       else document.getElementById("admDiff").value = "extreme-demon";
-      document.getElementById("admDifficulty").value = dv;
       document.getElementById("admPoints").value = pv;
       switchAdminTab("item");
       const msg = document.getElementById("adminPanelMsg");
-      if (msg) msg.innerHTML = `<div class="admin-msg ok">Aplicado desde Escala: <strong>diff ${dv}</strong> · <strong>${pv} pts</strong> (${HAL_SCALES[mode].label}).</div>`;
+      if (msg) msg.innerHTML = `<div class="admin-msg ok">Aplicado desde Escala: <strong>${pv} pts</strong> (${HAL_SCALES[mode].label}).</div>`;
     });
   });
 
@@ -2945,7 +3043,7 @@ function renderScaleTab(){
       lowSel.innerHTML = `<option value="">(Sin niveles aún)</option>`;
       highSel.innerHTML = `<option value="">(Sin niveles aún)</option>`;
     } else {
-      const opts = arr.map(it => `<option value="${it.difficulty}|${it.points}">${it.name} (diff ${it.difficulty} · ${it.points} pts)</option>`).join("");
+      const opts = arr.map(it => `<option value="${it.difficulty}|${it.points}">${it.name} (${it.points} pts)</option>`).join("");
       lowSel.innerHTML = opts;
       highSel.innerHTML = opts;
       if (arr.length >= 2){ lowSel.selectedIndex = 0; highSel.selectedIndex = arr.length - 1; }
@@ -2994,11 +3092,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const midD = Number(((d1 + d2) / 2).toFixed(2));
     const midP = Number(((p1 + p2) / 2).toFixed(2));
     document.getElementById("admType").value = mode;
-    document.getElementById("admDifficulty").value = midD;
     document.getElementById("admPoints").value = midP;
     switchAdminTab("item");
     const msg = document.getElementById("adminPanelMsg");
-    if (msg) msg.innerHTML = `<div class="admin-msg ok">Punto intermedio cargado: <strong>diff ${midD}</strong> · <strong>${midP} pts</strong>.</div>`;
+    if (msg) msg.innerHTML = `<div class="admin-msg ok">Punto intermedio cargado: <strong>${midP} pts</strong>.</div>`;
   });
 
   if (newTop) newTop.addEventListener("click", () => {
@@ -3011,11 +3108,10 @@ document.addEventListener("DOMContentLoaded", () => {
     const nextD = Number((maxD + stepD).toFixed(2));
     const nextP = Number((maxP + stepP).toFixed(2));
     document.getElementById("admType").value = mode;
-    document.getElementById("admDifficulty").value = nextD;
     document.getElementById("admPoints").value = nextP;
     switchAdminTab("item");
     const msg = document.getElementById("adminPanelMsg");
-    if (msg) msg.innerHTML = `<div class="admin-msg ok">Nuevo Top #1 cargado sobre el máximo actual: <strong>diff ${nextD}</strong> · <strong>${nextP} pts</strong>.</div>`;
+    if (msg) msg.innerHTML = `<div class="admin-msg ok">Nuevo Top #1 cargado sobre el máximo actual: <strong>${nextP} pts</strong>.</div>`;
   });
 });
 
@@ -3415,7 +3511,6 @@ function renderRecItemInfo(){
 
   const diffLabel = item.diff ? String(item.diff).replace(/-/g, " ").toUpperCase() : "—";
   const ptsVal = Number(item.points || 0);
-  const diffNum = Number(item.difficulty || 0);
 
   let rowsHtml = "";
   if (verifierName && !hasVerifierInRecs){
@@ -3433,7 +3528,7 @@ function renderRecItemInfo(){
   box.innerHTML = `
     <div class="rec-info-top">
       <div class="rec-info-stats">
-        <span class="rec-stat-pill">${escapeHtml(diffLabel)} · diff ${diffNum}</span>
+        <span class="rec-stat-pill">${escapeHtml(diffLabel)}</span>
         <span class="rec-stat-pill pts">+${ptsVal.toLocaleString()} pts</span>
         <span class="rec-stat-pill cnt">${totalCount} ${totalCount === 1 ? "jugador" : "jugadores"}</span>
       </div>
@@ -3553,19 +3648,79 @@ function renderPlayerProfileFlairsHtml(p, rankIdx){
   return `<div class="profile-flairs-wrap">${first}${rest}${moreBtn}</div>`;
 }
 
+var tagsDrawerFilter = "all";
+var TAG_TIER_COLORS = {
+  "easy":"#38bdf8","normal":"#4ade80","hard":"#facc15","harder":"#fb923c","insane":"#f472b6",
+  "easy-demon":"#a78bfa","medium-demon":"#c084fc","hard-demon":"#f87171",
+  "insane-demon":"#fb7185","extreme-demon":"#fbbf24"
+};
+function updateTagsSideBadge(){
+  const sub = document.getElementById("tagsSideSub");
+  if (sub && typeof getAllTags === "function"){
+    const n = getAllTags().length;
+    sub.textContent = `Collar · ${n}`;
+  }
+}
 function renderTagsDrawer(){
   const body = document.getElementById("tagsDrawerBody");
+  const statsBox = document.getElementById("tagsDrawerStats");
+  const filtersBox = document.getElementById("tagsDrawerFilters");
   if (!body) return;
   const all = getAllTags();
   const order = ["easy","normal","hard","harder","insane","easy-demon","medium-demon","hard-demon","insane-demon","extreme-demon"];
-  body.innerHTML = order.map(dk => {
+  updateTagsSideBadge();
+
+  if (statsBox){
+    const autoOn = !!(tagsState && tagsState.autoEnabled);
+    statsBox.innerHTML = `
+      <span class="td-stat-pill gold">${all.length} etiquetas</span>
+      <span class="td-stat-pill">${order.length} dificultades</span>
+      <span class="td-stat-pill ok">${autoOn ? "Auto ON" : "Manual"}</span>
+    `;
+  }
+
+  if (filtersBox){
+    const chips = [
+      { k:"all", label:"Todas" },
+      { k:"easy", label:"Easy" },
+      { k:"normal", label:"Normal" },
+      { k:"hard", label:"Hard" },
+      { k:"harder", label:"Harder" },
+      { k:"insane", label:"Insane" },
+      { k:"demons", label:"Demons" }
+    ];
+    filtersBox.innerHTML = chips.map(c =>
+      `<button type="button" class="td-filter-btn ${tagsDrawerFilter === c.k ? "active" : ""}" data-tdf="${c.k}">${c.label}</button>`
+    ).join("");
+    filtersBox.querySelectorAll("[data-tdf]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        tagsDrawerFilter = btn.dataset.tdf || "all";
+        renderTagsDrawer();
+      });
+    });
+  }
+
+  const visibleOrder = order.filter(dk => {
+    if (tagsDrawerFilter === "all") return true;
+    if (tagsDrawerFilter === "demons") return dk.includes("demon");
+    return dk === tagsDrawerFilter;
+  });
+
+  body.innerHTML = visibleOrder.map(dk => {
     const group = all.filter(t => t.diff === dk);
     if (!group.length) return "";
-    return `<div>
-      <div class="td-group-title"><img src="${TAG_ICON_MAP[dk]}" alt="">${TAG_DIFF_LABELS[dk]} (${group.length})</div>
-      ${group.map(t => `<div class="td-item">${flairChipHtml(t)}<div class="td-req">${escapeHtml(t.req || "")}</div></div>`).join("")}
+    const col = TAG_TIER_COLORS[dk] || "#8b5cf6";
+    return `<div class="td-group-card" style="--tier-col:${col}">
+      <div class="td-group-title">
+        <div class="td-group-left"><img src="${TAG_ICON_MAP[dk]}" alt="">${TAG_DIFF_LABELS[dk]}</div>
+        <span class="td-group-count">${group.length} ${group.length === 1 ? "etiqueta" : "etiquetas"}</span>
+      </div>
+      ${group.map(t => `<div class="td-item" style="--tier-col:${t.color || col}">
+        <div class="td-item-top">${flairChipHtml(t)}</div>
+        <div class="td-req"><strong>Cómo obtener:</strong> ${escapeHtml(t.req || "Otorgada por el Admin")}</div>
+      </div>`).join("")}
     </div>`;
-  }).join("");
+  }).join("") || `<div style="color:#94a3b8;text-align:center;padding:1.2rem;font-size:.82rem">No hay etiquetas en este filtro.</div>`;
 }
 
 function addTagLog(msg){
@@ -3665,6 +3820,7 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("admNewTagReq").value = "";
     renderTagsAdminTab();
     renderTagsDrawer();
+    updateTagsSideBadge();
     setAdminMsg("adminPanelMsg", `Etiqueta "${name}" creada.`, true);
   });
 });
