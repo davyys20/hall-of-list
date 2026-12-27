@@ -1709,7 +1709,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
             <label for="admCreator">Creador</label>
             <div class="hal-picker" id="creatorPickerWrap">
               <div style="display:flex;gap:.38rem">
-                <input type="text" id="admCreator" placeholder="Ej: XESS20" style="flex:1">
+                <input type="text" id="admCreator" placeholder="Ej: XESS20, Jevil (collab)" style="flex:1">
                 <button type="button" class="hal-picker-btn" id="creatorPickerBtn" style="width:auto;padding:.5rem .68rem;white-space:nowrap" aria-expanded="false">▾</button>
               </div>
               <div class="hal-picker-menu hidden" id="creatorPickerMenu">
@@ -3567,7 +3567,7 @@ document.addEventListener("DOMContentLoaded", () => {
 });
 
 /* ===== Pickers reutilizables para Creador y Verificador ===== */
-function bindGenericPlayerPicker(btnId, menuId, searchId, listId, inputId, wrapId){
+function bindGenericPlayerPicker(btnId, menuId, searchId, listId, inputId, wrapId, multiMode=false){
   const btn = document.getElementById(btnId);
   const menu = document.getElementById(menuId);
   const search = document.getElementById(searchId);
@@ -3587,19 +3587,34 @@ function bindGenericPlayerPicker(btnId, menuId, searchId, listId, inputId, wrapI
     });
     const filtered = merged.filter(p => !query || String(p.name || "").toLowerCase().includes(query));
     if (!filtered.length){ listEl.innerHTML = `<div class="hal-picker-empty">Sin coincidencias.</div>`; return; }
+    const selectedSet = new Set(multiMode ? input.value.split(",").map(s => normName(s)).filter(Boolean) : []);
     listEl.innerHTML = filtered.map(p => {
       const av = escapeHtml(p.avatar || DEFAULT_AVATAR);
       const nm = escapeHtml(p.name || "");
-      return `<button type="button" class="hal-picker-item" data-pname="${nm}">
+      const isSel = selectedSet.has(normName(p.name || ""));
+      return `<button type="button" class="hal-picker-item" data-pname="${nm}" style="${isSel ? "background:rgba(124,58,237,.24);border:1px solid rgba(168,85,247,.55)" : ""}">
         <img class="hpi-avatar" src="${av}" alt="${nm}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
-        <span class="hpi-info"><span class="hpi-name">${p.flag || "🌍"} ${nm}</span><span class="hpi-sub">${(p.points||0).toLocaleString()} pts</span></span>
+        <span class="hpi-info"><span class="hpi-name">${p.flag || "🌍"} ${nm}${isSel ? ' <strong style="color:#a7f3d0">✓</strong>' : ""}</span><span class="hpi-sub">${(p.points||0).toLocaleString()} pts</span></span>
       </button>`;
     }).join("");
     listEl.querySelectorAll(".hal-picker-item").forEach(b => {
       b.addEventListener("click", () => {
-        input.value = b.dataset.pname;
-        menu.classList.add("hidden");
-        btn.setAttribute("aria-expanded", "false");
+        const chosen = b.dataset.pname;
+        if (multiMode){
+          const current = input.value.split(",").map(s => s.trim()).filter(Boolean);
+          const already = current.some(s => normName(s) === normName(chosen));
+          if (already){
+            input.value = current.filter(s => normName(s) !== normName(chosen)).join(", ");
+          } else {
+            current.push(chosen);
+            input.value = current.join(", ");
+          }
+          render(search ? search.value : "");
+        } else {
+          input.value = chosen;
+          menu.classList.add("hidden");
+          btn.setAttribute("aria-expanded", "false");
+        }
       });
     });
   }
@@ -3731,7 +3746,7 @@ function renderAchievementsFeed(){
 
 document.addEventListener("DOMContentLoaded", () => {
   // Bind Creator & Verifier pickers
-  bindGenericPlayerPicker("creatorPickerBtn","creatorPickerMenu","creatorPickerSearch","creatorPickerList","admCreator","creatorPickerWrap");
+  bindGenericPlayerPicker("creatorPickerBtn","creatorPickerMenu","creatorPickerSearch","creatorPickerList","admCreator","creatorPickerWrap", true);
   bindGenericPlayerPicker("verifierPickerBtn","verifierPickerMenu","verifierPickerSearch","verifierPickerList","admVerifier","verifierPickerWrap");
 
   // Record category filter bar
