@@ -981,6 +981,87 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 @media(max-width:640px){
   .missions-fab{right:12px!important;bottom:14px!important;padding:.5rem .85rem .5rem .68rem!important;font-size:.82rem!important}
 }
+
+/* ===== Ranking móvil pulido + Etiquetas estilo Reddit ===== */
+@media(max-width:640px){
+  .podium-wrap{grid-template-columns:1fr!important;gap:.85rem!important}
+  .podium-card{order:unset!important;transform:none!important;padding:1.05rem .9rem!important}
+  .podium-card.p-1{order:-1!important}
+  .cards .card{padding:.78rem .82rem!important}
+  .rank-plain{min-width:34px!important;font-size:1.05rem!important}
+}
+.hal-flair{
+  display:inline-flex;align-items:center;gap:.3rem;
+  font-size:.69rem;font-weight:800;padding:.16rem .48rem .16rem .26rem;border-radius:999px;
+  border:1px solid rgba(255,255,255,.2);color:#fff;white-space:nowrap;max-width:100%;
+  overflow:hidden;text-overflow:ellipsis;letter-spacing:.2px;line-height:1.15;
+}
+.hal-flair img{width:15px;height:15px;object-fit:contain;flex-shrink:0}
+.podium-flairs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:.38rem 0 .48rem}
+.podium-flairs .hal-flair{justify-content:center;font-size:.65rem;padding:.14rem .36rem .14rem .22rem}
+.profile-flairs-wrap{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;margin:.55rem 0 .35rem}
+.profile-flairs-wrap .pf-extra.hidden-mob{display:inline-flex}
+@media(max-width:640px){
+  .profile-flairs-wrap .pf-extra.hidden-mob{display:none}
+  .profile-flairs-wrap.expanded .pf-extra.hidden-mob{display:inline-flex}
+}
+.pf-more-btn{
+  background:rgba(124,58,237,.22);border:1px solid rgba(168,85,247,.42);color:#e9d5ff;
+  border-radius:999px;padding:.16rem .55rem;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.pf-more-btn:hover{background:rgba(168,85,247,.36);color:#fff}
+
+/* ===== Botón lateral + Drawer izquierdo de Etiquetas ===== */
+.tags-side-btn{
+  position:fixed;left:0;top:50%;transform:translateY(-50%);z-index:125;
+  display:flex;flex-direction:column;align-items:center;gap:.25rem;
+  padding:.62rem .42rem;border-radius:0 14px 14px 0;cursor:pointer;
+  background:linear-gradient(180deg, rgba(49,16,95,.96), rgba(15,23,42,.96));
+  border:1px solid rgba(168,85,247,.52);border-left:none;color:#f3e8ff;
+  font-family:inherit;font-size:.68rem;font-weight:900;letter-spacing:.5px;
+  box-shadow:6px 0 22px rgba(0,0,0,.48), 0 0 14px rgba(168,85,247,.26);
+  transition:transform .18s,padding .18s,border-color .18s;
+  writing-mode:vertical-rl;text-orientation:mixed;
+}
+.tags-side-btn:hover{padding-left:.6rem;border-color:#38bdf8;color:#fff}
+.tags-drawer-backdrop{position:fixed;inset:0;background:rgba(2,6,23,.62);backdrop-filter:blur(3px);z-index:270}
+.tags-drawer{
+  position:fixed;left:0;top:0;bottom:0;width:min(365px, 90vw);z-index:280;
+  background:linear-gradient(180deg, #0f1328 0%, #090b1a 100%);
+  border-right:1.5px solid rgba(168,85,247,.42);
+  box-shadow:18px 0 50px rgba(0,0,0,.72);
+  display:flex;flex-direction:column;overflow:hidden;
+  transform:translateX(0);transition:transform .25s cubic-bezier(.22,1,.36,1);
+}
+.tags-drawer.hidden{display:none!important}
+.td-head{
+  padding:1rem 1.1rem;border-bottom:1px solid rgba(148,163,184,.18);
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;
+}
+.td-head h3{font-size:1.08rem;font-weight:900;color:#fff;margin:0}
+.td-intro{font-size:.79rem;color:#94a3b8;padding:.65rem 1.1rem;border-bottom:1px solid rgba(148,163,184,.12);line-height:1.45}
+.td-body{flex:1;overflow-y:auto;padding:.75rem 1rem 1.2rem;display:flex;flex-direction:column;gap:.85rem}
+.td-group-title{display:flex;align-items:center;gap:.45rem;font-size:.78rem;font-weight:900;text-transform:uppercase;letter-spacing:.6px;color:#cbd5e1;margin-bottom:.38rem}
+.td-group-title img{width:19px;height:19px;object-fit:contain}
+.td-item{
+  background:rgba(20,26,52,.78);border:1px solid rgba(148,163,184,.16);border-radius:10px;
+  padding:.52rem .68rem;margin-bottom:.35rem;display:flex;flex-direction:column;gap:.2rem
+}
+.td-item .td-req{font-size:.74rem;color:#94a3b8}
+
+/* ===== Admin Etiquetas & Logs ===== */
+.tag-admin-row{
+  display:flex;align-items:center;justify-content:space-between;gap:.55rem;flex-wrap:wrap;
+  background:rgba(15,23,42,.72);border:1px solid rgba(148,163,184,.18);border-radius:10px;
+  padding:.48rem .68rem;margin-bottom:.42rem;font-size:.82rem
+}
+.tag-log-box{
+  max-height:190px;overflow-y:auto;background:rgba(9,13,26,.85);
+  border:1px solid rgba(56,189,248,.22);border-radius:10px;padding:.55rem .7rem;font-size:.78rem
+}
+.tag-log-entry{padding:.26rem 0;border-bottom:1px solid rgba(148,163,184,.12);color:#cbd5e1}
+.tag-log-entry:last-child{border-bottom:none}
+.tag-log-entry strong{color:#fde68a}
 </style>
 </head>
 <body>
@@ -1231,6 +1312,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
         <button class="admin-tab" data-atab="ach" type="button">🏆 Logros</button>
+        <button class="admin-tab" data-atab="tags" type="button">🏷 Etiquetas</button>
       </div>
 
       <div id="atab-item">
@@ -1496,6 +1578,64 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         </div>
       </div>
 
+
+      <div id="atab-tags" class="hidden">
+        <div class="tag-admin-row" style="border-color:rgba(168,85,247,.38);background:rgba(49,16,95,.25)">
+          <span><strong>Entrega automática:</strong> otorga etiquetas automáticamente según los logros de cada jugador.</span>
+          <label style="display:flex;align-items:center;gap:.4rem;cursor:pointer;font-weight:700">
+            <input type="checkbox" id="admTagsAutoToggle" checked> Activa
+          </label>
+        </div>
+
+        <h4 style="font-size:.9rem;color:#c4b5fd;margin:.85rem 0 .45rem">Asignar etiqueta manualmente a un jugador</h4>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admTagPlayerSel">Jugador</label>
+            <select id="admTagPlayerSel"></select>
+          </div>
+          <div class="admin-field">
+            <label for="admTagAssignSel">Etiqueta</label>
+            <select id="admTagAssignSel"></select>
+          </div>
+        </div>
+        <div class="admin-actions" style="margin-bottom:1rem">
+          <button type="button" class="btn btn-primary" id="admGrantTagBtn" style="padding:.48rem .95rem;font-size:.84rem">Asignar</button>
+          <button type="button" class="btn btn-ghost" id="admRevokeTagBtn" style="padding:.48rem .95rem;font-size:.84rem">Quitar</button>
+        </div>
+
+        <h4 style="font-size:.9rem;color:#7dd3fc;margin:.85rem 0 .45rem">Crear nueva etiqueta personalizada</h4>
+        <div class="admin-grid">
+          <div class="admin-field">
+            <label for="admNewTagName">Nombre corto</label>
+            <input type="text" id="admNewTagName" placeholder="Ej: Cazador VIP">
+          </div>
+          <div class="admin-field">
+            <label for="admNewTagDiff">Dificultad / Carita</label>
+            <select id="admNewTagDiff">
+              <option value="easy">Easy</option><option value="normal">Normal</option>
+              <option value="hard">Hard</option><option value="harder">Harder</option>
+              <option value="insane">Insane</option><option value="easy-demon">Easy Demon</option>
+              <option value="medium-demon">Medium Demon</option><option value="hard-demon">Hard Demon</option>
+              <option value="insane-demon">Insane Demon</option><option value="extreme-demon">Extreme Demon</option>
+            </select>
+          </div>
+          <div class="admin-field">
+            <label for="admNewTagColor">Color</label>
+            <input type="color" id="admNewTagColor" value="#8b5cf6" style="height:38px;padding:2px">
+          </div>
+          <div class="admin-field">
+            <label for="admNewTagReq">Requisito (descripción)</label>
+            <input type="text" id="admNewTagReq" placeholder="Ej: Completar 5 retos seguidos">
+          </div>
+        </div>
+        <div class="admin-actions" style="margin-bottom:1rem">
+          <button type="button" class="btn btn-primary" id="admCreateTagBtn" style="padding:.48rem .95rem;font-size:.84rem">Guardar Etiqueta</button>
+        </div>
+
+        <h4 style="font-size:.9rem;color:#fde68a;margin:.85rem 0 .45rem">Registro de Etiquetas (Logs)</h4>
+        <div class="tag-log-box" id="admTagLogsBox"></div>
+      </div>
+
       <div id="adminPanelMsg"></div>
     </div>
   </section>
@@ -1504,6 +1644,20 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
 <!-- ===== Botón flotante y panel compacto de Misiones en esquina ===== -->
 <div class="missions-backdrop hidden" id="missionsBackdrop"></div>
+
+<button class="tags-side-btn" id="tagsSideBtn" type="button" title="Ver Etiquetas">🏷 ETIQUETAS</button>
+<div class="tags-drawer-backdrop hidden" id="tagsDrawerBackdrop"></div>
+<aside class="tags-drawer hidden" id="tagsDrawer" aria-label="Catálogo de Etiquetas">
+  <div class="td-head">
+    <h3>🏷 Etiquetas</h3>
+    <button type="button" class="mp-close" id="tagsDrawerClose" aria-label="Cerrar">✕</button>
+  </div>
+  <div class="td-intro">
+    Las <strong>Etiquetas</strong> se muestran en tu perfil y en el Top 3 del Ranking. Se entregan automáticamente al cumplir requisitos (o manualmente por el Admin). Hay <strong>3 por cada carita de dificultad</strong>.
+  </div>
+  <div class="td-body" id="tagsDrawerBody"></div>
+</aside>
+
 <button class="impossible-corner-btn" id="impossibleCornerBtn" type="button" data-page="impossible" title="Ver Impossible List">
   <img src="assets/imposible.png" alt="Impossible" onerror="this.onerror=null;this.src='assets/EXTREME%20DEMON%20epic.png'">
   <span>Impossible</span>
@@ -2251,7 +2405,7 @@ function renderPlayers(){
     top3.forEach((p, i) => {
       const card = document.createElement("div");
       card.className = `podium-card p-${i + 1}`;
-      card.innerHTML = `${i === 0 ? CROWN_SVG : ""}<div class="podium-pos">${i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce"}</div><img class="podium-avatar" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div><div class="podium-pts">${p.points.toLocaleString()} pts</div><div class="podium-hardest-pair"><div class="ph-row"><span class="ph-tag l">Lista</span><span class="ph-val">${escapeHtml(p.hardest || "—")}</span></div><div class="ph-row"><span class="ph-tag c">Challenge</span><span class="ph-val">${escapeHtml(p.hardestChallenge || "—")}</span></div></div><div class="podium-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></div>`;
+      card.innerHTML = `${i === 0 ? CROWN_SVG : ""}<div class="podium-pos">${i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce"}</div><img class="podium-avatar" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div><div class="podium-pts">${p.points.toLocaleString()} pts</div><div class="podium-hardest-pair"><div class="ph-row"><span class="ph-tag l">Lista</span><span class="ph-val">${escapeHtml(p.hardest || "—")}</span></div><div class="ph-row"><span class="ph-tag c">Challenge</span><span class="ph-val">${escapeHtml(p.hardestChallenge || "—")}</span></div></div>${typeof renderPlayerFlairsHtml === "function" ? renderPlayerFlairsHtml(p, i, 4, true) : ""}<div class="podium-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></div>`;
       card.addEventListener("mouseenter", () => SFX.hover());
       card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
       podium.appendChild(card);
@@ -2295,6 +2449,7 @@ function renderPlayer(i){
   const box = document.getElementById("playerProfile");
   const rankCls = i === 0 ? "rank-gold" : i === 1 ? "rank-silver" : i === 2 ? "rank-bronze" : "";
   const badges = getPlayerBadges(p, i);
+  const profileFlairsHtml = (typeof renderPlayerProfileFlairsHtml === "function") ? renderPlayerProfileFlairsHtml(p, i) : "";
   const hardestLvl = p.hardest ? findItemByName(levelsData, p.hardest) : null;
   const hardestChal = p.hardestChallenge ? findItemByName(challengesData, p.hardestChallenge) : null;
   const allMissions = [...p.weeklyCleared, ...p.monthlyCleared];
@@ -2315,6 +2470,7 @@ function renderPlayer(i){
       <div class="avatar-ring"><img class="avatar-lg" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"></div>
       <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
       <div class="profile-submeta"><span class="profile-rank ${rankCls}">Ranking #${i + 1} · Hall of List</span><span class="profile-join">Ingreso: ${formatDate(p.joinDate)}</span></div>
+      ${profileFlairsHtml}
       ${badges.length ? `<div class="badges-row">${badges.map(b => `<span class="ach-badge ${b.cls}">${b.text}</span>`).join("")}</div>` : ""}
     </div>
     <div class="hardest-row">
@@ -2424,14 +2580,14 @@ function isLimitedAdmin(){
 }
 function applyAdminRoleUI(){
   const limited = isLimitedAdmin();
-  ["manage","scale","ach"].forEach(k => {
+  ["manage","scale","ach","tags"].forEach(k => {
     const btn = document.querySelector(`.admin-tab[data-atab="${k}"]`);
     if (btn) btn.classList.toggle("hidden", limited);
     const panel = document.getElementById("atab-" + k);
     if (limited && panel) panel.classList.add("hidden");
   });
   const active = document.querySelector(".admin-tab.active");
-  if (limited && (!active || ["manage","scale","ach"].includes(active.dataset.atab))){
+  if (limited && (!active || ["manage","scale","ach","tags"].includes(active.dataset.atab))){
     switchAdminTab("item");
   }
   const lbl = document.getElementById("adminUserLabel");
@@ -2441,14 +2597,15 @@ function applyAdminRoleUI(){
 }
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
-  if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach")) t = "item";
+  if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach" || t === "tags")) t = "item";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","manage","scale","ach"].forEach(k => {
+  ["item","record","player","manage","scale","ach","tags"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
   if (t === "scale") renderScaleTab();
   if (t === "ach") renderAchievementsFeed();
+  if (t === "tags") renderTagsAdminTab();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -2560,10 +2717,11 @@ document.getElementById("adminLoginBtn").addEventListener("click", async () => {
     adminToken = data.access_token; adminEmail = email;
     try { sessionStorage.setItem("hal_admin_token", adminToken); sessionStorage.setItem("hal_admin_email", adminEmail); } catch(e) {}
     applyAdminRoleUI();
+    if (typeof renderAchievementsFeed === "function") renderAchievementsFeed();
     setAdminMsg("adminAuthMsg", "", true); SFX.success(); updateAdminUI();
   } catch (err) { setAdminMsg("adminAuthMsg", err.message, false); }
 });
-document.getElementById("adminLogoutBtn").addEventListener("click", () => { adminToken = ""; adminEmail = ""; editingItemState = null; try { sessionStorage.removeItem("hal_admin_token"); sessionStorage.removeItem("hal_admin_email"); } catch(e) {} updateAdminUI(); });
+document.getElementById("adminLogoutBtn").addEventListener("click", () => { adminToken = ""; adminEmail = ""; editingItemState = null; try { sessionStorage.removeItem("hal_admin_token"); sessionStorage.removeItem("hal_admin_email"); } catch(e) {} if (typeof renderAchievementsFeed === "function") renderAchievementsFeed(); updateAdminUI(); });
 document.getElementById("admSaveItemBtn").addEventListener("click", async () => {
   const { url, key } = sbConfig();
   const list_type = document.getElementById("admType").value, name = document.getElementById("admName").value.trim();
@@ -3151,6 +3309,7 @@ function renderAchievementsFeed(){
   feed.querySelectorAll("[data-achdel]").forEach(btn => {
     btn.addEventListener("click", async () => {
       const id = btn.dataset.achdel;
+      if (!adminToken || isLimitedAdmin()) return alert("Inicia sesión como Admin para eliminar.");
       if (!confirm("¿Eliminar esta publicación de logro?")) return;
       const { url, key } = sbConfig();
       if (url && key && adminToken && id && !String(id).startsWith("local-") && id !== "welcome-1"){
@@ -3302,6 +3461,218 @@ function renderRecItemInfo(){
 document.addEventListener("DOMContentLoaded", () => {
   const sel = document.getElementById("admRecItem");
   if (sel) sel.addEventListener("change", renderRecItemInfo);
+});
+
+/* ===== Sistema de Etiquetas (Flairs estilo Reddit · 3 por carita GD = 30 base) ===== */
+const TAGS_STORAGE_KEY = "hal_tags_state_v1";
+const TAG_ICON_MAP = {
+  "easy":"assets/Easy.png","normal":"assets/Normal.png","hard":"assets/HARD.png",
+  "harder":"assets/HARDER%20feature.png","insane":"assets/INSANE%20epic.png",
+  "easy-demon":"assets/EASY%20DEMON%20feature.png","medium-demon":"assets/MEDIUM%20DEMON.png",
+  "hard-demon":"assets/HARD%20DEMON%20feature.png","insane-demon":"assets/INSANE%20DEMON.png",
+  "extreme-demon":"assets/EXTREME%20DEMON%20epic.png"
+};
+const TAG_DIFF_LABELS = {
+  "easy":"Easy","normal":"Normal","hard":"Hard","harder":"Harder","insane":"Insane",
+  "easy-demon":"Easy Demon","medium-demon":"Medium Demon","hard-demon":"Hard Demon",
+  "insane-demon":"Insane Demon","extreme-demon":"Extreme Demon"
+};
+
+const HAL_DEFAULT_TAGS = [
+  // Easy (3)
+  { id:"e1", name:"Recién Llegado", diff:"easy", color:"#0ea5e9", req:"Aparecer en el Ranking", auto:p => p.points >= 1 },
+  { id:"e2", name:"Primer Paso",    diff:"easy", color:"#0284c7", req:"Completar 1 nivel de la Lista", auto:p => p.levelsCleared.length >= 1 },
+  { id:"e3", name:"Chispa Semanal", diff:"easy", color:"#38bdf8", req:"Completar tu primera misión semanal", auto:p => p.weeklyCleared.length >= 1 },
+  // Normal (3)
+  { id:"n1", name:"Retador",        diff:"normal", color:"#22c55e", req:"Completar 1 Challenge", auto:p => p.challengesCleared.length >= 1 },
+  { id:"n2", name:"Constante",      diff:"normal", color:"#16a34a", req:"Sumar 100+ puntos totales", auto:p => p.points >= 100 },
+  { id:"n3", name:"Coleccionista",  diff:"normal", color:"#4ade80", req:"Completar 2+ niveles en la Lista", auto:p => p.levelsCleared.length >= 2 },
+  // Hard (3)
+  { id:"h1", name:"Fuego Rápido",   diff:"hard", color:"#eab308", req:"Completar 2+ Challenges", auto:p => p.challengesCleared.length >= 2 },
+  { id:"h2", name:"Cazador Mensual",diff:"hard", color:"#ca8a04", req:"Completar 1 misión mensual", auto:p => p.monthlyCleared.length >= 1 },
+  { id:"h3", name:"Paso Firme",     diff:"hard", color:"#facc15", req:"Superar 200 puntos totales", auto:p => p.points >= 200 },
+  // Harder (3)
+  { id:"hr1", name:"Imparable",     diff:"harder", color:"#f97316", req:"Completar 3+ Challenges", auto:p => p.challengesCleared.length >= 3 },
+  { id:"hr2", name:"Sangre Fría",   diff:"harder", color:"#ea580c", req:"Superar 300 puntos totales", auto:p => p.points >= 300 },
+  { id:"hr3", name:"Doble Corona",  diff:"harder", color:"#fb923c", req:"Completar niveles en Lista y Challenge", auto:p => p.levelsCleared.length >= 1 && p.challengesCleared.length >= 1 },
+  // Insane (3)
+  { id:"i1", name:"Reflejo Puro",   diff:"insane", color:"#ec4899", req:"Completar un Challenge Insane+", auto:p => !!p.hardestChallenge && p.challengePoints >= 100 },
+  { id:"i2", name:"Veterano",       diff:"insane", color:"#db2777", req:"Alcanzar 400+ puntos totales", auto:p => p.points >= 400 },
+  { id:"i3", name:"Podio de Élite", diff:"insane", color:"#f472b6", req:"Entrar al Top #3 del Ranking", auto:(p,idx) => idx < 3 },
+  // Easy Demon (3)
+  { id:"ed1", name:"Caza Demons",   diff:"easy-demon", color:"#8b5cf6", req:"Completar 1 Easy Demon o superior", auto:p => p.listPoints >= 120 },
+  { id:"ed2", name:"Racha Letal",   diff:"easy-demon", color:"#7c3aed", req:"Completar 2+ misiones totales", auto:p => (p.weeklyCleared.length + p.monthlyCleared.length) >= 2 },
+  { id:"ed3", name:"Sombra Oscura", diff:"easy-demon", color:"#a78bfa", req:"Superar 500 puntos totales", auto:p => p.points >= 500 },
+  // Medium Demon (3)
+  { id:"md1", name:"Bestia Media",  diff:"medium-demon", color:"#a855f7", req:"Completar 1 Medium Demon o superior", auto:p => p.listPoints >= 150 },
+  { id:"md2", name:"Mano Firme",    diff:"medium-demon", color:"#9333ea", req:"Tener 5+ clears sumados", auto:p => (p.levelsCleared.length + p.challengesCleared.length) >= 5 },
+  { id:"md3", name:"Número Uno",    diff:"medium-demon", color:"#c084fc", req:"Alcanzar el Top #1 del Ranking", auto:(p,idx) => idx === 0 },
+  // Hard Demon (3)
+  { id:"hd1", name:"Acero Vivo",    diff:"hard-demon", color:"#ef4444", req:"Alcanzar 700+ puntos totales", auto:p => p.points >= 700 },
+  { id:"hd2", name:"Demon Slayer",  diff:"hard-demon", color:"#dc2626", req:"Completar 1 Hard Demon o superior", auto:p => p.listPoints >= 210 },
+  { id:"hd3", name:"Titán de Retos",diff:"hard-demon", color:"#f87171", req:"Sumar 300+ pts solo en Challenge", auto:p => p.challengePoints >= 300 },
+  // Insane Demon (3)
+  { id:"id1", name:"Inquebrantable",diff:"insane-demon", color:"#b91c1c", req:"Superar 1,000 puntos totales", auto:p => p.points >= 1000 },
+  { id:"id2", name:"Pesadilla",     diff:"insane-demon", color:"#991b1b", req:"Completar 1 Insane Demon o superior", auto:p => p.listPoints >= 290 },
+  { id:"id3", name:"Señor de Misión",diff:"insane-demon",color:"#f43f5e", req:"Completar 5+ misiones totales", auto:p => (p.weeklyCleared.length + p.monthlyCleared.length) >= 5 },
+  // Extreme Demon (3)
+  { id:"xd1", name:"Leyenda HAL",   diff:"extreme-demon", color:"#fbbf24", req:"Superar 1,500 puntos totales", auto:p => p.points >= 1500 },
+  { id:"xd2", name:"Rey Extreme",   diff:"extreme-demon", color:"#be123c", req:"Completar 1 Extreme Demon", auto:p => p.listPoints >= 400 },
+  { id:"xd3", name:"Inmortal",      diff:"extreme-demon", color:"#e11d48", req:"Completar 1 nivel de la Impossible List", auto:p => p.impossibleCleared.length >= 1 }
+];
+
+let tagsState = { autoEnabled:true, customTags:[], manualGrants:{}, logs:[] };
+try {
+  const raw = localStorage.getItem(TAGS_STORAGE_KEY);
+  if (raw) tagsState = { ...tagsState, ...JSON.parse(raw) };
+} catch(e){}
+function saveTagsState(){ try { localStorage.setItem(TAGS_STORAGE_KEY, JSON.stringify(tagsState)); } catch(e){} }
+function getAllTags(){ return [...HAL_DEFAULT_TAGS, ...(tagsState.customTags || [])]; }
+function getPlayerEarnedTags(p, rankIdx){
+  const all = getAllTags();
+  const manualList = tagsState.manualGrants[normName(p.name)] || [];
+  return all.filter(t => {
+    if (manualList.includes(t.id)) return true;
+    if (tagsState.autoEnabled && typeof t.auto === "function"){
+      try { return !!t.auto(p, rankIdx); } catch(e){ return false; }
+    }
+    return false;
+  });
+}
+function flairChipHtml(t, extraClass=""){
+  const icon = TAG_ICON_MAP[t.diff] || "assets/Easy.png";
+  const col = t.color || "#8b5cf6";
+  return `<span class="hal-flair ${extraClass}" style="background:${col}29;border-color:${col}88" title="${escapeHtml(t.req || "")}"><img src="${icon}" alt="">${escapeHtml(t.name)}</span>`;
+}
+function renderPlayerFlairsHtml(p, rankIdx, limit=4, isPodium=false){
+  const earned = getPlayerEarnedTags(p, rankIdx);
+  if (!earned.length) return "";
+  const show = earned.slice(0, limit);
+  return `<div class="${isPodium ? "podium-flairs" : "profile-flairs-wrap"}">${show.map(t => flairChipHtml(t)).join("")}</div>`;
+}
+function renderPlayerProfileFlairsHtml(p, rankIdx){
+  const earned = getPlayerEarnedTags(p, rankIdx);
+  if (!earned.length) return "";
+  const first = flairChipHtml(earned[0]);
+  const rest = earned.slice(1).map(t => flairChipHtml(t, "pf-extra hidden-mob")).join("");
+  const moreBtn = earned.length > 1 ? `<button type="button" class="pf-more-btn" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Ocultar':'Ver más (+${earned.length-1})'">Ver más (+${earned.length-1})</button>` : "";
+  return `<div class="profile-flairs-wrap">${first}${rest}${moreBtn}</div>`;
+}
+
+function renderTagsDrawer(){
+  const body = document.getElementById("tagsDrawerBody");
+  if (!body) return;
+  const all = getAllTags();
+  const order = ["easy","normal","hard","harder","insane","easy-demon","medium-demon","hard-demon","insane-demon","extreme-demon"];
+  body.innerHTML = order.map(dk => {
+    const group = all.filter(t => t.diff === dk);
+    if (!group.length) return "";
+    return `<div>
+      <div class="td-group-title"><img src="${TAG_ICON_MAP[dk]}" alt="">${TAG_DIFF_LABELS[dk]} (${group.length})</div>
+      ${group.map(t => `<div class="td-item">${flairChipHtml(t)}<div class="td-req">${escapeHtml(t.req || "")}</div></div>`).join("")}
+    </div>`;
+  }).join("");
+}
+
+function addTagLog(msg){
+  tagsState.logs = tagsState.logs || [];
+  tagsState.logs.unshift({ time: new Date().toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }), msg });
+  if (tagsState.logs.length > 60) tagsState.logs = tagsState.logs.slice(0, 60);
+  saveTagsState();
+}
+
+function renderTagsAdminTab(){
+  const autoChk = document.getElementById("admTagsAutoToggle");
+  if (autoChk) autoChk.checked = !!tagsState.autoEnabled;
+  const pSel = document.getElementById("admTagPlayerSel");
+  const tSel = document.getElementById("admTagAssignSel");
+  if (pSel){
+    const list = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+    pSel.innerHTML = list.map(p => `<option value="${escapeHtml(p.name)}">${p.flag || "🌍"} ${escapeHtml(p.name)}</option>`).join("") || `<option value="">Sin jugadores</option>`;
+  }
+  if (tSel){
+    tSel.innerHTML = getAllTags().map(t => `<option value="${escapeHtml(t.id)}">[${TAG_DIFF_LABELS[t.diff] || t.diff}] ${escapeHtml(t.name)}</option>`).join("");
+  }
+  const logBox = document.getElementById("admTagLogsBox");
+  if (logBox){
+    const logs = tagsState.logs || [];
+    logBox.innerHTML = logs.length
+      ? logs.map(l => `<div class="tag-log-entry"><strong>${l.time}</strong> · ${escapeHtml(l.msg)}</div>`).join("")
+      : `<div style="color:#94a3b8;text-align:center;padding:.5rem">Aún no hay movimientos registrados.</div>`;
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Drawer open/close
+  const sBtn = document.getElementById("tagsSideBtn");
+  const drw = document.getElementById("tagsDrawer");
+  const bd = document.getElementById("tagsDrawerBackdrop");
+  const cls = document.getElementById("tagsDrawerClose");
+  function setDrawer(open){
+    if (!drw || !bd) return;
+    drw.classList.toggle("hidden", !open);
+    bd.classList.toggle("hidden", !open);
+    if (open) renderTagsDrawer();
+  }
+  if (sBtn) sBtn.addEventListener("click", () => { SFX.nav(); setDrawer(true); });
+  if (bd) bd.addEventListener("click", () => setDrawer(false));
+  if (cls) cls.addEventListener("click", () => setDrawer(false));
+
+  // Admin Tags controls
+  const autoChk = document.getElementById("admTagsAutoToggle");
+  if (autoChk) autoChk.addEventListener("change", () => {
+    tagsState.autoEnabled = autoChk.checked;
+    addTagLog(`Entrega automática cambiada a: ${autoChk.checked ? "ACTIVA" : "SOLO MANUAL"}`);
+    if (typeof renderPlayers === "function") renderPlayers();
+    renderTagsAdminTab();
+  });
+
+  const grantBtn = document.getElementById("admGrantTagBtn");
+  if (grantBtn) grantBtn.addEventListener("click", () => {
+    const pname = document.getElementById("admTagPlayerSel").value;
+    const tid = document.getElementById("admTagAssignSel").value;
+    if (!pname || !tid) return;
+    const key = normName(pname);
+    tagsState.manualGrants[key] = tagsState.manualGrants[key] || [];
+    if (!tagsState.manualGrants[key].includes(tid)) tagsState.manualGrants[key].push(tid);
+    const tObj = getAllTags().find(t => t.id === tid);
+    addTagLog(`Admin asignó "${tObj ? tObj.name : tid}" a ${pname}`);
+    if (typeof renderPlayers === "function") renderPlayers();
+    renderTagsAdminTab();
+    setAdminMsg("adminPanelMsg", `Etiqueta asignada a ${pname}.`, true);
+  });
+
+  const revokeBtn = document.getElementById("admRevokeTagBtn");
+  if (revokeBtn) revokeBtn.addEventListener("click", () => {
+    const pname = document.getElementById("admTagPlayerSel").value;
+    const tid = document.getElementById("admTagAssignSel").value;
+    if (!pname || !tid) return;
+    const key = normName(pname);
+    tagsState.manualGrants[key] = (tagsState.manualGrants[key] || []).filter(x => x !== tid);
+    const tObj = getAllTags().find(t => t.id === tid);
+    addTagLog(`Admin quitó "${tObj ? tObj.name : tid}" a ${pname}`);
+    if (typeof renderPlayers === "function") renderPlayers();
+    renderTagsAdminTab();
+    setAdminMsg("adminPanelMsg", `Etiqueta quitada a ${pname}.`, true);
+  });
+
+  const createBtn = document.getElementById("admCreateTagBtn");
+  if (createBtn) createBtn.addEventListener("click", () => {
+    const name = document.getElementById("admNewTagName").value.trim();
+    const diff = document.getElementById("admNewTagDiff").value;
+    const color = document.getElementById("admNewTagColor").value || "#8b5cf6";
+    const req = document.getElementById("admNewTagReq").value.trim() || "Otorgada por el Admin";
+    if (!name) return setAdminMsg("adminPanelMsg", "Escribe un nombre para la etiqueta.", false);
+    const newTag = { id:"c-" + Date.now(), name, diff, color, req };
+    tagsState.customTags = tagsState.customTags || [];
+    tagsState.customTags.push(newTag);
+    addTagLog(`Admin creó la etiqueta personalizada "${name}" (${TAG_DIFF_LABELS[diff]})`);
+    document.getElementById("admNewTagName").value = "";
+    document.getElementById("admNewTagReq").value = "";
+    renderTagsAdminTab();
+    renderTagsDrawer();
+    setAdminMsg("adminPanelMsg", `Etiqueta "${name}" creada.`, true);
+  });
 });
 </script>
 </body>
