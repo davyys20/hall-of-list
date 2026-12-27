@@ -1224,6 +1224,48 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .sub-btn.load{background:rgba(56,189,248,.18);border-color:rgba(56,189,248,.55);color:#e0f2fe}
 .sub-btn.bad{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
 
+
+/* ===== Botón bonito de Enviar & Enviar Nivel / Famous ===== */
+.btn-send-fancy{
+  display:inline-flex;align-items:center;justify-content:center;gap:.55rem;
+  padding:.78rem 1.45rem;border-radius:14px;border:1.5px solid rgba(253,224,71,.62);
+  background:linear-gradient(135deg,#7c3aed 0%,#db2777 52%,#f59e0b 100%);
+  color:#fff;font-family:inherit;font-size:.94rem;font-weight:900;letter-spacing:.3px;
+  cursor:pointer;box-shadow:0 10px 26px rgba(124,58,237,.42), 0 0 18px rgba(219,39,119,.28), inset 0 1px 0 rgba(255,255,255,.32);
+  transition:transform .16s ease, box-shadow .16s ease, filter .16s ease;
+  width:100%;max-width:340px;
+}
+.btn-send-fancy:hover{transform:translateY(-2px);filter:brightness(1.08);box-shadow:0 14px 32px rgba(124,58,237,.52), 0 0 24px rgba(251,191,36,.35)}
+.btn-send-fancy:disabled{opacity:.6;cursor:not-allowed;transform:none}
+.nav-cta.alt{
+  background:linear-gradient(135deg,#0ea5e9 0%,#6366f1 100%);
+  border:1px solid rgba(125,211,252,.55);
+}
+@media(max-width:720px){
+  .nav-cta,.nav-cta.alt{padding:.38rem .66rem;font-size:.73rem}
+}
+.lvl-kind-grid{display:grid;grid-template-columns:1fr 1fr;gap:.75rem}
+@media(max-width:600px){.lvl-kind-grid{grid-template-columns:1fr}}
+.lvl-kind-card{
+  text-align:left;padding:.85rem 1rem;border-radius:14px;cursor:pointer;font-family:inherit;
+  background:rgba(15,23,42,.82);border:1.5px solid rgba(148,163,184,.26);color:#e2e8f0;
+  transition:all .16s ease;display:flex;flex-direction:column;gap:.24rem;
+}
+.lvl-kind-card strong{font-size:.94rem;color:#fff}
+.lvl-kind-card span{font-size:.76rem;color:#94a3b8;line-height:1.35}
+.lvl-kind-card.active{
+  background:linear-gradient(135deg,rgba(124,58,237,.28),rgba(37,99,235,.22));
+  border-color:#a78bfa;box-shadow:0 0 20px rgba(139,92,246,.3);
+}
+.lvl-kind-card.famous-card.active{
+  background:linear-gradient(135deg,rgba(245,158,11,.22),rgba(236,72,153,.22));
+  border-color:#fbbf24;box-shadow:0 0 20px rgba(251,191,36,.28);
+}
+.submit-rules.famous{
+  background:linear-gradient(135deg,rgba(245,158,11,.15),rgba(236,72,153,.14),rgba(15,23,42,.9));
+  border-color:rgba(251,191,36,.5);
+}
+
 </style>
 </head>
 <body>
@@ -1254,6 +1296,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <button class="icon-pill" id="soundToggleBtn" type="button" title="Activar o silenciar efectos de sonido" aria-label="SFX">
         <span id="soundIcon">🔊</span>
       </button>
+      <button class="nav-cta alt" data-page="submitLevel">Enviar Nivel</button>
       <button class="nav-cta" data-page="submit">Enviar Récord</button>
     </div>
   </div>
@@ -1497,9 +1540,111 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <img id="subShotPreview" class="submit-preview-img hidden" alt="Vista previa captura">
         </div>
         <div class="full" style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
-          <button type="button" class="btn-main" id="subSendBtn">Enviar récord a revisión</button>
+          <button type="button" class="btn-send-fancy" id="subSendBtn">🚀 Enviar récord a revisión</button>
         </div>
         <div class="full" id="subMsg"></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="sec-submit-level" class="hidden">
+    <div class="sec-head">
+      <h2>NIVEL PARA LA LISTA</h2>
+      <p>Envía tu propio nivel para Lista Principal, Challenge, Impossible o ★ Famous Challenges.</p>
+    </div>
+    <div class="submit-wrap">
+      <div class="lvl-kind-grid">
+        <button type="button" class="lvl-kind-card active" id="lvlKindStdBtn" data-kind="standard">
+          <strong>Lista / Challenge / Impossible</strong>
+          <span>Envía un nivel propio para la lista principal, retos o imposibles.</span>
+        </button>
+        <button type="button" class="lvl-kind-card famous-card" id="lvlKindFamBtn" data-kind="famous">
+          <strong>★ Famous Challenges</strong>
+          <span>Retos inspirados en niveles famosos de Geometry Dash (con decoración obligatoria).</span>
+        </button>
+      </div>
+
+      <div class="submit-rules" id="lvlRulesStd">
+        <h3>Reglas para enviar tu nivel (Lista / Challenge / Impossible)</h3>
+        <ul>
+          <li><strong>40 segundos o menos</strong> se considera <strong>Challenge List</strong>.</li>
+          <li>Debe ser un <strong>nivel propio y original</strong> (NO niveles ya existentes modificados).</li>
+          <li>No spamees el mismo nivel varias veces. Espera <strong>5 minutos</strong> entre envíos.</li>
+          <li>Si un nivel <strong>no aparece nunca</strong>, puede ser porque fue rechazado por sospecha de hack o por no cumplir las reglas.</li>
+        </ul>
+      </div>
+
+      <div class="submit-rules famous hidden" id="lvlRulesFamous">
+        <h3>★ ¿Qué es Famous Challenges?</h3>
+        <ul>
+          <li>Son <strong>challenges inspirados en niveles famosos</strong> de Geometry Dash.</li>
+          <li>Es <strong>obligatorio que tenga decoración</strong> y esté bien estructurado (no se aceptan layouts vacíos).</li>
+          <li>No spamees el mismo reto. Cada envío se revisa manualmente; si no se publica, puede ser por falta de deco, estructura o sospecha de hack.</li>
+        </ul>
+      </div>
+
+      <div class="submit-card">
+        <div class="admin-field" id="lvlDestField">
+          <label for="lvlSubDest">¿Para qué lista va?</label>
+          <select id="lvlSubDest">
+            <option value="levels">Lista Principal</option>
+            <option value="challenges">Challenge List (≤ 40s)</option>
+            <option value="impossible">Impossible List</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubName">Nombre del nivel</label>
+          <input type="text" id="lvlSubName" placeholder="Ej: NEON PULSE">
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubCreator">Nombre del creador</label>
+          <input type="text" id="lvlSubCreator" placeholder="Ej: XESS20">
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubVerifier">Nombre del verificador</label>
+          <input type="text" id="lvlSubVerifier" placeholder="Ej: XESS20">
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubDiff">¿Qué dificultad crees que es?</label>
+          <select id="lvlSubDiff">
+            <option value="easy">Easy</option>
+            <option value="normal">Normal</option>
+            <option value="hard">Hard</option>
+            <option value="harder">Harder</option>
+            <option value="insane">Insane</option>
+            <option value="easy-demon">Easy Demon</option>
+            <option value="medium-demon">Medium Demon</option>
+            <option value="hard-demon">Hard Demon</option>
+            <option value="insane-demon">Insane Demon</option>
+            <option value="extreme-demon">Extreme Demon</option>
+          </select>
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubId">ID del nivel</label>
+          <input type="text" id="lvlSubId" placeholder="Ej: 152648959">
+        </div>
+        <div class="admin-field">
+          <label for="lvlSubDur">Duración</label>
+          <input type="text" id="lvlSubDur" placeholder="Ej: 00:35 o 01:12">
+        </div>
+        <div class="admin-field full">
+          <label for="lvlSubVideo">Link de la verificación en YouTube</label>
+          <input type="url" id="lvlSubVideo" placeholder="https://www.youtube.com/watch?v=...">
+        </div>
+        <div class="admin-field full">
+          <label for="lvlSubThumb">Imagen / miniatura del nivel (sube desde dispositivo o pega link)</label>
+          <div class="submit-upload-row">
+            <input type="file" id="lvlSubFileInput" accept="image/*" style="display:none">
+            <button type="button" class="submit-upload-btn" id="lvlSubUploadBtn">📤 Subir desde dispositivo</button>
+            <input type="url" id="lvlSubThumb" placeholder="O pega aquí el enlace de la imagen https://..." style="flex:1;min-width:190px">
+          </div>
+          <div id="lvlSubUploadStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.25rem"></div>
+          <img id="lvlSubThumbPreview" class="submit-preview-img hidden" alt="Vista previa miniatura">
+        </div>
+        <div class="full" style="display:flex;justify-content:center;padding-top:.25rem">
+          <button type="button" class="btn-send-fancy" id="lvlSubSendBtn">🚀 Enviar nivel a revisión</button>
+        </div>
+        <div class="full" id="lvlSubMsg"></div>
       </div>
     </div>
   </section>
@@ -1535,7 +1680,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div class="admin-tabs">
         <button class="admin-tab active" data-atab="item" type="button">+ Nivel / Misión</button>
         <button class="admin-tab" data-atab="record" type="button">+ Récord / Vencedor</button>
-        <button class="admin-tab" data-atab="subs" type="button">📥 Envíos</button>
+        <button class="admin-tab" data-atab="subs" type="button">📥 Envíos Récords</button>
+        <button class="admin-tab" data-atab="lvlsubs" type="button">📦 Envíos Niveles</button>
         <button class="admin-tab" data-atab="player" type="button">+ Jugador</button>
         <button class="admin-tab" data-atab="manage" type="button">Gestionar</button>
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
@@ -1721,6 +1867,15 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         </div>
         <div class="sub-filter-bar" id="admSubsFilterBar"></div>
         <div id="admSubsList"></div>
+      </div>
+
+      <div id="atab-lvlsubs" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.7rem">
+          <div style="font-size:.86rem;color:#cbd5e1">Revisa los niveles y Famous Challenges enviados por la comunidad.</div>
+          <button type="button" class="sub-btn load" id="admRefreshLvlSubsBtn" style="padding:.42rem .85rem">↻ Actualizar</button>
+        </div>
+        <div class="sub-filter-bar" id="admLvlSubsFilterBar"></div>
+        <div id="admLvlSubsList"></div>
       </div>
 
       <div id="atab-manage" class="hidden">
@@ -2192,6 +2347,7 @@ const sections = {
   famous: document.getElementById("sec-famous"),
   achievements: document.getElementById("sec-achievements"),
   submit: document.getElementById("sec-submit"),
+  submitLevel: document.getElementById("sec-submit-level"),
   weekly: document.getElementById("sec-weekly"),
   monthly: document.getElementById("sec-monthly"),
   detail: document.getElementById("sec-detail"),
@@ -2851,7 +3007,7 @@ function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/
 function switchAdminTab(t){
   if (isLimitedAdmin() && (t === "manage" || t === "scale" || t === "ach" || t === "tags")) t = "item";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","subs","manage","scale","ach","tags"].forEach(k => {
+  ["item","record","player","subs","lvlsubs","manage","scale","ach","tags"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
@@ -2859,6 +3015,7 @@ function switchAdminTab(t){
   if (t === "ach") renderAchievementsFeed();
   if (t === "tags") renderTagsAdminTab();
   if (t === "subs") loadSubmissions();
+  if (t === "lvlsubs") loadLevelSubmissions();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -4357,6 +4514,286 @@ document.addEventListener("DOMContentLoaded", () => {
 
   const refBtn = document.getElementById("admRefreshSubsBtn");
   if (refBtn) refBtn.addEventListener("click", loadSubmissions);
+});
+
+
+/* ================= SISTEMA ENVIAR NIVEL / FAMOUS + BANDEJA ADMIN ================= */
+var LVL_SUB_COOLDOWN_KEY = "hal_last_lvlsub_ts";
+var LVL_SUB_SENT_KEY = "hal_sent_lvlsubs_v1";
+var levelSubmissionsData = [];
+var lvlSubsFilter = "pending";
+var currentLvlSubmitKind = "standard";
+
+var LVL_DEST_LABELS = {
+  levels: "Lista Principal",
+  challenges: "Challenge List",
+  impossible: "Impossible List",
+  famous: "★ Famous Challenge"
+};
+
+function setLvlSubMsg(text, ok){
+  const box = document.getElementById("lvlSubMsg");
+  if (!box) return;
+  box.innerHTML = text ? `<div class="admin-msg ${ok ? "ok" : "err"}">${escapeHtml(text)}</div>` : "";
+}
+
+function setLvlSubmitKind(kind){
+  currentLvlSubmitKind = kind === "famous" ? "famous" : "standard";
+  const bStd = document.getElementById("lvlKindStdBtn");
+  const bFam = document.getElementById("lvlKindFamBtn");
+  const rStd = document.getElementById("lvlRulesStd");
+  const rFam = document.getElementById("lvlRulesFamous");
+  const dField = document.getElementById("lvlDestField");
+  if (bStd) bStd.classList.toggle("active", currentLvlSubmitKind === "standard");
+  if (bFam) bFam.classList.toggle("active", currentLvlSubmitKind === "famous");
+  if (rStd) rStd.classList.toggle("hidden", currentLvlSubmitKind !== "standard");
+  if (rFam) rFam.classList.toggle("hidden", currentLvlSubmitKind !== "famous");
+  if (dField) dField.classList.toggle("hidden", currentLvlSubmitKind === "famous");
+}
+
+async function loadLevelSubmissions(){
+  const listEl = document.getElementById("admLvlSubsList");
+  if (!adminToken){
+    if (listEl) listEl.innerHTML = `<div style="color:#94a3b8;font-size:.82rem">Inicia sesión para ver los envíos de niveles.</div>`;
+    return;
+  }
+  const { url, key } = sbConfig();
+  if (listEl) listEl.innerHTML = `<div style="color:#94a3b8;font-size:.82rem">Cargando envíos de niveles...</div>`;
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_level_submissions?select=*&order=created_at.desc`, {
+      headers: { apikey: key, Authorization: "Bearer " + adminToken }
+    });
+    if (!res.ok){
+      let detail = "";
+      try { const j = await res.json(); detail = j.message || j.error || j.hint || JSON.stringify(j); } catch(e){}
+      throw new Error(`Error Supabase (${res.status}): ${detail || "No se pudo leer hal_level_submissions"}`);
+    }
+    levelSubmissionsData = await res.json();
+    renderLevelSubmissionsAdmin();
+  } catch(err){
+    if (listEl) listEl.innerHTML = `<div class="admin-msg err">${escapeHtml(err.message)}</div>`;
+  }
+}
+
+async function updateLevelSubStatus(id, status){
+  const { url, key } = sbConfig();
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_level_submissions?id=eq.${id}`, {
+      method: "PATCH",
+      headers: { apikey: key, Authorization: "Bearer " + adminToken, "Content-Type": "application/json" },
+      body: JSON.stringify({ status })
+    });
+    if (!res.ok) throw new Error("No se pudo actualizar el estado.");
+    await loadLevelSubmissions();
+  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+}
+
+async function deleteLevelSub(id){
+  if (!confirm("¿Eliminar este envío de nivel permanentemente?")) return;
+  const { url, key } = sbConfig();
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_level_submissions?id=eq.${id}`, {
+      method: "DELETE",
+      headers: { apikey: key, Authorization: "Bearer " + adminToken }
+    });
+    if (!res.ok) throw new Error("No se pudo eliminar.");
+    await loadLevelSubmissions();
+  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+}
+
+function renderLevelSubmissionsAdmin(){
+  const filterBar = document.getElementById("admLvlSubsFilterBar");
+  const listEl = document.getElementById("admLvlSubsList");
+  if (!listEl) return;
+  const arr = Array.isArray(levelSubmissionsData) ? levelSubmissionsData : [];
+  if (filterBar){
+    const pend = arr.filter(x => x.status === "pending").length;
+    const pills = [
+      { k:"pending", l:`Pendientes (${pend})` },
+      { k:"all", l:`Todos (${arr.length})` },
+      { k:"levels", l:"Lista" },
+      { k:"challenges", l:"Challenge" },
+      { k:"impossible", l:"Impossible" },
+      { k:"famous", l:"★ Famous" },
+      { k:"approved", l:"✓ Listos" },
+      { k:"rejected", l:"Rechazados" }
+    ];
+    filterBar.innerHTML = pills.map(p => `<button type="button" class="sub-filter-btn ${lvlSubsFilter === p.k ? "active" : ""}" data-lsf="${p.k}">${p.l}</button>`).join("");
+    filterBar.querySelectorAll("[data-lsf]").forEach(btn => {
+      btn.addEventListener("click", () => { lvlSubsFilter = btn.dataset.lsf; renderLevelSubmissionsAdmin(); });
+    });
+  }
+  const filtered = arr.filter(s => {
+    if (lvlSubsFilter === "all") return true;
+    if (lvlSubsFilter === "pending" || lvlSubsFilter === "approved" || lvlSubsFilter === "rejected") return s.status === lvlSubsFilter;
+    return s.dest_list === lvlSubsFilter;
+  });
+  if (!filtered.length){
+    listEl.innerHTML = `<div style="color:#94a3b8;text-align:center;padding:1rem;font-size:.84rem">No hay envíos de niveles en esta vista.</div>`;
+    return;
+  }
+  listEl.innerHTML = filtered.map(s => {
+    const dt = s.created_at ? new Date(s.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+    const stCls = s.status === "approved" ? "ok" : s.status === "rejected" ? "bad" : "pend";
+    const stLbl = s.status === "approved" ? "✓ Listo" : s.status === "rejected" ? "Rechazado" : "Pendiente";
+    const destLbl = LVL_DEST_LABELS[s.dest_list] || s.dest_list;
+    const imgHtml = s.thumb_url ? `<a href="${escapeHtml(s.thumb_url)}" target="_blank" rel="noopener">🖼 Ver imagen</a>` : "";
+    return `<div class="sub-card st-${escapeHtml(s.status || "pending")}">
+      <div class="sub-top">
+        <div class="sub-title">${escapeHtml(s.level_name)} <span style="font-size:.78rem;color:#94a3b8">(${escapeHtml(s.duration || "—")} · ID ${escapeHtml(s.level_id || "—")})</span></div>
+        <div class="sub-badges">
+          <span class="sub-pill">${escapeHtml(destLbl)}</span>
+          <span class="sub-pill">${escapeHtml(String(s.diff || "").replace(/-/g," ").toUpperCase())}</span>
+          <span class="sub-pill ${stCls}">${stLbl}</span>
+        </div>
+      </div>
+      <div class="sub-meta">
+        <span>👤 Creador: <strong>${escapeHtml(s.creator_name)}</strong></span>
+        <span>✔ Verificador: <strong>${escapeHtml(s.verifier_name)}</strong></span>
+        <span>🕒 ${escapeHtml(dt)}</span>
+        <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver verificación</a>
+        ${imgHtml}
+      </div>
+      <div class="sub-actions">
+        <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">✓ Listo</button>
+        <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
+        <button type="button" class="sub-btn bad" data-lsub-bad="${s.id}">✕ Rechazar</button>
+        <button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>
+      </div>
+    </div>`;
+  }).join("");
+
+  listEl.querySelectorAll("[data-lsub-ok]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubOk, "approved")));
+  listEl.querySelectorAll("[data-lsub-bad]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubBad, "rejected")));
+  listEl.querySelectorAll("[data-lsub-del]").forEach(b => b.addEventListener("click", () => deleteLevelSub(b.dataset.lsubDel)));
+  listEl.querySelectorAll("[data-lsub-load]").forEach(b => b.addEventListener("click", () => {
+    const it = (levelSubmissionsData || []).find(x => String(x.id) === String(b.dataset.lsubLoad));
+    if (!it) return;
+    switchAdminTab("item");
+    if (it.dest_list !== "famous") document.getElementById("admType").value = it.dest_list;
+    else document.getElementById("admType").value = "challenges";
+    document.getElementById("admName").value = it.level_name || "";
+    document.getElementById("admCreator").value = it.creator_name || "";
+    document.getElementById("admVerifier").value = it.verifier_name || "";
+    document.getElementById("admDiff").value = it.diff || "hard";
+    document.getElementById("admLevelId").value = it.level_id || "";
+    document.getElementById("admDuration").value = it.duration || "00:00";
+    document.getElementById("admThumb").value = it.thumb_url || "";
+    document.getElementById("admVideo").value = it.video_url || "";
+    setAdminMsg("adminPanelMsg", `Cargado nivel "${it.level_name}" (${LVL_DEST_LABELS[it.dest_list] || it.dest_list}). Asigna sus puntos y dale Guardar.`, true);
+  }));
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const bStd = document.getElementById("lvlKindStdBtn");
+  const bFam = document.getElementById("lvlKindFamBtn");
+  if (bStd) bStd.addEventListener("click", () => setLvlSubmitKind("standard"));
+  if (bFam) bFam.addEventListener("click", () => setLvlSubmitKind("famous"));
+
+  const upBtn = document.getElementById("lvlSubUploadBtn");
+  const fInp = document.getElementById("lvlSubFileInput");
+  const thInp = document.getElementById("lvlSubThumb");
+  const thPrev = document.getElementById("lvlSubThumbPreview");
+  const upSt = document.getElementById("lvlSubUploadStatus");
+  if (upBtn && fInp){
+    upBtn.addEventListener("click", () => fInp.click());
+    fInp.addEventListener("change", async () => {
+      const f = fInp.files && fInp.files[0];
+      if (!f) return;
+      if (upSt) upSt.textContent = "Optimizando y subiendo imagen...";
+      upBtn.disabled = true;
+      try {
+        const publicUrl = await uploadImageToSupabase(f, "level", 960);
+        if (thInp) thInp.value = publicUrl;
+        if (thPrev){ thPrev.src = publicUrl; thPrev.classList.remove("hidden"); }
+        if (upSt) upSt.textContent = "Imagen subida correctamente (WebP).";
+      } catch(err){
+        if (upSt) upSt.textContent = err.message;
+      } finally {
+        upBtn.disabled = false;
+      }
+    });
+  }
+  if (thInp && thPrev){
+    thInp.addEventListener("input", () => {
+      const v = thInp.value.trim();
+      if (v){ thPrev.src = v; thPrev.classList.remove("hidden"); }
+      else thPrev.classList.add("hidden");
+    });
+  }
+
+  const sendBtn = document.getElementById("lvlSubSendBtn");
+  if (sendBtn){
+    sendBtn.addEventListener("click", async () => {
+      const dest_list = currentLvlSubmitKind === "famous" ? "famous" : (document.getElementById("lvlSubDest").value || "levels");
+      const level_name = (document.getElementById("lvlSubName").value || "").trim();
+      const creator_name = (document.getElementById("lvlSubCreator").value || "").trim();
+      const verifier_name = (document.getElementById("lvlSubVerifier").value || "").trim();
+      const diff = document.getElementById("lvlSubDiff").value || "hard";
+      const level_id = (document.getElementById("lvlSubId").value || "").trim();
+      const duration = (document.getElementById("lvlSubDur").value || "").trim();
+      const video_url = (document.getElementById("lvlSubVideo").value || "").trim();
+      const thumb_url = (document.getElementById("lvlSubThumb").value || "").trim();
+
+      if (!level_name) return setLvlSubMsg("Escribe el nombre del nivel.", false);
+      if (!creator_name) return setLvlSubMsg("Escribe el nombre del creador.", false);
+      if (!verifier_name) return setLvlSubMsg("Escribe el nombre del verificador.", false);
+      if (!level_id) return setLvlSubMsg("Escribe el ID del nivel.", false);
+      if (!duration) return setLvlSubMsg("Escribe la duración del nivel.", false);
+      if (!video_url || !/^https?:\/\//i.test(video_url)) return setLvlSubMsg("Pega un enlace de verificación de YouTube válido.", false);
+
+      const dupKey = `${dest_list}||${normName(level_name)}`;
+      let sent = [];
+      try { sent = JSON.parse(localStorage.getItem(LVL_SUB_SENT_KEY) || "[]"); } catch(e){}
+      if (sent.includes(dupKey)){
+        return setLvlSubMsg("Ya enviaste este nivel. No hagas spam, espera a que lo revisen.", false);
+      }
+
+      const lastTs = Number(localStorage.getItem(LVL_SUB_COOLDOWN_KEY) || 0);
+      const waitMs = SUB_COOLDOWN_MS - (Date.now() - lastTs);
+      if (waitMs > 0){
+        const mins = Math.floor(waitMs / 60000);
+        const secs = Math.ceil((waitMs % 60000) / 1000);
+        return setLvlSubMsg(`Espera ${mins}:${String(secs).padStart(2,"0")} antes de enviar otro nivel.`, false);
+      }
+
+      sendBtn.disabled = true;
+      setLvlSubMsg("Enviando nivel...", true);
+      try {
+        const { url, key } = sbConfig();
+        const res = await fetch(`${url}/rest/v1/hal_level_submissions`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
+          body: JSON.stringify({
+            dest_list, level_name, creator_name, verifier_name, diff,
+            level_id, duration, video_url, thumb_url: thumb_url || null, status: "pending"
+          })
+        });
+        if (!res.ok){
+          let detail = "";
+          try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
+          throw new Error(`No se pudo enviar (${res.status}): ${detail || "Ejecuta el SQL de hal_level_submissions en Supabase."}`);
+        }
+        sent.push(dupKey);
+        try {
+          localStorage.setItem(LVL_SUB_SENT_KEY, JSON.stringify(sent));
+          localStorage.setItem(LVL_SUB_COOLDOWN_KEY, String(Date.now()));
+        } catch(e){}
+        SFX.success();
+        setLvlSubMsg(`¡Listo! "${level_name}" fue enviado a revisión para ${LVL_DEST_LABELS[dest_list]}.`, true);
+        ["lvlSubName","lvlSubId","lvlSubDur","lvlSubVideo","lvlSubThumb"].forEach(id => { const el = document.getElementById(id); if (el) el.value = ""; });
+        if (thPrev) thPrev.classList.add("hidden");
+        if (upSt) upSt.textContent = "";
+      } catch(err){
+        setLvlSubMsg(err.message, false);
+      } finally {
+        sendBtn.disabled = false;
+      }
+    });
+  }
+
+  const refBtn = document.getElementById("admRefreshLvlSubsBtn");
+  if (refBtn) refBtn.addEventListener("click", loadLevelSubmissions);
 });
 
 /* ================= ARRANQUE ================= */
