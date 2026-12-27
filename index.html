@@ -1000,11 +1000,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .podium-flairs{display:grid;grid-template-columns:1fr 1fr;gap:.3rem;margin:.38rem 0 .48rem}
 .podium-flairs .hal-flair{justify-content:center;font-size:.65rem;padding:.14rem .36rem .14rem .22rem}
 .profile-flairs-wrap{display:flex;align-items:center;gap:.38rem;flex-wrap:wrap;margin:.55rem 0 .35rem}
-.profile-flairs-wrap .pf-extra.hidden-mob{display:inline-flex}
-@media(max-width:640px){
-  .profile-flairs-wrap .pf-extra.hidden-mob{display:none}
-  .profile-flairs-wrap.expanded .pf-extra.hidden-mob{display:inline-flex}
-}
+.profile-flairs-wrap .pf-extra{display:none}
+.profile-flairs-wrap.expanded .pf-extra{display:inline-flex}
 .pf-more-btn{
   background:rgba(124,58,237,.22);border:1px solid rgba(168,85,247,.42);color:#e9d5ff;
   border-radius:999px;padding:.16rem .55rem;font-size:.7rem;font-weight:800;cursor:pointer;font-family:inherit;
@@ -3617,16 +3614,20 @@ try {
 } catch(e){}
 function saveTagsState(){ try { localStorage.setItem(TAGS_STORAGE_KEY, JSON.stringify(tagsState)); } catch(e){} }
 function getAllTags(){ return [...(Array.isArray(HAL_DEFAULT_TAGS) ? HAL_DEFAULT_TAGS : []), ...((tagsState && Array.isArray(tagsState.customTags)) ? tagsState.customTags : [])]; }
+var TAG_DIFF_RANK = {
+  "easy":1,"normal":2,"hard":3,"harder":4,"insane":5,
+  "easy-demon":6,"medium-demon":7,"hard-demon":8,"insane-demon":9,"extreme-demon":10
+};
 function getPlayerEarnedTags(p, rankIdx){
   const all = getAllTags();
-  const manualList = tagsState.manualGrants[normName(p.name)] || [];
+  const manualList = (tagsState && tagsState.manualGrants && tagsState.manualGrants[normName(p.name)]) || [];
   return all.filter(t => {
     if (manualList.includes(t.id)) return true;
-    if (tagsState.autoEnabled && typeof t.auto === "function"){
+    if (tagsState && tagsState.autoEnabled && typeof t.auto === "function"){
       try { return !!t.auto(p, rankIdx); } catch(e){ return false; }
     }
     return false;
-  });
+  }).sort((a, b) => (TAG_DIFF_RANK[b.diff] || 0) - (TAG_DIFF_RANK[a.diff] || 0));
 }
 function flairChipHtml(t, extraClass=""){
   const icon = TAG_ICON_MAP[t.diff] || "assets/Easy.png";
@@ -3642,10 +3643,12 @@ function renderPlayerFlairsHtml(p, rankIdx, limit=4, isPodium=false){
 function renderPlayerProfileFlairsHtml(p, rankIdx){
   const earned = getPlayerEarnedTags(p, rankIdx);
   if (!earned.length) return "";
-  const first = flairChipHtml(earned[0]);
-  const rest = earned.slice(1).map(t => flairChipHtml(t, "pf-extra hidden-mob")).join("");
-  const moreBtn = earned.length > 1 ? `<button type="button" class="pf-more-btn" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Ocultar':'Ver más (+${earned.length-1})'">Ver más (+${earned.length-1})</button>` : "";
-  return `<div class="profile-flairs-wrap">${first}${rest}${moreBtn}</div>`;
+  const visibleLimit = 3;
+  const top = earned.slice(0, visibleLimit).map(t => flairChipHtml(t)).join("");
+  const rest = earned.slice(visibleLimit).map(t => flairChipHtml(t, "pf-extra")).join("");
+  const extraCount = earned.length - visibleLimit;
+  const moreBtn = extraCount > 0 ? `<button type="button" class="pf-more-btn" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Ocultar':'Ver más (+${extraCount})'">Ver más (+${extraCount})</button>` : "";
+  return `<div class="profile-flairs-wrap">${top}${rest}${moreBtn}</div>`;
 }
 
 var tagsDrawerFilter = "all";
