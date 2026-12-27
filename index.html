@@ -8,7 +8,7 @@
 <link rel="canonical" href="https://hall-of-list-1.vercel.app/">
 <meta property="og:title" content="Hall of List — HAL">
 <meta property="og:description" content="Una lista accesible de Geometry Dash para creadores, verificadores y cazadores de misiones. Podio y ranking en vivo.">
-<meta property="og:image" content="https://hall-of-list-1.vercel.app/assets/fondo%20nuevo.jpg">
+<meta property="og:image" content="https://hall-of-list-1.vercel.app/assets/fondonuevo.jpg">
 <meta property="og:type" content="website">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Crect width='24' height='24' rx='6' fill='%23ff7b00'/%3E%3Cpath d='M7 10h10v4H7z' fill='%230b0618'/%3E%3Ccircle cx='9' cy='12' r='1.1' fill='%23ff7b00'/%3E%3Ccircle cx='15' cy='12' r='1.1' fill='%23ff7b00'/%3E%3C/svg%3E">
 <style>
@@ -53,7 +53,7 @@ a{color:inherit}
   background:
     linear-gradient(180deg,rgba(11,6,22,.36) 0%,rgba(14,7,29,.58) 52%,rgba(8,4,17,.92) 100%),
     radial-gradient(ellipse 85% 50% at 50% 22%,rgba(139,92,246,.20),transparent 70%),
-    url('assets/fondo%20nuevo.jpg') center center / cover no-repeat;
+    url('assets/fondonuevo.jpg') center center / cover no-repeat;
   filter:saturate(1.12);
 }
 #bgParticles{
@@ -899,6 +899,88 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 .rec-more-row strong{color:#fff}
 .rec-fc{font-size:.66rem;font-weight:800;padding:.08rem .38rem;border-radius:999px;background:rgba(251,191,36,.2);color:#fde68a;border:1px solid rgba(251,191,36,.4)}
+
+/* ===== Estética individual por botón de navegación ===== */
+.nav-divider{width:1px;height:20px;background:rgba(148,163,184,.28);margin:0 .25rem;flex-shrink:0}
+.nav-link{border-radius:999px!important;padding:.38rem .82rem!important;border:1px solid transparent!important;transition:all .2s ease!important}
+
+.nav-link.nl-home.active,.nav-link.nl-home:hover{color:#fff!important;background:rgba(255,255,255,.12)!important;border-color:rgba(255,255,255,.28)!important}
+.nav-link.nl-levels:hover,.nav-link.nl-levels.active{color:#f3e8ff!important;background:rgba(168,85,247,.2)!important;border-color:rgba(168,85,247,.5)!important;box-shadow:0 0 14px rgba(168,85,247,.24)}
+.nav-link.nl-challenges:hover,.nav-link.nl-challenges.active{color:#e0f2fe!important;background:rgba(56,189,248,.18)!important;border-color:rgba(56,189,248,.5)!important;box-shadow:0 0 14px rgba(56,189,248,.24)}
+.nav-link.nl-famous{color:#fde68a!important}
+.nav-link.nl-famous:hover,.nav-link.nl-famous.active{color:#fff7ed!important;background:linear-gradient(135deg,rgba(251,191,36,.22),rgba(236,72,153,.22))!important;border-color:rgba(251,191,36,.58)!important;box-shadow:0 0 16px rgba(251,191,36,.26)}
+
+/* Ranking destacado estilo podio dorado */
+.nav-link.nl-ranking{color:#fde68a!important;background:rgba(251,191,36,.09)!important;border-color:rgba(251,191,36,.28)!important}
+.nav-link.nl-ranking:hover,.nav-link.nl-ranking.active{color:#0f172a!important;background:linear-gradient(135deg,#fde047,#f59e0b)!important;border-color:#fef08a!important;box-shadow:0 0 18px rgba(251,191,36,.42)!important;font-weight:900!important}
+
+/* Logros destacado estilo insignia comunidad */
+.nav-link.nl-ach{color:#a7f3d0!important;background:rgba(16,185,129,.09)!important;border-color:rgba(52,211,153,.28)!important}
+.nav-link.nl-ach:hover,.nav-link.nl-ach.active{color:#ecfdf5!important;background:linear-gradient(135deg,rgba(16,185,129,.35),rgba(14,165,233,.32))!important;border-color:rgba(52,211,153,.62)!important;box-shadow:0 0 16px rgba(16,185,129,.32)!important}
+
+@media(max-width:720px){.nav-divider{display:none}}
+
+/* ===== Estética Premium "LIVE" para Misiones (FAB + Popover) ===== */
+.missions-fab{
+  position:fixed!important;right:18px!important;bottom:18px!important;overflow:hidden!important;
+  padding:.58rem 1rem .58rem .82rem!important;border-radius:999px!important;
+  background:linear-gradient(135deg, rgba(28,16,58,.96) 0%, rgba(59,18,108,.96) 55%, rgba(19,28,62,.96) 100%)!important;
+  border:1.5px solid rgba(251,191,36,.68)!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.62), 0 0 22px rgba(251,191,36,.28), inset 0 1px 0 rgba(255,255,255,.18)!important;
+  letter-spacing:.35px!important;font-weight:800!important;
+}
+.missions-fab::after{
+  content:"";position:absolute;top:-50%;left:-60%;width:45%;height:200%;pointer-events:none;
+  background:linear-gradient(90deg, transparent, rgba(255,255,255,.22), transparent);
+  transform:skewX(-22deg);
+  animation:fabShimmer 4.2s ease-in-out infinite;
+}
+@keyframes fabShimmer{
+  0%,65%{left:-60%}
+  100%{left:140%}
+}
+.missions-fab .mf-dot{
+  width:9px!important;height:9px!important;background:#22c55e!important;
+  box-shadow:0 0 0 0 rgba(34,197,94,.7), 0 0 10px #22c55e!important;
+  animation:liveBeacon 1.8s ease-out infinite!important;
+}
+@keyframes liveBeacon{
+  0%{box-shadow:0 0 0 0 rgba(34,197,94,.65), 0 0 10px #22c55e}
+  70%{box-shadow:0 0 0 9px rgba(34,197,94,0), 0 0 10px #22c55e}
+  100%{box-shadow:0 0 0 0 rgba(34,197,94,0), 0 0 10px #22c55e}
+}
+.missions-fab .mf-badge{
+  background:linear-gradient(135deg,#fbbf24,#f97316)!important;color:#0f172a!important;
+  min-width:22px!important;height:22px!important;font-size:.74rem!important;font-weight:900!important;
+  box-shadow:0 0 10px rgba(251,191,36,.45)!important;
+}
+.missions-fab:hover{
+  transform:translateY(-3px) scale(1.04)!important;
+  border-color:#fde047!important;
+  box-shadow:0 16px 38px rgba(0,0,0,.68), 0 0 30px rgba(251,191,36,.44), inset 0 1px 0 rgba(255,255,255,.25)!important;
+}
+.missions-popover{
+  background:linear-gradient(180deg, rgba(16,20,44,.97) 0%, rgba(11,13,30,.98) 100%)!important;
+  border:1.5px solid rgba(168,85,247,.42)!important;
+  border-radius:18px!important;
+  box-shadow:0 24px 60px rgba(0,0,0,.72), 0 0 34px rgba(124,58,237,.24)!important;
+  overflow:hidden!important;
+}
+.missions-popover::before{
+  content:"";display:block;height:3px;width:100%;
+  background:linear-gradient(90deg,#fbbf24,#ec4899,#38bdf8);
+  margin:-.95rem -.95rem .8rem -.95rem;width:calc(100% + 1.9rem);
+}
+.mp-head{border-bottom:1px solid rgba(168,85,247,.22)!important}
+.mp-head h4{color:#fde68a!important;letter-spacing:.75px!important}
+.mp-card{
+  border-radius:12px!important;border:1px solid rgba(148,163,184,.18)!important;
+  background:rgba(24,30,58,.78)!important;transition:transform .16s,border-color .16s!important;
+}
+.mp-card:hover{transform:translateY(-2px)!important;border-color:rgba(251,191,36,.52)!important}
+@media(max-width:640px){
+  .missions-fab{right:12px!important;bottom:14px!important;padding:.5rem .85rem .5rem .68rem!important;font-size:.82rem!important}
+}
 </style>
 </head>
 <body>
@@ -914,12 +996,13 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       Hall of <span>List</span>
     </button>
     <div class="nav-links">
-      <button class="nav-link active" data-page="home">Inicio</button>
-      <button class="nav-link" data-page="levels">Lista</button>
-      <button class="nav-link" data-page="challenges">Challenge</button>
-      <button class="nav-link" data-page="famous">Famous Challenges</button>
-      <button class="nav-link" data-page="achievements">Logros</button>
-      <button class="nav-link" data-page="ranking">Ranking</button>
+      <button class="nav-link nl-home active" data-page="home">Inicio</button>
+      <button class="nav-link nl-levels" data-page="levels">Lista</button>
+      <button class="nav-link nl-challenges" data-page="challenges">Challenge</button>
+      <button class="nav-link nl-famous" data-page="famous">★ Famous</button>
+      <span class="nav-divider" aria-hidden="true"></span>
+      <button class="nav-link nl-ranking" data-page="ranking">🏆 Ranking</button>
+      <button class="nav-link nl-ach" data-page="achievements">✨ Logros</button>
     </div>
     <div class="nav-right">
       <button class="icon-pill" data-discord="1" title="Unirse a Discord" aria-label="Discord">
