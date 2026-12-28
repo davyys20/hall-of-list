@@ -1518,11 +1518,25 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .frame-preview-badge{font-size:.72rem;font-weight:800;padding:.28rem .62rem;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--f-hi) 55%,transparent);color:var(--f-hi);white-space:nowrap}
 
 @media (max-width:640px){
-  [data-frame].card{padding:.85rem 1.15rem!important}
+  [data-frame]{border-radius:12px!important;max-width:100%!important;box-sizing:border-box!important}
+  [data-frame].card{padding:.78rem 1.05rem!important;margin-left:5px;margin-right:5px}
+  [data-frame].podium-card{padding:1.2rem .9rem 1rem!important;margin-left:4px;margin-right:4px}
+  [data-frame].profile-banner{padding:1.45rem 1rem 1.25rem!important;margin-left:2px;margin-right:2px}
   .hf-beam{display:none!important}
-  .hf-frame-layer{inset:-5px -8px!important}
-  .frame-gallery{padding:.25rem .45rem}
-  .frame-preview-btn{padding:.9rem 1.15rem!important}
+  .hf-frame-layer{inset:-3px -6px!important}
+  [data-frame].podium-card .hf-frame-layer{inset:-3px -4px!important}
+  .hf-spark{width:8px!important;height:8px!important}
+  .hf-spark.s2,.hf-spark.s4{width:7px!important;height:7px!important}
+  [data-frame] .avatar-ring{width:108px!important;height:108px!important;margin-bottom:1rem!important}
+  .hf-avatar-svg{inset:-14px!important;width:calc(100% + 28px)!important;height:calc(100% + 28px)!important}
+  .hf-avatar-spin{inset:-5px!important}
+  .frame-gallery{padding:.2rem .2rem!important;gap:.85rem!important}
+  .frame-preview-btn{padding:.85rem .95rem!important;min-height:74px!important;gap:.65rem!important}
+  .frame-preview-av-wrap{width:42px!important;height:42px!important}
+  .frame-preview-av-wrap .hf-avatar-svg{inset:-9px!important;width:calc(100% + 18px)!important;height:calc(100% + 18px)!important}
+  .frame-preview-title{font-size:.86rem!important}
+  .frame-preview-sub{font-size:.69rem!important}
+  .frame-preview-badge{font-size:.64rem!important;padding:.2rem .45rem!important}
 }
 
 
@@ -6082,6 +6096,54 @@ try {
 function savePlayerFrames(){
   try { localStorage.setItem(FRAMES_STORAGE_KEY, JSON.stringify(playerFramesMap)); } catch(e){}
 }
+async function loadPlayerFramesFromSupabase(){
+  try {
+    const { url, key } = sbConfig();
+    if (!url || !key) return;
+    const res = await fetch(`${url}/rest/v1/hal_player_frames?select=*`, { headers:{ apikey:key } });
+    if (!res.ok) return;
+    const rows = await res.json();
+    if (!Array.isArray(rows)) return;
+    const remoteMap = {};
+    rows.forEach(r => {
+      const pk = String(r.player_key || normName(r.player_name || "")).trim();
+      if (!pk) return;
+      const fid = String(r.frame_id || "");
+      const curl = String(r.custom_url || "");
+      if (curl || (fid && HAL_VALID_FRAME_IDS.has(fid))){
+        remoteMap[pk] = { name: r.player_name || pk, id: fid, customUrl: curl };
+      }
+    });
+    playerFramesMap = remoteMap;
+    savePlayerFrames();
+    if (typeof renderPlayers === "function") renderPlayers();
+    if (typeof renderFramesAdminTab === "function" && !document.getElementById("atab-frames").classList.contains("hidden")) renderFramesAdminTab();
+  } catch(e){}
+}
+async function syncPlayerFrameUpsert(playerName, frameId, customUrl){
+  if (!adminToken) return false;
+  try {
+    const { url, key } = sbConfig();
+    const pk = normName(playerName);
+    const res = await fetch(`${url}/rest/v1/hal_player_frames?on_conflict=player_key`, {
+      method:"POST",
+      headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json", Prefer:"resolution=merge-duplicates" },
+      body:JSON.stringify({ player_key:pk, player_name:playerName, frame_id:frameId || "", custom_url:customUrl || "" })
+    });
+    return res.ok;
+  } catch(e){ return false; }
+}
+async function syncPlayerFrameDelete(playerKey){
+  if (!adminToken) return false;
+  try {
+    const { url, key } = sbConfig();
+    const res = await fetch(`${url}/rest/v1/hal_player_frames?player_key=eq.${encodeURIComponent(playerKey)}`, {
+      method:"DELETE",
+      headers:{ apikey:key, Authorization:"Bearer " + adminToken }
+    });
+    return res.ok;
+  } catch(e){ return false; }
+}
 function getPlayerFrameEntry(name){
   if (!name) return null;
   const e = playerFramesMap[normName(name)] || null;
@@ -6422,7 +6484,11 @@ function renderFramesAdminTab(){
         savePlayerFrames();
         renderFramesAdminTab();
         if (typeof renderPlayers === "function") renderPlayers();
-        setAdminMsg("adminPanelMsg", `Marco "#${fObj ? fObj.rank : ""} ${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn}.`, true);
+        syncPlayerFrameUpsert(pn, b.dataset.pickFrame, "").then(ok => {
+          setAdminMsg("adminPanelMsg", ok
+            ? `✓ Marco "#${fObj ? fObj.rank : ""} ${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn} y sincronizado (visible en móvil y PC).`
+            : `Marco asignado en este navegador. Ejecuta el SQL de hal_player_frames en Supabase para que se vea en teléfonos.`, ok);
+        });
       });
     });
     const lm = document.getElementById("frameLoadMoreBtn");
@@ -6442,10 +6508,12 @@ function renderFramesAdminTab(){
         }).join("")
       : `<div class="cleared-empty">Aún no hay marcos asignados.</div>`;
     act.querySelectorAll("[data-rm-frame]").forEach(b => b.addEventListener("click", () => {
-      delete playerFramesMap[b.dataset.rmFrame];
+      const k = b.dataset.rmFrame;
+      delete playerFramesMap[k];
       savePlayerFrames();
       renderFramesAdminTab();
       if (typeof renderPlayers === "function") renderPlayers();
+      syncPlayerFrameDelete(k);
     }));
   }
 }
@@ -6471,11 +6539,14 @@ document.addEventListener("DOMContentLoaded", () => {
   if (rmBtn) rmBtn.addEventListener("click", () => {
     const pn = sel ? sel.value : "";
     if (!pn) return;
-    delete playerFramesMap[normName(pn)];
+    const pk = normName(pn);
+    delete playerFramesMap[pk];
     savePlayerFrames();
     renderFramesAdminTab();
     if (typeof renderPlayers === "function") renderPlayers();
-    setAdminMsg("adminPanelMsg", `Marco quitado a ${pn}.`, true);
+    syncPlayerFrameDelete(pk).then(ok => {
+      setAdminMsg("adminPanelMsg", ok ? `Marco quitado a ${pn} en móvil y PC.` : `Marco quitado localmente.`, true);
+    });
   });
   if (upBtn && fInp){
     upBtn.addEventListener("click", () => fInp.click());
@@ -6512,7 +6583,11 @@ document.addEventListener("DOMContentLoaded", () => {
     savePlayerFrames();
     renderFramesAdminTab();
     if (typeof renderPlayers === "function") renderPlayers();
-    setAdminMsg("adminPanelMsg", `Marco personalizado aplicado a ${pn}.`, true);
+    syncPlayerFrameUpsert(pn, "", cu).then(ok => {
+      setAdminMsg("adminPanelMsg", ok
+        ? `✓ Marco personalizado aplicado a ${pn} y sincronizado (visible en móvil y PC).`
+        : `Marco personalizado guardado localmente. Ejecuta el SQL de hal_player_frames en Supabase para verlo en teléfonos.`, ok);
+    });
   });
 });
 
@@ -6702,6 +6777,7 @@ setInterval(updateMissionTimers, 1000);
 updateAdminUI();
 showPage("home");
 loadFromSupabase();
+if (typeof loadPlayerFramesFromSupabase === "function") loadPlayerFramesFromSupabase();
 </script>
 </body>
 </html>
