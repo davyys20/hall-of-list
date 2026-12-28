@@ -1325,10 +1325,10 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .rec-ed-btn.del{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
 
 
-/* ===== 5 Marcos Esculpidos Neón Animados (Estilo Demonlist / Chevron Wings) ===== */
+/* ===== 10 Marcos Esculpidos Neón Animados (Diseño + Pincho/Curva Único c/u) ===== */
 @keyframes hfPulse{
-  0%,100%{filter:drop-shadow(0 0 6px var(--f-glow)) drop-shadow(0 0 14px var(--f-glow))}
-  50%{filter:drop-shadow(0 0 12px var(--f-core)) drop-shadow(0 0 24px var(--f-glow))}
+  0%,100%{filter:drop-shadow(0 0 6px var(--f-glow)) drop-shadow(0 0 13px var(--f-glow))}
+  50%{filter:drop-shadow(0 0 11px var(--f-core)) drop-shadow(0 0 22px var(--f-glow))}
 }
 @keyframes hfTwinkle{
   0%,100%{opacity:.22;transform:scale(.68) rotate(0deg)}
@@ -1336,12 +1336,12 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   70%{opacity:.55;transform:scale(.88) rotate(-6deg)}
 }
 @keyframes hfBeam{
-  0%,100%{opacity:.52;transform:scaleX(.92)}
-  50%{opacity:1;transform:scaleX(1.06)}
+  0%,100%{opacity:.5;transform:scaleX(.9)}
+  50%{opacity:1;transform:scaleX(1.08)}
 }
 @keyframes hfSheen{
   0%{transform:translateX(-140%) skewX(-22deg);opacity:0}
-  18%{opacity:.30}
+  18%{opacity:.28}
   42%{transform:translateX(240%) skewX(-22deg);opacity:0}
   100%{transform:translateX(240%) skewX(-22deg);opacity:0}
 }
@@ -1349,19 +1349,28 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   0%{transform:rotate(0deg)}
   100%{transform:rotate(360deg)}
 }
-@keyframes hfRingPulse{
-  0%,100%{box-shadow:0 0 14px var(--f-glow),0 0 28px color-mix(in srgb,var(--f-core) 42%,transparent),inset 0 0 8px var(--f-core)}
-  50%{box-shadow:0 0 22px var(--f-core),0 0 42px var(--f-glow),inset 0 0 12px var(--f-hi)}
+@keyframes hfAvatarPulse{
+  0%,100%{filter:drop-shadow(0 0 6px var(--f-glow)) drop-shadow(0 0 12px var(--f-glow));transform:scale(1)}
+  50%{filter:drop-shadow(0 0 12px var(--f-core)) drop-shadow(0 0 20px var(--f-glow));transform:scale(1.02)}
+}
+@keyframes hfHue{
+  0%{filter:hue-rotate(0deg) drop-shadow(0 0 8px var(--f-glow))}
+  50%{filter:hue-rotate(180deg) drop-shadow(0 0 12px var(--f-core))}
+  100%{filter:hue-rotate(360deg) drop-shadow(0 0 8px var(--f-glow))}
 }
 
-/* Color palettes for the 5 sculpted editions */
+/* 10 unique palettes */
 [data-frame="carmesi"]{--f-core:#ff2a3f;--f-hi:#ff9aa8;--f-mid:#d10023;--f-deep:#29030a;--f-glow:rgba(255,30,60,.68)}
 [data-frame="amatista"]{--f-core:#b44cff;--f-hi:#f0abfc;--f-mid:#7e22ce;--f-deep:#1a052d;--f-glow:rgba(168,85,247,.70)}
 [data-frame="cian"]{--f-core:#00e5ff;--f-hi:#a5f3fc;--f-mid:#0284c7;--f-deep:#031c2e;--f-glow:rgba(6,182,212,.68)}
 [data-frame="oro"]{--f-core:#fbbf24;--f-hi:#fef08a;--f-mid:#d97706;--f-deep:#291402;--f-glow:rgba(245,158,11,.70)}
 [data-frame="esmeralda"]{--f-core:#10f99b;--f-hi:#a7f3d0;--f-mid:#059669;--f-deep:#022115;--f-glow:rgba(16,185,129,.68)}
+[data-frame="obsidian"]{--f-core:#e2e8f0;--f-hi:#ffffff;--f-mid:#64748b;--f-deep:#0f172a;--f-glow:rgba(203,213,225,.58)}
+[data-frame="fuego"]{--f-core:#ff6a00;--f-hi:#fde047;--f-mid:#dc2626;--f-deep:#2b0b02;--f-glow:rgba(255,106,0,.72)}
+[data-frame="rosa"]{--f-core:#ff4db8;--f-hi:#fbcfe8;--f-mid:#be185d;--f-deep:#2d041d;--f-glow:rgba(244,114,182,.70)}
+[data-frame="cobalt"]{--f-core:#3b82f6;--f-hi:#93c5fd;--f-mid:#1d4ed8;--f-deep:#061433;--f-glow:rgba(59,130,246,.72)}
+[data-frame="prisma"]{--f-core:#38bdf8;--f-hi:#f8fafc;--f-mid:#a855f7;--f-deep:#0b0f26;--f-glow:rgba(168,85,247,.72)}
 
-/* Host cards: Ranking row, Podium card, Preview button */
 [data-frame]{
   position:relative!important;
   overflow:visible!important;
@@ -1371,24 +1380,17 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   border-radius:14px!important;
   isolation:isolate;
 }
-/* NEVER touch position:absolute on frame overlay elements! */
 [data-frame] > *:not(.hf-frame-layer):not(.hf-spark):not(.hf-beam):not(.hf-sheen-clip):not(.fr-custom-overlay){
   position:relative;
   z-index:3;
 }
-[data-frame].card{
-  padding:.92rem 2.35rem!important;
-}
-[data-frame].podium-card{
-  padding:1.55rem 1.25rem 1.35rem!important;
-}
-/* Clean outer border on opened Profile Banner (doesn't touch or push anything inside) */
+[data-frame].card{padding:.92rem 2.35rem!important}
+[data-frame].podium-card{padding:1.55rem 1.25rem 1.35rem!important}
 [data-frame].profile-banner{
   border:2px solid var(--f-core)!important;
   box-shadow:0 0 22px var(--f-glow), 0 0 42px color-mix(in srgb,var(--f-core) 28%,transparent), inset 0 0 22px color-mix(in srgb,var(--f-core) 16%,transparent)!important;
 }
 
-/* Sculpted SVG + Beam + Sparkle Layer — STRICTLY position:absolute */
 .hf-frame-layer{
   position:absolute!important;
   inset:-6px -18px!important;
@@ -1397,10 +1399,10 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   overflow:visible!important;
   animation:hfPulse 3.2s ease-in-out infinite;
 }
+[data-frame="prisma"] .hf-frame-layer{animation:hfHue 4.5s linear infinite}
 [data-frame].podium-card .hf-frame-layer{inset:-6px -10px!important}
 .hf-frame-svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important}
 
-/* Sweeping light sheen inside the frame bounds */
 .hf-sheen-clip{
   position:absolute!important;inset:2px!important;border-radius:12px!important;overflow:hidden!important;pointer-events:none!important;z-index:1!important;
 }
@@ -1410,7 +1412,6 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   animation:hfSheen 5.2s ease-in-out infinite;
 }
 
-/* Horizontal side laser flare beams */
 .hf-beam{
   position:absolute!important;top:50%!important;height:2px!important;width:44px!important;margin-top:-1px!important;pointer-events:none!important;z-index:1!important;
   background:linear-gradient(90deg,transparent,var(--f-core),var(--f-hi));
@@ -1423,7 +1424,6 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 [data-frame].podium-card .hf-beam.left{left:-16px!important}
 [data-frame].podium-card .hf-beam.right{right:-16px!important}
 
-/* Twinkling 4-point star sparkles — strictly tiny & absolute */
 .hf-spark{
   position:absolute!important;width:12px!important;height:12px!important;pointer-events:none!important;z-index:4!important;
   color:var(--f-hi);filter:drop-shadow(0 0 6px var(--f-core));
@@ -1436,56 +1436,72 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .hf-spark.s3{top:-7px!important;right:14%!important;animation-delay:1.4s;width:13px!important;height:13px!important}
 .hf-spark.s4{bottom:-6px!important;right:8%!important;animation-delay:2.1s;width:10px!important;height:10px!important}
 
-/* ===== Anillo Redondo Esculpido para la Foto del Perfil Abierto ===== */
+/* ===== Avatar Ring Esculpido con Pinchos/Curvas SVG (Perfil Abierto) ===== */
 [data-frame] .avatar-ring{
   position:relative!important;
-  width:132px!important;height:132px!important;
-  padding:5px!important;
+  width:126px!important;height:126px!important;
+  padding:4px!important;
   border-radius:50%!important;
-  background:radial-gradient(circle,var(--f-deep) 60%,transparent 72%)!important;
-  animation:hfRingPulse 3s ease-in-out infinite!important;
+  background:radial-gradient(circle,var(--f-deep) 64%,transparent 75%)!important;
   overflow:visible!important;
   z-index:4!important;
-}
-[data-frame] .avatar-ring::before{
-  content:"";position:absolute;inset:-4px;border-radius:50%;pointer-events:none;
-  background:conic-gradient(from 0deg,var(--f-core),var(--f-hi),transparent 28%,var(--f-mid) 50%,var(--f-hi) 68%,transparent 86%,var(--f-core));
-  animation:hfRingSpin 4.2s linear infinite;
-  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 3.5px));
-          mask:radial-gradient(farthest-side,transparent calc(100% - 4.5px),#000 calc(100% - 3.5px));
-  filter:drop-shadow(0 0 8px var(--f-core));
-}
-[data-frame] .avatar-ring::after{
-  content:"";position:absolute;inset:-11px;border-radius:50%;pointer-events:none;
-  border:1.5px solid color-mix(in srgb,var(--f-hi) 75%,transparent);
-  box-shadow:0 0 10px var(--f-glow), inset 0 0 6px var(--f-glow);
-  opacity:.82;
+  margin-bottom:1.15rem!important;
 }
 [data-frame] .avatar-ring .avatar-lg{
   width:100%!important;height:100%!important;border-radius:50%!important;
-  position:relative;z-index:2;
+  position:relative!important;z-index:2!important;
   border:2px solid var(--f-hi)!important;
-  box-shadow:inset 0 0 10px color-mix(in srgb,var(--f-core) 50%,transparent);
+  box-shadow:0 0 12px var(--f-glow), inset 0 0 10px color-mix(in srgb,var(--f-core) 45%,transparent)!important;
+}
+.hf-avatar-svg{
+  position:absolute!important;
+  inset:-20px!important;
+  width:calc(100% + 40px)!important;
+  height:calc(100% + 40px)!important;
+  pointer-events:none!important;
+  z-index:3!important;
+  overflow:visible!important;
+  animation:hfAvatarPulse 3s ease-in-out infinite;
+}
+[data-frame="prisma"] .hf-avatar-svg{animation:hfHue 4.5s linear infinite}
+.hf-avatar-spin{
+  position:absolute!important;
+  inset:-7px!important;
+  border-radius:50%!important;
+  pointer-events:none!important;
+  z-index:1!important;
+  background:conic-gradient(from 0deg,var(--f-core),transparent 26%,var(--f-hi) 48%,transparent 72%,var(--f-mid) 88%,var(--f-core));
+  animation:hfRingSpin 4.6s linear infinite;
+  -webkit-mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+          mask:radial-gradient(farthest-side,transparent calc(100% - 3px),#000 calc(100% - 2px));
+  opacity:.85;
 }
 
 .fr-custom-overlay{position:absolute!important;inset:-4px!important;width:calc(100% + 8px)!important;height:calc(100% + 8px)!important;object-fit:fill;pointer-events:none;border-radius:inherit;z-index:2;opacity:.92}
 
-/* ===== Admin Marcos UI (5 Diseños Esculpidos) ===== */
+/* ===== Admin Marcos UI (10 Diseños Esculpidos) ===== */
 .frame-dims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.55rem;margin-bottom:.9rem}
 .frame-dim-card{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.24);border-radius:12px;padding:.65rem .78rem;display:flex;flex-direction:column;gap:.25rem}
 .frame-dim-card strong{color:#fde68a;font-size:.8rem}
 .frame-dim-card span{color:#cbd5e1;font-size:.76rem;font-weight:700}
-.frame-gallery{display:grid;grid-template-columns:1fr;gap:1.15rem;margin:.85rem 0 1.25rem;padding:.25rem 1.25rem}
+.frame-gallery{display:grid;grid-template-columns:1fr;gap:1.25rem;margin:.85rem 0 1.25rem;padding:.25rem 1.25rem}
 .frame-preview-btn{
   display:flex;align-items:center;justify-content:space-between;gap:1rem;width:100%;
   color:#fff;cursor:pointer;text-align:left;font-family:inherit;
-  padding:1.05rem 2.2rem!important;min-height:84px;
+  padding:1.1rem 2.3rem!important;min-height:92px;
   transition:transform .16s ease;
 }
 .frame-preview-btn:hover{transform:translateY(-2px)}
 .frame-preview-btn.selected{outline:2px solid #fde047;outline-offset:10px}
-.frame-preview-left{display:flex;align-items:center;gap:.9rem}
-.frame-preview-av{width:48px;height:48px;border-radius:50%;background:radial-gradient(circle,#1e293b,#090d16);border:2px solid var(--f-hi);box-shadow:0 0 12px var(--f-core),0 0 22px var(--f-glow);display:flex;align-items:center;justify-content:center;font-weight:900;font-size:.95rem;color:var(--f-hi);flex-shrink:0}
+.frame-preview-left{display:flex;align-items:center;gap:1.1rem}
+.frame-preview-av-wrap{
+  position:relative;width:54px;height:54px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;
+  background:radial-gradient(circle,#1e293b,#090d16);
+  border:1.5px solid var(--f-hi);
+  color:var(--f-hi);font-weight:900;font-size:.95rem;
+}
+.frame-preview-av-wrap .hf-avatar-svg{inset:-12px!important;width:calc(100% + 24px)!important;height:calc(100% + 24px)!important}
 .frame-preview-title{font-weight:900;font-size:.98rem;letter-spacing:.2px;text-shadow:0 0 12px var(--f-glow)}
 .frame-preview-sub{font-size:.74rem;color:#cbd5e1;margin-top:.12rem}
 .frame-preview-badge{font-size:.72rem;font-weight:800;padding:.28rem .62rem;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--f-hi) 55%,transparent);color:var(--f-hi);white-space:nowrap}
@@ -2149,7 +2165,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <button type="button" class="sub-btn bad" id="frameRemoveBtn">Quitar marco</button>
         </div>
 
-        <h4 style="color:#e9d5ff;margin:.7rem 0 .35rem">2. Elige uno de los 5 Marcos Esculpidos (clic para asignar)</h4>
+        <h4 style="color:#e9d5ff;margin:.7rem 0 .35rem">2. Elige uno de los 10 Marcos Esculpidos (cada uno con diseño y aro de perfil únicos)</h4>
         <div class="frame-gallery" id="frameGallery"></div>
 
         <h4 style="color:#fde68a;margin:.9rem 0 .45rem">Medidas recomendadas (si quieres subir tus propios diseños)</h4>
@@ -3221,7 +3237,7 @@ function renderPlayer(i){
   box.innerHTML = `
     <div class="profile-banner ${rankCls}" ${typeof getPlayerFrameAttr === "function" ? getPlayerFrameAttr(p.name) : ""}>${typeof getPlayerCustomFrameImg === "function" ? getPlayerCustomFrameImg(p.name) : ""}
       ${i === 0 ? CROWN_SVG : ""}
-      <div class="avatar-ring"><img class="avatar-lg" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"></div>
+      <div class="avatar-ring">${typeof getPlayerAvatarFrameHtml === "function" ? getPlayerAvatarFrameHtml(p.name) : ""}<img class="avatar-lg" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"></div>
       <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
       <div class="profile-submeta"><span class="profile-rank ${rankCls}">Ranking #${i + 1} · Hall of List</span><span class="profile-join">Ingreso: ${formatDate(p.joinDate)}</span></div>
       ${profileFlairsHtml}
@@ -5775,14 +5791,19 @@ function renderManageRecordsEditor(){
 }
 
 
-/* ================= SISTEMA DE 5 MARCOS ESCULPIDOS ANIMADOS (SIN TOCAR SUPABASE) ================= */
+/* ================= SISTEMA DE 10 MARCOS ESCULPIDOS ÚNICOS (SIN TOCAR SUPABASE) ================= */
 var FRAMES_STORAGE_KEY = "hal_player_frames_v1";
 var HAL_FRAMES_CATALOG = [
-  { id:"carmesi",   name:"Carmesí Demon",     colorName:"Rojo Neón · Original",      tag:"ELITE" },
-  { id:"amatista",  name:"Amatista Real",     colorName:"Púrpura · Magenta Neón",    tag:"MÍTICO" },
-  { id:"cian",      name:"Cian Abisal",       colorName:"Azul Hielo · Tidal Wave",   tag:"ABISAL" },
-  { id:"oro",       name:"Oro Solar",         colorName:"Dorado · Legendario",       tag:"TOP #1" },
-  { id:"esmeralda", name:"Esmeralda Tóxico",  colorName:"Verde Plasma · Neón",       tag:"TÓXICO" }
+  { id:"carmesi",   name:"Carmesí Demon",       colorName:"Rojo Neón · Chevron y Pinchos Original",  tag:"ELITE" },
+  { id:"amatista",  name:"Amatista Real",       colorName:"Púrpura · Facetas de Cristal Curvo",      tag:"MÍTICO" },
+  { id:"cian",      name:"Cian Abisal",         colorName:"Azul Hielo · Olas y Aletas Tridente",     tag:"ABISAL" },
+  { id:"oro",       name:"Oro Solar",           colorName:"Dorado · Corona Real y Rayos Solares",    tag:"TOP #1" },
+  { id:"esmeralda", name:"Esmeralda Tóxico",    colorName:"Verde Plasma · Cuchillas y Colmillos",    tag:"TÓXICO" },
+  { id:"obsidian",  name:"Obsidiana Espectral", colorName:"Plata/Hielo · Corchetes Cyber Hex",       tag:"CYBER" },
+  { id:"fuego",     name:"Inferno Acheron",     colorName:"Fuego · Cuernos y Crestas Curvas",        tag:"DEMON" },
+  { id:"rosa",      name:"Sakura Cyber",        colorName:"Rosa Neón · Alas de Pétalo y Estrellas",  tag:"ESTÉTICO" },
+  { id:"cobalt",    name:"Trueno Cobalto",      colorName:"Azul Eléctrico · Rayos y Descargas",      tag:"VOLT" },
+  { id:"prisma",    name:"Prismático Elite",    colorName:"Arcoíris Neón · Alas Duales Cambiantes",  tag:"LEYENDA" }
 ];
 var HAL_VALID_FRAME_IDS = new Set(HAL_FRAMES_CATALOG.map(f => f.id));
 
@@ -5790,7 +5811,6 @@ var playerFramesMap = {};
 try {
   const _rf = localStorage.getItem(FRAMES_STORAGE_KEY);
   if (_rf) playerFramesMap = JSON.parse(_rf) || {};
-  // Clean up any removed old frame IDs automatically
   let _changed = false;
   Object.keys(playerFramesMap).forEach(k => {
     const e = playerFramesMap[k];
@@ -5821,7 +5841,225 @@ function getPlayerCustomFrameImg(name){
   return (e && e.customUrl) ? `<img class="fr-custom-overlay" src="${escapeHtml(e.customUrl)}" alt="" aria-hidden="true">` : "";
 }
 
-function buildSculptedFrameMarkup(){
+/* 10 unique SVG silhouettes for Ranking Rows / Previews */
+function getSculptedBannerPaths(id){
+  switch(id){
+    case "amatista":
+      // Crystal facets + curved lotus wings
+      return `
+        <path d="M66 10 Q500 2 934 10 L976 90 L934 170 Q500 178 66 170 L24 90 Z" stroke="var(--f-mid)" stroke-width="4" opacity=".82"/>
+        <path d="M72 17 Q500 10 928 17 L966 90 L928 163 Q500 170 72 163 L34 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M60 22 C18 46 6 70 2 90 C6 110 18 134 60 158" stroke="var(--f-core)" stroke-width="3.2"/>
+        <path d="M940 22 C982 46 994 70 998 90 C994 110 982 134 940 158" stroke="var(--f-core)" stroke-width="3.2"/>
+        <polygon points="22,68 42,90 22,112 6,90" fill="var(--f-hi)" opacity=".88"/>
+        <polygon points="978,68 994,90 978,112 958,90" fill="var(--f-hi)" opacity=".88"/>
+        <path d="M440 8 L500 0 L560 8" stroke="var(--f-hi)" stroke-width="2"/>
+        <path d="M440 172 L500 180 L560 172" stroke="var(--f-hi)" stroke-width="2"/>`;
+    case "cian":
+      // Sweeping tidal wave arcs + trident tips
+      return `
+        <path d="M70 14 Q280 0 500 12 T930 14 C968 38 986 64 990 90 C986 116 968 142 930 166 Q720 180 500 168 T70 166 C32 142 14 116 10 90 C14 64 32 38 70 14 Z" stroke="var(--f-core)" stroke-width="3.2"/>
+        <path d="M76 22 Q500 12 924 22 C956 44 970 68 972 90 C970 112 956 136 924 158 Q500 168 76 158 C44 136 30 112 28 90 C30 68 44 44 76 22 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".88"/>
+        <path d="M48 40 Q14 68 2 90 Q14 112 48 140 M36 90 L0 90" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M952 40 Q986 68 998 90 Q986 112 952 140 M964 90 L1000 90" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="24" cy="90" r="5" fill="var(--f-hi)"/>
+        <circle cx="976" cy="90" r="5" fill="var(--f-hi)"/>`;
+    case "oro":
+      // Ornate royal crown crest + curved solar wings
+      return `
+        <path d="M62 12 L938 12 L978 90 L938 168 L62 168 L22 90 Z" stroke="var(--f-mid)" stroke-width="4.5" opacity=".8"/>
+        <path d="M68 18 L932 18 L968 90 L932 162 L68 162 L32 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M420 12 L465 -2 L500 8 L535 -2 L580 12" stroke="var(--f-hi)" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="500,-6 508,5 500,15 492,5" fill="var(--f-hi)"/>
+        <path d="M52 24 C24 50 10 66 2 90 C10 114 24 130 52 156" stroke="var(--f-hi)" stroke-width="2.8"/>
+        <path d="M40 50 L12 90 L40 130" stroke="var(--f-core)" stroke-width="2.5"/>
+        <path d="M948 24 C976 50 990 66 998 90 C990 114 976 130 948 156" stroke="var(--f-hi)" stroke-width="2.8"/>
+        <path d="M960 50 L988 90 L960 130" stroke="var(--f-core)" stroke-width="2.5"/>
+        <polygon points="22,74 33,90 22,106 11,90" fill="var(--f-hi)"/>
+        <polygon points="978,74 989,90 978,106 967,90" fill="var(--f-hi)"/>`;
+    case "esmeralda":
+      // Sharp angled venom/katana blades
+      return `
+        <path d="M58 12 L942 12 L982 90 L942 168 L58 168 L18 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M88 22 L912 22 L958 90 L912 158 L88 158 L42 90 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".82"/>
+        <path d="M62 12 L8 30 L32 76 L0 90 L32 104 L8 150 L62 168" stroke="var(--f-core)" stroke-width="3" stroke-linejoin="miter"/>
+        <path d="M938 12 L992 30 L968 76 L1000 90 L968 104 L992 150 L938 168" stroke="var(--f-core)" stroke-width="3" stroke-linejoin="miter"/>
+        <path d="M220 12 L245 26 M780 12 L755 26 M220 168 L245 154 M780 168 L755 154" stroke="var(--f-hi)" stroke-width="2.4"/>`;
+    case "obsidian":
+      // Futuristic split cyber-hex brackets + corner nodes
+      return `
+        <path d="M95 10 L360 10 L380 18 L620 18 L640 10 L905 10" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M95 170 L360 170 L380 162 L620 162 L640 170 L905 170" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M72 18 L24 62 L24 118 L72 162" stroke="var(--f-hi)" stroke-width="2.8"/>
+        <path d="M928 18 L976 62 L976 118 L928 162" stroke="var(--f-hi)" stroke-width="2.8"/>
+        <path d="M40 50 L6 90 L40 130" stroke="var(--f-mid)" stroke-width="3"/>
+        <path d="M960 50 L994 90 L960 130" stroke="var(--f-mid)" stroke-width="3"/>
+        <rect x="18" y="84" width="12" height="12" transform="rotate(45 24 90)" fill="var(--f-hi)"/>
+        <rect x="970" y="84" width="12" height="12" transform="rotate(45 976 90)" fill="var(--f-hi)"/>`;
+    case "fuego":
+      // Curved demon horns & flame crests
+      return `
+        <path d="M64 14 Q500 22 936 14 L978 90 L936 166 Q500 158 64 166 L22 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
+        <path d="M58 20 C22 6 6 22 14 54 C2 70 0 90 12 108 C4 140 20 170 58 160" stroke="var(--f-hi)" stroke-width="2.8" fill="none"/>
+        <path d="M942 20 C978 6 994 22 986 54 C998 70 1000 90 988 108 C996 140 980 170 942 160" stroke="var(--f-hi)" stroke-width="2.8" fill="none"/>
+        <path d="M42 54 L6 90 L42 126" stroke="var(--f-mid)" stroke-width="3"/>
+        <path d="M958 54 L994 90 L958 126" stroke="var(--f-mid)" stroke-width="3"/>
+        <polygon points="26,76 37,90 26,104 15,90" fill="var(--f-hi)"/>
+        <polygon points="974,76 985,90 974,104 963,90" fill="var(--f-hi)"/>`;
+    case "rosa":
+      // Layered curved sakura cyber-petals
+      return `
+        <path d="M74 14 Q500 4 926 14 Q972 52 978 90 Q972 128 926 166 Q500 176 74 166 Q28 128 22 90 Q28 52 74 14 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M58 26 Q18 32 8 68 Q22 76 10 90 Q22 104 8 112 Q18 148 58 154" stroke="var(--f-hi)" stroke-width="2.4" fill="none"/>
+        <path d="M942 26 Q982 32 992 68 Q978 76 990 90 Q978 104 992 112 Q982 148 942 154" stroke="var(--f-hi)" stroke-width="2.4" fill="none"/>
+        <circle cx="14" cy="90" r="4.5" fill="var(--f-hi)"/>
+        <circle cx="986" cy="90" r="4.5" fill="var(--f-hi)"/>
+        <path d="M460 8 Q500 0 540 8 M460 172 Q500 180 540 172" stroke="var(--f-hi)" stroke-width="2"/>`;
+    case "cobalt":
+      // Jagged electric lightning wings
+      return `
+        <path d="M62 12 L938 12 L978 90 L938 168 L62 168 L22 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M56 26 L18 48 L36 68 L2 90 L36 112 L18 132 L56 154" stroke="var(--f-hi)" stroke-width="2.8" stroke-linejoin="miter"/>
+        <path d="M944 26 L982 48 L964 68 L998 90 L964 112 L982 132 L944 154" stroke="var(--f-hi)" stroke-width="2.8" stroke-linejoin="miter"/>
+        <path d="M290 12 L310 2 L322 14 L344 4" stroke="var(--f-hi)" stroke-width="2"/>
+        <path d="M710 168 L690 178 L678 166 L656 176" stroke="var(--f-hi)" stroke-width="2"/>`;
+    case "prisma":
+      // Dual angelic/prism wings with star cores
+      return `
+        <path d="M58 10 L942 10 L984 90 L942 170 L58 170 L16 90 Z" stroke="var(--f-mid)" stroke-width="4.2" opacity=".82"/>
+        <path d="M66 18 L934 18 L970 90 L934 162 L66 162 L30 90 Z" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M54 18 Q18 30 2 52 Q26 62 0 90 Q26 118 2 128 Q18 150 54 162" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M946 18 Q982 30 998 52 Q974 62 1000 90 Q974 118 998 128 Q982 150 946 162" stroke="var(--f-core)" stroke-width="3"/>
+        <polygon points="24,72 36,90 24,108 12,90" fill="var(--f-hi)"/>
+        <polygon points="976,72 988,90 976,108 964,90" fill="var(--f-hi)"/>`;
+    case "carmesi":
+    default:
+      // Exact original Carmesi Demon chevron wings + diamonds
+      return `
+        <path d="M56 8 L944 8 L982 90 L944 172 L56 172 L18 90 Z" stroke="var(--f-mid)" stroke-width="4.5" opacity=".78"/>
+        <path d="M62 15 L938 15 L972 90 L938 165 L62 165 L28 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
+        <path d="M68 23 L932 23 L960 90 L932 157 L68 157 L40 90 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".88"/>
+        <path d="M52 24 L4 90 L52 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
+        <path d="M44 48 L15 90 L44 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
+        <polygon points="28,76 38,90 28,104 18,90" fill="var(--f-hi)" opacity=".92"/>
+        <path d="M948 24 L996 90 L948 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
+        <path d="M956 48 L985 90 L956 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
+        <polygon points="972,76 982,90 972,104 962,90" fill="var(--f-hi)" opacity=".92"/>
+        <path d="M135 8 L155 2 L245 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
+        <path d="M865 8 L845 2 L755 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
+        <path d="M135 172 L155 178 L245 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
+        <path d="M865 172 L845 178 L755 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>`;
+  }
+}
+
+/* 10 unique circular avatar-ring SVGs (spikes, curves, crowns, diamonds) matching each frame! */
+function getSculptedAvatarSvg(id){
+  let paths = "";
+  switch(id){
+    case "amatista":
+      // Crystal facet spikes on 4 axes + inner circle
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
+        <polygon points="80,2 88,20 80,26 72,20" fill="var(--f-hi)"/>
+        <polygon points="80,158 88,140 80,134 72,140" fill="var(--f-hi)"/>
+        <polygon points="2,80 20,72 26,80 20,88" fill="var(--f-hi)"/>
+        <polygon points="158,80 140,72 134,80 140,88" fill="var(--f-hi)"/>
+        <path d="M36 28 Q80 10 124 28 M36 132 Q80 150 124 132" stroke="var(--f-hi)" stroke-width="2"/>`;
+      break;
+    case "cian":
+      // Tidal wave curves + trident tips
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-mid)" stroke-width="2.5"/>
+        <path d="M18 68 Q4 80 18 92 M142 68 Q156 80 142 92" stroke="var(--f-hi)" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M22 46 Q46 14 80 14 Q114 14 138 46" stroke="var(--f-core)" stroke-width="2.8" stroke-linecap="round"/>
+        <path d="M22 114 Q46 146 80 146 Q114 146 138 114" stroke="var(--f-core)" stroke-width="2.8" stroke-linecap="round"/>
+        <circle cx="80" cy="14" r="4" fill="var(--f-hi)"/><circle cx="80" cy="146" r="4" fill="var(--f-hi)"/>`;
+      break;
+    case "oro":
+      // Royal top crown + 4 solar cardinal spikes
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M56 20 L65 4 L80 14 L95 4 L104 20" stroke="var(--f-hi)" stroke-width="2.6" stroke-linejoin="round"/>
+        <polygon points="80,0 85,9 80,17 75,9" fill="var(--f-hi)"/>
+        <path d="M16 58 L2 80 L16 102 M144 58 L158 80 L144 102" stroke="var(--f-hi)" stroke-width="2.6"/>
+        <path d="M62 142 L80 156 L98 142" stroke="var(--f-core)" stroke-width="2.4"/>`;
+      break;
+    case "esmeralda":
+      // Sharp angled venom/katana fangs
+      paths = `
+        <circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.6"/>
+        <path d="M24 36 L6 52 L18 76 L2 80 L18 84 L6 108 L24 124" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
+        <path d="M136 36 L154 52 L142 76 L158 80 L142 84 L154 108 L136 124" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
+        <polygon points="80,4 85,18 75,18" fill="var(--f-hi)"/>
+        <polygon points="80,156 85,142 75,142" fill="var(--f-hi)"/>`;
+      break;
+    case "obsidian":
+      // Segmented cyber-hex ring + diamond nodes
+      paths = `
+        <polygon points="80,10 138,44 138,116 80,150 22,116 22,44" stroke="var(--f-core)" stroke-width="2.8" fill="none"/>
+        <polygon points="80,18 130,48 130,112 80,142 30,112 30,48" stroke="var(--f-hi)" stroke-width="1.3" opacity=".8" fill="none"/>
+        <rect x="74" y="4" width="12" height="12" transform="rotate(45 80 10)" fill="var(--f-hi)"/>
+        <rect x="74" y="144" width="12" height="12" transform="rotate(45 80 150)" fill="var(--f-hi)"/>
+        <rect x="16" y="74" width="10" height="10" transform="rotate(45 21 79)" fill="var(--f-core)"/>
+        <rect x="134" y="74" width="10" height="10" transform="rotate(45 139 79)" fill="var(--f-core)"/>`;
+      break;
+    case "fuego":
+      // Curved twin demon horns + flame tip
+      paths = `
+        <circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M40 32 C18 18 16 2 30 6 C26 18 32 26 48 24" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M120 32 C142 18 144 2 130 6 C134 18 128 26 112 24" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
+        <path d="M18 66 L4 80 L18 94 M142 66 L156 80 L142 94" stroke="var(--f-mid)" stroke-width="2.6"/>
+        <polygon points="80,156 88,139 80,144 72,139" fill="var(--f-hi)"/>`;
+      break;
+    case "rosa":
+      // Curved sakura petal wings + pearl dots
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
+        <path d="M24 52 Q2 66 12 80 Q2 94 24 108" stroke="var(--f-hi)" stroke-width="2.6"/>
+        <path d="M136 52 Q158 66 148 80 Q158 94 136 108" stroke="var(--f-hi)" stroke-width="2.6"/>
+        <path d="M52 22 Q80 2 108 22 M52 138 Q80 158 108 138" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <circle cx="80" cy="10" r="4" fill="var(--f-hi)"/><circle cx="80" cy="150" r="4" fill="var(--f-hi)"/>`;
+      break;
+    case "cobalt":
+      // Electric lightning spikes around circle
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
+        <path d="M20 56 L6 66 L18 76 L2 80 L18 84 L6 94 L20 104" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
+        <path d="M140 56 L154 66 L142 76 L158 80 L142 84 L154 94 L140 104" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
+        <path d="M72 18 L80 2 L84 14 L92 6" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M88 142 L80 158 L76 146 L68 154" stroke="var(--f-hi)" stroke-width="2.2"/>`;
+      break;
+    case "prisma":
+      // Dual angelic/prism star-wings
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M26 38 Q4 52 2 80 Q4 108 26 122 M134 38 Q156 52 158 80 Q156 108 134 122" stroke="var(--f-hi)" stroke-width="2.5"/>
+        <polygon points="80,2 86,18 80,24 74,18" fill="var(--f-hi)"/>
+        <polygon points="80,158 86,142 80,136 74,142" fill="var(--f-hi)"/>
+        <polygon points="2,80 18,74 24,80 18,86" fill="var(--f-core)"/>
+        <polygon points="158,80 142,74 136,80 142,86" fill="var(--f-core)"/>`;
+      break;
+    case "carmesi":
+    default:
+      // Exact matching Carmesi Demon chevron spikes + diamonds on the circle!
+      paths = `
+        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
+        <circle cx="80" cy="80" r="56" stroke="var(--f-hi)" stroke-width="1.3" opacity=".82"/>
+        <path d="M24 44 L4 80 L24 116" stroke="var(--f-core)" stroke-width="3.2" stroke-linejoin="miter"/>
+        <path d="M18 58 L10 80 L18 102" stroke="var(--f-hi)" stroke-width="1.6"/>
+        <polygon points="16,71 23,80 16,89 9,80" fill="var(--f-hi)"/>
+        <path d="M136 44 L156 80 L136 116" stroke="var(--f-core)" stroke-width="3.2" stroke-linejoin="miter"/>
+        <path d="M142 58 L150 80 L142 102" stroke="var(--f-hi)" stroke-width="1.6"/>
+        <polygon points="144,71 151,80 144,89 137,80" fill="var(--f-hi)"/>
+        <polygon points="80,4 86,16 80,22 74,16" fill="var(--f-hi)"/>
+        <polygon points="80,156 86,144 80,138 74,144" fill="var(--f-hi)"/>`;
+      break;
+  }
+  return `<div class="hf-avatar-spin" aria-hidden="true"></div><svg class="hf-avatar-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">${paths}</svg>`;
+}
+
+function buildSculptedFrameMarkup(id){
   const starSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z"/></svg>`;
   return `
     <div class="hf-sheen-clip" aria-hidden="true"></div>
@@ -5829,25 +6067,7 @@ function buildSculptedFrameMarkup(){
     <div class="hf-beam right" aria-hidden="true"></div>
     <div class="hf-frame-layer" aria-hidden="true">
       <svg class="hf-frame-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" fill="none">
-        <!-- Outer chamfered rail -->
-        <path d="M56 8 L944 8 L982 90 L944 172 L56 172 L18 90 Z" stroke="var(--f-mid)" stroke-width="4.5" opacity=".78"/>
-        <!-- Main bright neon rail -->
-        <path d="M62 15 L938 15 L972 90 L938 165 L62 165 L28 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
-        <!-- Inner highlight bevel -->
-        <path d="M68 23 L932 23 L960 90 L932 157 L68 157 L40 90 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".88"/>
-        <!-- Left outer chevron wing & diamond core -->
-        <path d="M52 24 L4 90 L52 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
-        <path d="M44 48 L15 90 L44 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
-        <polygon points="28,76 38,90 28,104 18,90" fill="var(--f-hi)" opacity=".92"/>
-        <!-- Right outer chevron wing & diamond core -->
-        <path d="M948 24 L996 90 L948 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
-        <path d="M956 48 L985 90 L956 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
-        <polygon points="972,76 982,90 972,104 962,90" fill="var(--f-hi)" opacity=".92"/>
-        <!-- Corner tick accents -->
-        <path d="M135 8 L155 2 L245 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M865 8 L845 2 L755 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M135 172 L155 178 L245 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M865 172 L845 178 L755 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
+        ${getSculptedBannerPaths(id)}
       </svg>
     </div>
     <span class="hf-spark s1" aria-hidden="true">${starSvg}</span>
@@ -5857,10 +6077,10 @@ function buildSculptedFrameMarkup(){
   `;
 }
 
-function getPlayerSculptedFrameHtml(name){
+function getPlayerAvatarFrameHtml(name){
   const e = getPlayerFrameEntry(name);
   if (!e || !e.id || e.customUrl) return "";
-  return buildSculptedFrameMarkup();
+  return getSculptedAvatarSvg(e.id);
 }
 
 function applyPlayerFrameEl(el, name){
@@ -5870,7 +6090,7 @@ function applyPlayerFrameEl(el, name){
   if (e.id && !e.customUrl){
     el.setAttribute("data-frame", e.id);
     if (!el.querySelector(".hf-frame-layer")){
-      el.insertAdjacentHTML("afterbegin", buildSculptedFrameMarkup());
+      el.insertAdjacentHTML("afterbegin", buildSculptedFrameMarkup(e.id));
     }
   }
   if (e.customUrl){
@@ -5905,12 +6125,12 @@ function renderFramesAdminTab(){
       const isSel = chosenEntry && chosenEntry.id === f.id && !chosenEntry.customUrl;
       return `
         <button type="button" class="frame-preview-btn ${isSel ? "selected" : ""}" data-frame="${f.id}" data-pick-frame="${f.id}">
-          ${buildSculptedFrameMarkup()}
+          ${buildSculptedFrameMarkup(f.id)}
           <div class="frame-preview-left">
-            <div class="frame-preview-av">★</div>
+            <div class="frame-preview-av-wrap">${getSculptedAvatarSvg(f.id)}★</div>
             <div>
               <div class="frame-preview-title">${escapeHtml(f.name)}</div>
-              <div class="frame-preview-sub">${escapeHtml(f.colorName)} · Perfil + Avatar animado</div>
+              <div class="frame-preview-sub">${escapeHtml(f.colorName)}</div>
             </div>
           </div>
           <span class="frame-preview-badge">${isSel ? "✓ ASIGNADO" : f.tag}</span>
