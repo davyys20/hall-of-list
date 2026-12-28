@@ -1525,6 +1525,98 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   .frame-preview-btn{padding:.9rem 1.15rem!important}
 }
 
+
+/* ===== Ruleta Minimalista de Jugadores (arriba de Impossible, responsive PC + móvil) ===== */
+@keyframes rwSlowSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
+@keyframes rwWinnerPop{0%{transform:scale(.78);opacity:0}65%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+.roulette-fab{
+  position:fixed;left:18px;bottom:74px;z-index:122;
+  display:inline-flex;align-items:center;gap:.45rem;
+  padding:.38rem .72rem .38rem .42rem;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:.76rem;font-weight:800;letter-spacing:.3px;
+  color:#f5f3ff;
+  background:rgba(13,10,28,.90);
+  backdrop-filter:blur(8px);
+  border:1.5px solid rgba(167,139,250,.55);
+  box-shadow:0 8px 22px rgba(0,0,0,.52), 0 0 14px rgba(139,92,246,.32);
+  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.roulette-fab:hover{transform:translateY(-2px);border-color:#e9d5ff;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 22px rgba(167,139,250,.55)}
+.rw-mini-wheel{
+  width:24px;height:24px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(#ff3b6b 0deg 60deg,#f59e0b 60deg 120deg,#10b981 120deg 180deg,#06b6d4 180deg 240deg,#8b5cf6 240deg 300deg,#ec4899 300deg 360deg);
+  border:1.5px solid #fff;
+  box-shadow:0 0 8px rgba(167,139,250,.65);
+  animation:rwSlowSpin 7s linear infinite;
+  position:relative;
+}
+.rw-mini-wheel::after{
+  content:"";position:absolute;inset:7px;border-radius:50%;background:#0f0b1e;border:1px solid rgba(255,255,255,.75);
+}
+
+.rw-backdrop{position:fixed;inset:0;z-index:290;background:rgba(3,2,12,.76);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.rw-modal{
+  width:min(420px,95vw);max-height:92vh;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.22),rgba(10,8,24,.97) 60%);
+  border:1.5px solid rgba(167,139,250,.48);
+  border-radius:20px;padding:1.1rem 1.15rem 1.25rem;
+  box-shadow:0 24px 60px rgba(0,0,0,.78),0 0 36px rgba(139,92,246,.26);
+  position:relative;text-align:center;
+}
+.rw-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
+.rw-head h3{margin:0;font-size:1.05rem;font-weight:900;color:#f5f3ff}
+.rw-sub{font-size:.74rem;color:#cbd5e1;margin-bottom:.75rem}
+.rw-stage{position:relative;width:min(300px,76vw);height:min(300px,76vw);margin:0 auto .9rem;display:flex;align-items:center;justify-content:center}
+.rw-pointer{
+  position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:5;
+  width:0;height:0;
+  border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #fde047;
+  filter:drop-shadow(0 2px 8px rgba(250,204,21,.85));
+}
+.rw-canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 28px rgba(139,92,246,.35),0 0 0 4px rgba(167,139,250,.45)}
+.rw-center-cap{
+  position:absolute;width:44px;height:44px;border-radius:50%;z-index:4;
+  background:radial-gradient(circle,#1e1b4b,#090717);
+  border:2px solid #fde047;box-shadow:0 0 14px rgba(250,204,21,.55);
+  display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;color:#fde047;
+  pointer-events:none;
+}
+.rw-spin-btn{
+  padding:.62rem 1.8rem;border-radius:999px;border:none;cursor:pointer;
+  font-family:inherit;font-size:.9rem;font-weight:900;letter-spacing:.3px;color:#0b071a;
+  background:linear-gradient(135deg,#fde047,#f59e0b);
+  box-shadow:0 8px 22px rgba(245,158,11,.42);
+  transition:transform .16s ease,opacity .16s ease;
+}
+.rw-spin-btn:hover:not(:disabled){transform:translateY(-2px)}
+.rw-spin-btn:disabled{opacity:.55;cursor:not-allowed}
+
+.rw-winner-box{
+  margin-top:.9rem;padding:.85rem .95rem;border-radius:14px;
+  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(139,92,246,.22));
+  border:1.5px solid rgba(52,211,153,.55);
+  box-shadow:0 0 22px rgba(16,185,129,.22);
+  animation:rwWinnerPop .42s cubic-bezier(.22,1,.36,1) both;
+}
+.rw-winner-label{font-size:.68rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#6ee7b7}
+.rw-winner-row{display:flex;align-items:center;justify-content:center;gap:.65rem;margin:.45rem 0 .35rem}
+.rw-winner-av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fde047;box-shadow:0 0 12px rgba(250,204,21,.45)}
+.rw-winner-name{font-size:1.12rem;font-weight:900;color:#fff}
+.rw-winner-meta{font-size:.75rem;color:#cbd5e1}
+.rw-winner-go{
+  margin-top:.5rem;padding:.38rem .95rem;border-radius:999px;border:1px solid rgba(167,139,250,.55);
+  background:rgba(139,92,246,.24);color:#f5f3ff;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;
+}
+.rw-winner-go:hover{background:rgba(139,92,246,.42)}
+
+@media (max-width:640px){
+  .roulette-fab{left:12px;bottom:68px;padding:.32rem .62rem .32rem .36rem;font-size:.71rem;gap:.38rem}
+  .rw-mini-wheel{width:20px;height:20px}
+  .rw-mini-wheel::after{inset:6px}
+  .rw-modal{padding:.95rem .85rem 1.05rem;border-radius:16px}
+  .rw-stage{width:min(260px,74vw);height:min(260px,74vw)}
+}
+
 </style>
 </head>
 <body>
@@ -2412,6 +2504,27 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   <div class="td-filters" id="tagsDrawerFilters"></div>
   <div class="td-body" id="tagsDrawerBody"></div>
 </aside>
+
+<button class="roulette-fab" id="rouletteFab" type="button" title="Ruleta de Jugadores" aria-label="Abrir Ruleta de Jugadores">
+  <span class="rw-mini-wheel" aria-hidden="true"></span>
+  <span>Ruleta</span>
+</button>
+<div class="rw-backdrop hidden" id="rouletteBackdrop" role="dialog" aria-modal="true" aria-label="Ruleta de Jugadores">
+  <div class="rw-modal">
+    <div class="rw-head">
+      <h3>🎡 Ruleta de Jugadores</h3>
+      <button type="button" class="mp-close" id="rouletteCloseBtn" aria-label="Cerrar">×</button>
+    </div>
+    <div class="rw-sub" id="rouletteSub">0 jugadores incluidos · se actualiza automáticamente</div>
+    <div class="rw-stage">
+      <div class="rw-pointer" aria-hidden="true"></div>
+      <canvas class="rw-canvas" id="rouletteCanvas" width="640" height="640"></canvas>
+      <div class="rw-center-cap" aria-hidden="true">HAL</div>
+    </div>
+    <button type="button" class="rw-spin-btn" id="rouletteSpinBtn">Girar Ruleta</button>
+    <div id="rouletteWinnerBox" class="hidden"></div>
+  </div>
+</div>
 
 <button class="impossible-corner-btn" id="impossibleCornerBtn" type="button" data-page="impossible" title="Ver Impossible List">
   <img src="assets/imposible.png" alt="Impossible" onerror="this.onerror=null;this.src='assets/EXTREME%20DEMON%20epic.png'">
@@ -6401,6 +6514,178 @@ document.addEventListener("DOMContentLoaded", () => {
     if (typeof renderPlayers === "function") renderPlayers();
     setAdminMsg("adminPanelMsg", `Marco personalizado aplicado a ${pn}.`, true);
   });
+});
+
+/* ================= RULETA DE JUGADORES (AUTOMÁTICA, PC + MÓVIL) ================= */
+var _rwPlayers = [];
+var _rwAngle = 0;
+var _rwSpinning = false;
+var _rwPalette = [
+  "#7c3aed","#e11d48","#0284c7","#059669","#d97706",
+  "#db2777","#4f46e5","#0891b2","#65a30d","#dc2626",
+  "#9333ea","#ea580c","#2563eb","#0d9488","#c026d3"
+];
+
+function drawRouletteWheel(angle){
+  const canvas = document.getElementById("rouletteCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width, H = canvas.height;
+  const cx = W / 2, cy = H / 2, R = W / 2 - 6;
+  ctx.clearRect(0, 0, W, H);
+
+  const list = _rwPlayers;
+  if (!list.length){
+    ctx.fillStyle = "#1e1b4b";
+    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
+    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
+    ctx.fillText("Sin jugadores", cx, cy + 8);
+    return;
+  }
+
+  const n = list.length;
+  const slice = (Math.PI * 2) / n;
+
+  for (let i = 0; i < n; i++){
+    const a0 = angle + i * slice;
+    const a1 = a0 + slice;
+    ctx.beginPath();
+    ctx.moveTo(cx, cy);
+    ctx.arc(cx, cy, R, a0, a1);
+    ctx.closePath();
+    ctx.fillStyle = _rwPalette[i % _rwPalette.length];
+    ctx.fill();
+    ctx.strokeStyle = "rgba(8,6,20,.65)";
+    ctx.lineWidth = n > 35 ? 1.2 : 2;
+    ctx.stroke();
+
+    // Draw player name neatly fitted to slice count
+    const label = String(list[i].name || "?");
+    const short = n > 40 ? label.slice(0, 9) : n > 20 ? label.slice(0, 12) : label.slice(0, 15);
+    const fontSize = n > 45 ? 11 : n > 30 ? 14 : n > 18 ? 17 : n > 10 ? 21 : 25;
+    ctx.save();
+    ctx.translate(cx, cy);
+    ctx.rotate(a0 + slice / 2);
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#ffffff";
+    ctx.font = `800 ${fontSize}px system-ui, -apple-system, sans-serif`;
+    ctx.shadowColor = "rgba(0,0,0,.75)";
+    ctx.shadowBlur = 4;
+    ctx.fillText(short, R - 18, 0);
+    ctx.restore();
+  }
+}
+
+function openRouletteModal(){
+  const bd = document.getElementById("rouletteBackdrop");
+  const sub = document.getElementById("rouletteSub");
+  const wBox = document.getElementById("rouletteWinnerBox");
+  const spinBtn = document.getElementById("rouletteSpinBtn");
+  if (!bd) return;
+
+  _rwPlayers = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+  if (sub) sub.textContent = `${_rwPlayers.length} jugador${_rwPlayers.length === 1 ? "" : "es"} incluido${_rwPlayers.length === 1 ? "" : "s"} · se actualiza automáticamente`;
+  if (wBox){ wBox.classList.add("hidden"); wBox.innerHTML = ""; }
+  if (spinBtn) spinBtn.disabled = _rwPlayers.length === 0;
+
+  bd.classList.remove("hidden");
+  drawRouletteWheel(_rwAngle);
+  if (typeof SFX !== "undefined" && SFX.open) SFX.open();
+}
+
+function closeRouletteModal(){
+  if (_rwSpinning) return;
+  const bd = document.getElementById("rouletteBackdrop");
+  if (bd) bd.classList.add("hidden");
+}
+
+function spinRouletteWheel(){
+  if (_rwSpinning) return;
+  _rwPlayers = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+  if (!_rwPlayers.length) return;
+
+  const spinBtn = document.getElementById("rouletteSpinBtn");
+  const wBox = document.getElementById("rouletteWinnerBox");
+  if (wBox){ wBox.classList.add("hidden"); wBox.innerHTML = ""; }
+  if (spinBtn) spinBtn.disabled = true;
+  _rwSpinning = true;
+
+  const n = _rwPlayers.length;
+  const slice = (Math.PI * 2) / n;
+  const winIdx = Math.floor(Math.random() * n);
+  // Top pointer sits at -PI/2 (270 deg)
+  const targetMid = -Math.PI / 2;
+  const jitter = (Math.random() - 0.5) * slice * 0.65;
+  const desiredMod = targetMid - (winIdx + 0.5) * slice + jitter;
+  const currentMod = _rwAngle % (Math.PI * 2);
+  let delta = desiredMod - currentMod;
+  while (delta < 0) delta += Math.PI * 2;
+  const extraTurns = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
+  const startAngle = _rwAngle;
+  const totalDelta = extraTurns + delta;
+  const duration = 4600;
+  const t0 = performance.now();
+
+  let lastSliceTick = -1;
+  function step(now){
+    const elapsed = now - t0;
+    const t = Math.min(1, elapsed / duration);
+    // Smooth cubic ease-out
+    const eased = 1 - Math.pow(1 - t, 3);
+    _rwAngle = startAngle + totalDelta * eased;
+    drawRouletteWheel(_rwAngle);
+
+    // Gentle tick sound when crossing slice boundary
+    const normA = (((-Math.PI / 2 - _rwAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
+    const curSlice = Math.floor(normA / slice);
+    if (curSlice !== lastSliceTick){
+      lastSliceTick = curSlice;
+      if (t < 0.98 && typeof SFX !== "undefined" && SFX.hover) SFX.hover();
+    }
+
+    if (t < 1){
+      requestAnimationFrame(step);
+    } else {
+      _rwSpinning = false;
+      if (spinBtn) spinBtn.disabled = false;
+      const winner = _rwPlayers[winIdx];
+      if (typeof SFX !== "undefined" && SFX.success) SFX.success();
+      if (wBox && winner){
+        const avSrc = escapeHtml(winner.avatar || DEFAULT_AVATAR);
+        wBox.innerHTML = `
+          <div class="rw-winner-box">
+            <div class="rw-winner-label">🎉 ¡Jugador Seleccionado!</div>
+            <div class="rw-winner-row">
+              <img class="rw-winner-av" src="${avSrc}" alt="${escapeHtml(winner.name)}" onerror="this.onerror=null;this.src='${makeAvatar(winner.name)}'">
+              <div style="text-align:left">
+                <div class="rw-winner-name">${winner.flag || "🌐"} ${escapeHtml(winner.name)}</div>
+                <div class="rw-winner-meta">Ranking #${winIdx + 1} · ${Number(winner.points || 0).toLocaleString()} pts</div>
+              </div>
+            </div>
+            <button type="button" class="rw-winner-go" id="rwGoProfileBtn">Ver perfil →</button>
+          </div>`;
+        wBox.classList.remove("hidden");
+        const goBtn = document.getElementById("rwGoProfileBtn");
+        if (goBtn) goBtn.addEventListener("click", () => {
+          document.getElementById("rouletteBackdrop").classList.add("hidden");
+          if (typeof renderPlayer === "function") renderPlayer(winIdx);
+        });
+      }
+    }
+  }
+  requestAnimationFrame(step);
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const fab = document.getElementById("rouletteFab");
+  const cls = document.getElementById("rouletteCloseBtn");
+  const bd = document.getElementById("rouletteBackdrop");
+  const spin = document.getElementById("rouletteSpinBtn");
+  if (fab) fab.addEventListener("click", openRouletteModal);
+  if (cls) cls.addEventListener("click", closeRouletteModal);
+  if (bd) bd.addEventListener("click", e => { if (e.target === bd) closeRouletteModal(); });
+  if (spin) spin.addEventListener("click", spinRouletteWheel);
 });
 
 /* ================= ARRANQUE ================= */
