@@ -414,7 +414,15 @@ main{max-width:1160px;margin:0 auto;padding:1.6rem 1.2rem 5.5rem}
 .copy-btn:hover{filter:brightness(1.1)}
 .records{margin-top:1.7rem}
 .records h4{color:var(--orange);margin-bottom:.85rem;font-size:1.06rem}
-.record{display:flex;justify-content:space-between;gap:1rem;padding:.8rem 1rem;background:rgba(139,92,246,.08);border:1px solid var(--border-soft);border-radius:10px;margin-bottom:.5rem;font-size:.93rem}
+.record{display:flex;justify-content:space-between;align-items:center;gap:1rem;padding:.8rem 1rem;background:rgba(139,92,246,.08);border:1px solid var(--border-soft);border-radius:10px;margin-bottom:.5rem;font-size:.93rem;transition:border-color .18s ease,background .18s ease,transform .15s ease}
+.record.is-link{cursor:pointer}
+.record.is-link:hover{border-color:rgba(167,139,250,.55);background:rgba(139,92,246,.16);transform:translateX(2px)}
+.record.first.is-link:hover{border-color:rgba(52,211,153,.65);background:rgba(16,185,129,.18)}
+.record-right{display:flex;align-items:center;gap:.65rem;flex-shrink:0}
+.record-go-btn{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:8px;border:1px solid rgba(167,139,250,.35);background:rgba(139,92,246,.18);color:#e9d5ff;cursor:pointer;padding:0;transition:background .16s ease,border-color .16s ease,transform .16s ease}
+.record.first .record-go-btn{border-color:rgba(52,211,153,.4);background:rgba(16,185,129,.18);color:#a7f3d0}
+.record-go-btn:hover,.record.is-link:hover .record-go-btn{background:rgba(139,92,246,.38);border-color:#c4b5fd;transform:translateX(2px)}
+.record.first .record-go-btn:hover,.record.first.is-link:hover .record-go-btn{background:rgba(16,185,129,.35);border-color:#6ee7b7}
 .record.first{background:rgba(16,185,129,.1);border-color:rgba(16,185,129,.35)}
 .tag-first{color:#6ee7b7;font-weight:800;font-size:.75rem;margin-right:.5rem}
 
@@ -2925,7 +2933,17 @@ function renderDetail(l, pos, origin){
   document.getElementById("backBtn").innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> ${backLabel}`;
 
   const detail = document.getElementById("levelDetail");
-  const recordsHtml = (l.records || []).map(r => { const _pct = Number(r.pct || 0); const _isClear = _pct >= MIN_PCT_TO_CLEAR; const _isFirst = _isClear && !!r.first; return `<div class="record ${_isFirst ? "first" : ""}"><span>${_isFirst ? '<span class="tag-first">PRIMER CLEAR</span>' : (!_isClear ? '<span class="tag-first" style="background:rgba(148,163,184,.18);color:#cbd5e1;border-color:rgba(148,163,184,.35)">PROGRESO</span>' : "")}${escapeHtml(r.player)}</span><span><b>${_pct}%</b>${!_isClear ? ' <small style="color:#94a3b8;font-weight:500">(0 pts)</small>' : ""}</span></div>`; }).join("") || `<div class="cleared-empty">Aún no hay récords registrados.</div>`;
+  const _allPlayersForLink = sortedPlayers();
+  const recordsHtml = (l.records || []).map(r => {
+    const _pct = Number(r.pct || 0);
+    const _isClear = _pct >= MIN_PCT_TO_CLEAR;
+    const _isFirst = _isClear && !!r.first;
+    const _pIdx = _allPlayersForLink.findIndex(p => normName(p.name) === normName(r.player));
+    const _tag = _isFirst ? '<span class="tag-first">PRIMER CLEAR</span>' : (!_isClear ? '<span class="tag-first" style="background:rgba(148,163,184,.18);color:#cbd5e1;border-color:rgba(148,163,184,.35)">PROGRESO</span>' : "");
+    const _ptsNote = !_isClear ? ' <small style="color:#94a3b8;font-weight:500">(0 pts)</small>' : "";
+    const _goBtn = _pIdx >= 0 ? `<button type="button" class="record-go-btn" data-player-idx="${_pIdx}" title="Ver perfil de ${escapeHtml(r.player)}" aria-label="Ver perfil de ${escapeHtml(r.player)}"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18l6-6-6-6"/></svg></button>` : "";
+    return `<div class="record ${_isFirst ? "first" : ""} ${_pIdx >= 0 ? "is-link" : ""}" ${_pIdx >= 0 ? `data-player-idx="${_pIdx}"` : ""}><span>${_tag}${escapeHtml(r.player)}</span><span class="record-right"><span><b>${_pct}%</b>${_ptsNote}</span>${_goBtn}</span></div>`;
+  }).join("") || `<div class="cleared-empty">Aún no hay récords registrados.</div>`;
   const vid = extractVideoId(l.videoId);
   const videoHtml = vid
     ? `<iframe src="https://www.youtube.com/embed/${vid}" title="Video de ${escapeHtml(l.name)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
@@ -2955,6 +2973,13 @@ function renderDetail(l, pos, origin){
       const done = () => { const old = btn.textContent; btn.textContent = "Copiado"; setTimeout(() => btn.textContent = old, 1400); };
       if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(done).catch(() => {});
       else { const ta = document.createElement("textarea"); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand("copy"); document.body.removeChild(ta); done(); }
+    });
+  });
+  detail.querySelectorAll("[data-player-idx]").forEach(el => {
+    el.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const idx = Number(el.dataset.playerIdx);
+      if (!Number.isNaN(idx) && idx >= 0){ SFX.nav(); renderPlayer(idx); }
     });
   });
 }
