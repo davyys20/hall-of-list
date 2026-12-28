@@ -1479,7 +1479,18 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
 .fr-custom-overlay{position:absolute!important;inset:-4px!important;width:calc(100% + 8px)!important;height:calc(100% + 8px)!important;object-fit:fill;pointer-events:none;border-radius:inherit;z-index:2;opacity:.92}
 
-/* ===== Admin Marcos UI (10 Diseños Esculpidos) ===== */
+@keyframes hfFlicker{
+  0%,100%{filter:drop-shadow(0 0 7px var(--f-glow)) drop-shadow(0 0 15px var(--f-glow));opacity:1}
+  42%{filter:drop-shadow(0 0 13px var(--f-core)) drop-shadow(0 0 24px var(--f-glow));opacity:.94}
+  46%{opacity:.78}
+  50%{opacity:1}
+}
+[data-frame-anim="hue"] .hf-frame-layer,[data-frame-anim="hue"] .hf-avatar-svg{animation:hfHue 4.5s linear infinite!important}
+[data-frame-anim="flicker"] .hf-frame-layer,[data-frame-anim="flicker"] .hf-avatar-svg{animation:hfFlicker 2.4s ease-in-out infinite!important}
+.frame-tier-pill{display:inline-flex;align-items:center;gap:.25rem;font-size:.66rem;font-weight:900;padding:.14rem .42rem;border-radius:999px;background:rgba(0,0,0,.5);border:1px solid color-mix(in srgb,var(--f-hi) 48%,transparent);color:var(--f-hi);margin-right:.35rem}
+.frame-rank-num{font-size:.72rem;font-weight:900;color:var(--f-hi);opacity:.9;margin-right:.4rem}
+.frame-loadmore-wrap{display:flex;justify-content:center;gap:.6rem;margin:.3rem 0 1rem}
+/* ===== Admin Marcos UI (100 Diseños Esculpidos) ===== */
 .frame-dims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.55rem;margin-bottom:.9rem}
 .frame-dim-card{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.24);border-radius:12px;padding:.65rem .78rem;display:flex;flex-direction:column;gap:.25rem}
 .frame-dim-card strong{color:#fde68a;font-size:.8rem}
@@ -2165,7 +2176,21 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <button type="button" class="sub-btn bad" id="frameRemoveBtn">Quitar marco</button>
         </div>
 
-        <h4 style="color:#e9d5ff;margin:.7rem 0 .35rem">2. Elige uno de los 10 Marcos Esculpidos (cada uno con diseño y aro de perfil únicos)</h4>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin:.75rem 0 .45rem">
+          <h4 style="color:#e9d5ff;margin:0">2. Catálogo de 100 Marcos Esculpidos (Demonlist · Gótico · Y2K)</h4>
+          <button type="button" class="sub-btn" id="frameSortToggleBtn" style="font-weight:800;white-space:nowrap">↓ Mejor a Clásico (#1→#100)</button>
+        </div>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem">
+          <input type="text" class="manage-search-input" id="frameCatalogSearch" placeholder="🔍 Buscar marco (Grief, Evangeline, Avernus, Y2K, Gótico...)" style="flex:1;min-width:200px;margin:0">
+          <select id="frameTierFilter" style="min-width:155px">
+            <option value="">Todas las categorías (100)</option>
+            <option value="S+">S+ · Imposibles / Míticos</option>
+            <option value="S">S · Top Demonlist</option>
+            <option value="A">A · Gótico / Eldritch</option>
+            <option value="B">B · Y2K / Cybersigil</option>
+            <option value="C">C · Clásicos / Legendarios</option>
+          </select>
+        </div>
         <div class="frame-gallery" id="frameGallery"></div>
 
         <h4 style="color:#fde68a;margin:.9rem 0 .45rem">Medidas recomendadas (si quieres subir tus propios diseños)</h4>
@@ -5791,21 +5816,140 @@ function renderManageRecordsEditor(){
 }
 
 
-/* ================= SISTEMA DE 10 MARCOS ESCULPIDOS ÚNICOS (SIN TOCAR SUPABASE) ================= */
+/* ================= SISTEMA DE 100 MARCOS ESCULPIDOS (DEMONLIST · GÓTICO · Y2K) ================= */
 var FRAMES_STORAGE_KEY = "hal_player_frames_v1";
-var HAL_FRAMES_CATALOG = [
-  { id:"carmesi",   name:"Carmesí Demon",       colorName:"Rojo Neón · Chevron y Pinchos Original",  tag:"ELITE" },
-  { id:"amatista",  name:"Amatista Real",       colorName:"Púrpura · Facetas de Cristal Curvo",      tag:"MÍTICO" },
-  { id:"cian",      name:"Cian Abisal",         colorName:"Azul Hielo · Olas y Aletas Tridente",     tag:"ABISAL" },
-  { id:"oro",       name:"Oro Solar",           colorName:"Dorado · Corona Real y Rayos Solares",    tag:"TOP #1" },
-  { id:"esmeralda", name:"Esmeralda Tóxico",    colorName:"Verde Plasma · Cuchillas y Colmillos",    tag:"TÓXICO" },
-  { id:"obsidian",  name:"Obsidiana Espectral", colorName:"Plata/Hielo · Corchetes Cyber Hex",       tag:"CYBER" },
-  { id:"fuego",     name:"Inferno Acheron",     colorName:"Fuego · Cuernos y Crestas Curvas",        tag:"DEMON" },
-  { id:"rosa",      name:"Sakura Cyber",        colorName:"Rosa Neón · Alas de Pétalo y Estrellas",  tag:"ESTÉTICO" },
-  { id:"cobalt",    name:"Trueno Cobalto",      colorName:"Azul Eléctrico · Rayos y Descargas",      tag:"VOLT" },
-  { id:"prisma",    name:"Prismático Elite",    colorName:"Arcoíris Neón · Alas Duales Cambiantes",  tag:"LEYENDA" }
+
+// [id, name, tier, archetype, core, hi, mid, deep, anim, lore]
+var HAL_FRAMES_RAW = [
+  // === S+ · IMPOSIBLES / MÍTICOS (#1 - #15) ===
+  ["grief",          "Grief",                "S+", "eldritch",   "#ff1a2e","#ff8a96","#990018","#1c0206","flicker","Nivel imposible legendario · Cuernos abisales carmesí"],
+  ["evangeline",     "Evangeline",           "S+", "gothic",     "#f43f5e","#ffe4e6","#9f1239","#1f040b","pulse",  "Imposible en verificación · Agujas de catedral"],
+  ["amethyst",       "Amethyst",             "S+", "crystal",    "#c084fc","#f5d0fe","#7e22ce","#19042e","pulse",  "Top Demonlist · Facetas amatista de lujo"],
+  ["tidal-wave",     "Tidal Wave",           "S+", "wave",       "#00e5ff","#bae6fd","#0369a1","#021a2e","pulse",  "Leyenda azul · Olas gigantes y tridentes"],
+  ["flamewall",      "Flamewall",            "S+", "horns",      "#ff5500","#fde047","#b91c1c","#290801","flicker","Muro de fuego · Crestas y cuernos incandescentes"],
+  ["kocmoc",         "Kocmoc (Kosmos)",      "S+", "eclipse",    "#a855f7","#e9d5ff","#4c1d95","#120424","hue",    "Cosmos profundo · Doble eclipse estelar"],
+  ["avernus",        "Avernus",              "S+", "eldritch",   "#f97316","#fed7aa","#c2410c","#240a02","flicker","Infierno volcánico · Pinchos ardientes"],
+  ["acheron",        "Acheron",              "S+", "horns",      "#ef4444","#fca5a5","#991b1b","#210404","pulse",  "Río infernal · Cuernos carmesí clásicos"],
+  ["slaughterhouse", "Slaughterhouse",       "S+", "fang",       "#dc2626","#ff8585","#7f1d1d","#1a0101","flicker","Demonio puro · Colmillos y sierra brutal"],
+  ["society",        "Society",              "S+", "eye",        "#f8fafc","#ffffff","#64748b","#090c14","flicker","Ojos vigilantes · Estética oscura monocroma"],
+  ["nullscapes",     "Nullscapes",           "S+", "cybersigil", "#e2e8f0","#ffffff","#475569","#080b12","flicker","Vacío blanco · Trazos cybersigil glitch"],
+  ["vehemence",      "Vehemence",            "S+", "eldritch",   "#e11d48","#fecdd3","#881337","#1d0209","pulse",  "Furia abisal · Ramas oscuras puntiagudas"],
+  ["ton-618",        "TON 618",              "S+", "eclipse",    "#38bdf8","#e0f2fe","#1e3a8a","#020617","hue",    "Agujero negro · Horizonte de eventos neón"],
+  ["kyouki",         "Kyouki",               "S+", "blades",     "#ff3da5","#fbcfe8","#0ea5e9","#17041c","pulse",  "Locura neón · Cuchillas rosa y cian"],
+  ["prisma",         "Prismático Elite",     "S+", "angel",      "#38bdf8","#f8fafc","#a855f7","#0b0f26","hue",    "Original · Alas duales arcoíris cambiantes"],
+
+  // === S · TOP DEMONLIST (#16 - #40) ===
+  ["carmesi",        "Carmesí Demon",        "S",  "carmesi",    "#ff2a3f","#ff9aa8","#d10023","#29030a","pulse",  "Original · Chevron y pinchos carmesí clásico"],
+  ["amatista",       "Amatista Real",        "S",  "crystal",    "#b44cff","#f0abfc","#7e22ce","#1a052d","pulse",  "Original · Facetas de cristal púrpura"],
+  ["cian",           "Cian Abisal",          "S",  "wave",       "#00e5ff","#a5f3fc","#0284c7","#031c2e","pulse",  "Original · Olas y aletas tridente"],
+  ["oro",            "Oro Solar",            "S",  "crown",      "#fbbf24","#fef08a","#d97706","#291402","pulse",  "Original · Corona real y rayos dorados"],
+  ["esmeralda",      "Esmeralda Tóxico",     "S",  "blades",     "#10f99b","#a7f3d0","#059669","#022115","pulse",  "Original · Cuchillas verde plasma"],
+  ["obsidian",       "Obsidiana Espectral",  "S",  "hex",        "#e2e8f0","#ffffff","#64748b","#0f172a","pulse",  "Original · Corchetes cyber hexagonales"],
+  ["fuego",          "Inferno Acheron",      "S",  "horns",      "#ff6a00","#fde047","#dc2626","#2b0b02","flicker","Original · Cuernos y crestas de fuego"],
+  ["rosa",           "Sakura Cyber",         "S",  "petal",      "#ff4db8","#fbcfe8","#be185d","#2d041d","pulse",  "Original · Alas de pétalo neón"],
+  ["cobalt",         "Trueno Cobalto",       "S",  "bolt",       "#3b82f6","#93c5fd","#1d4ed8","#061433","flicker","Original · Rayos y descargas eléctricas"],
+  ["limbo",          "LIMBO",                "S",  "cybersigil", "#22d3ee","#f8fafc","#a855f7","#0d071f","hue",    "FOCUS · Llaves y sigilos prismáticos"],
+  ["silent-clubstep","Silent Clubstep",      "S",  "thorn",      "#f43f5e","#ffe4e6","#334155","#0b090c","flicker","Historia viva · Espinas y vacío"],
+  ["firework",       "Firework",             "S",  "stars",      "#f8fafc","#fde047","#475569","#0b0d14","hue",    "Estallido blanco · Estrellas Y2K"],
+  ["anathema",       "Anathema",             "S",  "thorn",      "#ef4444","#fca5a5","#450a0a","#140303","pulse",  "Maldición carmesí · Alambre de púas"],
+  ["andromeda",      "Andromeda",            "S",  "eclipse",    "#6366f1","#c7d2fe","#312e81","#090b24","pulse",  "Galaxia lejana · Arcos orbitales"],
+  ["menace",         "Menace",               "S",  "fang",       "#dc2626","#fca5a5","#7c2d12","#1c0402","flicker","Amenaza pura · Mandíbula dentada"],
+  ["every-end",      "Every End",            "S",  "hex",        "#cbd5e1","#f8fafc","#334155","#090b10","pulse",  "Minimalista brutal · Marcos fracturados"],
+  ["tunnel-despair", "Tunnel of Despair",    "S",  "web",        "#94a3b8","#e2e8f0","#1e293b","#07090f","flicker","Desesperación gris · Telaraña sombría"],
+  ["edge-destiny",   "Edge of Destiny",      "S",  "angel",      "#fb7185","#ffe4e6","#881337","#1a050d","pulse",  "Filo del destino · Alas de acero rosa"],
+  ["abyss-darkness", "Abyss of Darkness",    "S",  "eye",        "#7c3aed","#ddd6fe","#3b0764","#0a0214","flicker","Abismo oscuro · Ojos violeta"],
+  ["deimos",         "Deimos",               "S",  "crystal",    "#f43f5e","#fecdd3","#4c0519","#140208","pulse",  "Luna de Marte · Cristales afilados"],
+  ["eyes-water",     "Eyes in the Water",    "S",  "eye",        "#06b6d4","#a5f3fc","#0e7490","#02141c","pulse",  "Mirada abisal · Ojos cian en el agua"],
+  ["heliopolis",     "Heliopolis",           "S",  "crown",      "#f59e0b","#fef3c7","#92400e","#1f0f02","pulse",  "Ciudad del sol · Rayos y corona real"],
+  ["exasperation",   "Exasperation",         "S",  "thorn",      "#f97316","#ffedd5","#9a3412","#1e0902","flicker","Leyenda imposible · Espinas naranjas"],
+  ["tartarus",       "Tartarus",             "S",  "fang",       "#e11d48","#fecdd3","#475569","#120407","pulse",  "Abismo antiguo · Dientes y acero"],
+  ["zodiac",         "Zodiac",               "S",  "stars",      "#818cf8","#fde047","#4338ca","#0c0a26","pulse",  "Clásico mítico · Constelación de estrellas"],
+
+  // === A · GÓTICO / ELDRITCH (#41 - #60) ===
+  ["bloodlust",      "Bloodlust",            "A",  "eldritch",   "#dc2626","#fecaca","#7f1d1d","#1a0202","pulse",  "Sed de sangre · Cuernos góticos oscuros"],
+  ["bloodbath",      "Bloodbath",            "A",  "horns",      "#b91c1c","#fca5a5","#450a0a","#170202","pulse",  "Icono histórico · Alas de sangre"],
+  ["kenos",          "Kenos",                "A",  "fang",       "#fb7185","#ffe4e6","#9f1239","#1c030a","pulse",  "Purgatorio rojo · Pinchos y colmillos"],
+  ["sakupen-circles","Sakupen Circles",      "A",  "web",        "#e879f9","#fae8ff","#b91c1c","#1f0314","flicker","Infierno fucsia · Red demoníaca"],
+  ["oblivion",       "Oblivion",             "A",  "gothic",     "#a855f7","#f3e8ff","#581c87","#11031e","pulse",  "Olvido eterno · Agujas góticas"],
+  ["shukketsu",      "Shukketsu",            "A",  "thorn",      "#e11d48","#fda4af","#7f1d1d","#170205","flicker","Espinas rojas · Alambre carmesí"],
+  ["sinister",       "Sinister Silence",     "A",  "eye",        "#cbd5e1","#f8fafc","#334155","#05070c","flicker","Silencio siniestro · Ojos fantasma"],
+  ["damascus",       "Damascus",             "A",  "blades",     "#94a3b8","#f1f5f9","#475569","#0b0f17","pulse",  "Acero damasco · Hojas grabadas"],
+  ["renevant",       "Renevant",             "A",  "gothic",     "#f43f5e","#ffe4e6","#881337","#1a0309","pulse",  "Espíritu vengador · Catedral oscura"],
+  ["yatagarasu",     "Yatagarasu",           "A",  "angel",      "#ef4444","#fde047","#7f1d1d","#1c0402","pulse",  "Cuervo mítico · Alas de fuego oscuro"],
+  ["macabre",        "Macabre",              "A",  "web",        "#64748b","#cbd5e1","#1e293b","#080a0f","flicker","Araña oscura · Telaraña macabra"],
+  ["kowareta",       "Kowareta",             "A",  "petal",      "#f472b6","#fce7f3","#9d174d","#1d0411","pulse",  "Corazón roto · Pétalos sombríos"],
+  ["fragile",        "Fragile",              "A",  "crystal",    "#f9a8d4","#fdf2f8","#be185d","#1c0512","pulse",  "Cristal frágil · Grietas luminosas"],
+  ["requiem",        "Requiem",              "A",  "gothic",     "#e11d48","#fecdd3","#1e1b4b","#0b020c","flicker","Canto fúnebre · Cruces y agujas"],
+  ["killbot",        "Killbot",              "A",  "cybersigil", "#ff2a3f","#fde047","#111827","#08090d","flicker","Virus letal · Error y glitch rojo"],
+  ["black-blizzard", "Black Blizzard",       "A",  "hex",        "#e2e8f0","#ffffff","#475569","#07090d","flicker","Ventisca negra · Nodos de hielo"],
+  ["nhelv",          "Nhelv",                "A",  "cybersigil", "#f8fafc","#e2e8f0","#64748b","#090b10","pulse",  "Geometría oscura · Sigilos precisos"],
+  ["thinking-space", "Thinking Space",       "A",  "eye",        "#22d3ee","#ecfeff","#155e75","#04141c","pulse",  "Espacio mental · Ojos eléctricos"],
+  ["cold-sweat",     "Cold Sweat",           "A",  "bolt",       "#38bdf8","#e0f2fe","#0284c7","#031526","flicker","Sudor frío · Descargas árticas"],
+  ["crimson-planet", "Crimson Planet",       "A",  "eclipse",    "#ef4444","#fecaca","#991b1b","#1d0303","pulse",  "Planeta rojo · Anillos sangrientos"],
+
+  // === B · Y2K / CYBERSIGIL / CROMO (#61 - #80) ===
+  ["y2k-chrome",     "Y2K Chrome",           "B",  "stars",      "#cbd5e1","#ffffff","#64748b","#0c111d","pulse",  "Estética 2000s · Estrellas cromadas"],
+  ["cyber-spider",   "Cyber Spider",         "B",  "web",        "#ef4444","#f8fafc","#1e293b","#0b0c12","pulse",  "Araña tribal · Tinta roja y negra"],
+  ["angel-inversion","Angel Inversion",      "B",  "angel",      "#a5f3fc","#ffffff","#64748b","#07121a","pulse",  "Ángel digital · Alas invertidas"],
+  ["glare-ps1",      "Glare PS1",            "B",  "hex",        "#38bdf8","#f0f9ff","#1d4ed8","#060c21","pulse",  "Retro PS1 · Marco metálico azul"],
+  ["tribal-thorn",   "Tribal Thorn",         "B",  "thorn",      "#f8fafc","#ffffff","#475569","#080a0f","pulse",  "Tribal Y2K · Púas plateadas"],
+  ["bleeding-heart", "Bleeding Heart",       "B",  "petal",      "#ff2a5f","#ffe4e6","#9f1239","#1a030a","pulse",  "Corazón alado · Pétalos carmesí"],
+  ["neon-fang",      "Neon Fang",            "B",  "fang",       "#a855f7","#f5d0fe","#6b21a8","#140324","flicker","Colmillos neón · Estética urbana"],
+  ["star-sigil",     "Star Sigil",           "B",  "cybersigil", "#f43f5e","#ffffff","#1e293b","#09080f","pulse",  "Sigilo rojo · Estrellas cortantes"],
+  ["skyline-drift",  "Skyline Drift",        "B",  "bolt",       "#2563eb","#93c5fd","#1e3a8a","#040a1f","pulse",  "Noche JDM · Rayos azul cobalto"],
+  ["void-crown",     "Void Crown",           "B",  "crown",      "#e2e8f0","#ffffff","#475569","#090c12","pulse",  "Corona del vacío · Metal oscuro"],
+  ["sonic-wave",     "Sonic Wave",           "B",  "wave",       "#3b82f6","#bae6fd","#1d4ed8","#051029","pulse",  "Clásico wave · Ondas azules"],
+  ["aerial-gleam",   "Aerial Gleam",         "B",  "crystal",    "#34d399","#d1fae5","#0284c7","#041c1d","pulse",  "Destello aéreo · Cristales esmeralda"],
+  ["solar-flare",    "Solar Flare",          "B",  "crown",      "#facc15","#fef9c3","#ea580c","#260d02","flicker","Llamarada solar · Destello dorado"],
+  ["arctic-lights",  "Arctic Lights",        "B",  "crystal",    "#67e8f9","#ecfeff","#0e7490","#041821","pulse",  "Auroras polares · Diamantes helados"],
+  ["the-golden",     "The Golden",           "B",  "blades",     "#eab308","#fef08a","#713f12","#171002","pulse",  "Selva dorada · Cuchillas de oro"],
+  ["verdant",        "Verdant Landscape",    "B",  "petal",      "#22c55e","#bbf7d0","#15803d","#041f0e","pulse",  "Paisaje verde · Pétalos esmeralda"],
+  ["promethean",     "Promethean",           "B",  "horns",      "#fb923c","#ffedd5","#9a3412","#1f0a02","pulse",  "Fuego antiguo · Cuernos bronce"],
+  ["cognition",      "Cognition",            "B",  "hex",        "#818cf8","#e0e7ff","#4338ca","#0c0a26","pulse",  "Cognición · Red geométrica"],
+  ["ragnarok",       "Ragnarok",             "B",  "eldritch",   "#f97316","#fef08a","#7c2d12","#1e0902","flicker","Fin del mundo · Cuernos nórdicos"],
+  ["trueffet",       "Trueffet",             "B",  "eclipse",    "#c084fc","#f5d0fe","#6b21a8","#160424","pulse",  "Ecos púrpuras · Doble arco"],
+
+  // === C · CLÁSICOS / LEGENDARIOS (#81 - #100) ===
+  ["natural-dis",    "Natural Disaster",     "C",  "wave",       "#22d3ee","#ecfeff","#0e7490","#041c24","pulse",  "Tormenta natural · Olas turbulentas"],
+  ["poocubed",       "Poocubed",             "C",  "stars",      "#fbbf24","#fef3c7","#b45309","#1f1103","hue",    "Colorido clásico · Estrellas pop"],
+  ["hard-machine",   "Hard Machine",         "C",  "hex",        "#60a5fa","#dbeafe","#1e40af","#050d24","pulse",  "Máquina pura · Chasis metálico"],
+  ["saul-goodman",   "Saul Goodman",         "C",  "crown",      "#eab308","#fef9c3","#a16207","#1e1603","pulse",  "Legendario · Brillo dorado"],
+  ["codependence",   "Codependence",         "C",  "angel",      "#ec4899","#fce7f3","#06b6d4","#17041c","pulse",  "Dúo simétrico · Alas gemelas"],
+  ["mayhem",         "Mayhem",               "C",  "bolt",       "#f43f5e","#ffe4e6","#9f1239","#1f030b","flicker","Caos eléctrico · Rayos carmesí"],
+  ["minusdry",       "Minusdry",             "C",  "cybersigil", "#94a3b8","#f1f5f9","#334155","#0a0d14","pulse",  "Seco y afilado · Trazos limpios"],
+  ["sary-never",     "Sary Never Clear",     "C",  "thorn",      "#f87171","#fee2e2","#7f1d1d","#190404","pulse",  "Mito comunitario · Púas rojas"],
+  ["erebus",         "Erebus",               "C",  "blades",     "#10b981","#a7f3d0","#047857","#031c13","pulse",  "Oscuridad verde · Cuchillas neon"],
+  ["digital-desc",   "Digital Descent",      "C",  "hex",        "#06b6d4","#cffafe","#1d4ed8","#041326","pulse",  "Descenso digital · Circuitos cian"],
+  ["cataclysm",      "Cataclysm",            "C",  "horns",      "#ef4444","#fecaca","#7f1d1d","#190303","pulse",  "Primer extremo · Cuernos clásicos"],
+  ["aftermath",      "Aftermath",            "C",  "fang",       "#dc2626","#fca5a5","#450a0a","#170202","pulse",  "Secuela roja · Borde dentado"],
+  ["nine-circles",   "Nine Circles",         "C",  "bolt",       "#f97316","#ffedd5","#9a3412","#1f0902","flicker","Icono wave · Rayos naranjas"],
+  ["magma-bound",    "Magma Bound",          "C",  "horns",      "#fb923c","#fef08a","#c2410c","#240a02","pulse",  "Lava viva · Crestas volcánicas"],
+  ["acu",            "Acu",                  "C",  "stars",      "#f472b6","#fce7f3","#38bdf8","#14051c","hue",    "Primer extreme · Estrellas neón"],
+  ["cybernetic",     "Cybernetic Crescent",  "C",  "eclipse",    "#22d3ee","#e0f2fe","#0284c7","#031626","pulse",  "Luna cyber · Crecientes gemelos"],
+  ["subsonic",       "Subsonic",             "C",  "wave",       "#60a5fa","#e0f2fe","#2563eb","#04102b","pulse",  "Velocidad pura · Ondas sónicas"],
+  ["blade-justice",  "Blade of Justice",     "C",  "blades",     "#38bdf8","#f0f9ff","#0369a1","#031629","pulse",  "Espada sagrada · Hojas azules"],
+  ["plasma-pulse",   "Plasma Pulse Finale",  "C",  "bolt",       "#e879f9","#fae8ff","#7e22ce","#19042e","flicker","Pulso plasma · Descarga violeta"],
+  ["athanatos",      "Athanatos",            "C",  "gothic",     "#dc2626","#fecaca","#475569","#120406","pulse",  "Inmortal gótico · Cruces oscuras"]
 ];
+
+var HAL_FRAMES_CATALOG = HAL_FRAMES_RAW.map((r, i) => ({
+  rank: i + 1,
+  id: r[0],
+  name: r[1],
+  tier: r[2],
+  arch: r[3],
+  core: r[4],
+  hi: r[5],
+  mid: r[6],
+  deep: r[7],
+  anim: r[8],
+  colorName: r[9]
+}));
+var HAL_FRAME_BY_ID = new Map(HAL_FRAMES_CATALOG.map(f => [f.id, f]));
 var HAL_VALID_FRAME_IDS = new Set(HAL_FRAMES_CATALOG.map(f => f.id));
+
+var _frameSortDesc = false; // false = #1 -> #100 (mejor a clásico), true = #100 -> #1
+var _frameVisibleLimit = 20;
 
 var playerFramesMap = {};
 try {
@@ -5834,232 +5978,217 @@ function getPlayerFrameEntry(name){
 }
 function getPlayerFrameAttr(name){
   const e = getPlayerFrameEntry(name);
-  return (e && e.id) ? `data-frame="${escapeHtml(e.id)}"` : "";
+  if (!e || !e.id) return "";
+  const f = HAL_FRAME_BY_ID.get(e.id);
+  if (!f) return "";
+  return `data-frame="${escapeHtml(f.id)}" data-frame-anim="${f.anim}" style="--f-core:${f.core};--f-hi:${f.hi};--f-mid:${f.mid};--f-deep:${f.deep};--f-glow:${f.core}b3"`;
 }
 function getPlayerCustomFrameImg(name){
   const e = getPlayerFrameEntry(name);
   return (e && e.customUrl) ? `<img class="fr-custom-overlay" src="${escapeHtml(e.customUrl)}" alt="" aria-hidden="true">` : "";
 }
 
-/* 10 unique SVG silhouettes for Ranking Rows / Previews */
-function getSculptedBannerPaths(id){
-  switch(id){
-    case "amatista":
-      // Crystal facets + curved lotus wings
+/* 20 Distinct SVG Wing/Border Archetypes (10 originals + 10 Gothic / Y2K / Eldritch) */
+function getSculptedBannerPaths(arch){
+  switch(arch){
+    case "eldritch":
+      // Inspired by image_27a9a4.png — branching dark/crimson demon horns + jagged claws
+      return `
+        <path d="M58 14 Q500 22 942 14 L980 90 L942 166 Q500 158 58 166 L20 90 Z" stroke="var(--f-mid)" stroke-width="4.2" opacity=".86"/>
+        <path d="M64 20 Q500 28 936 20 L970 90 L936 160 Q500 152 64 160 L30 90 Z" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M54 24 C16 4 0 18 10 52 C-4 66 2 84 14 90 C2 96 -4 114 10 128 C0 162 16 176 54 156" stroke="var(--f-core)" stroke-width="3.2" fill="none"/>
+        <path d="M946 24 C984 4 1000 18 990 52 C1004 66 998 84 986 90 C998 96 1004 114 990 128 C1000 162 984 176 946 156" stroke="var(--f-core)" stroke-width="3.2" fill="none"/>
+        <path d="M40 42 L8 22 M40 138 L8 158 M960 42 L992 22 M960 138 L992 158" stroke="var(--f-hi)" stroke-width="2"/>
+        <polygon points="24,74 34,90 24,106 14,90" fill="var(--f-hi)"/>
+        <polygon points="976,74 986,90 976,106 966,90" fill="var(--f-hi)"/>`;
+    case "gothic":
+      // Cathedral spires & sharp arched gothic brackets
+      return `
+        <path d="M66 10 L934 10 L978 90 L934 170 L66 170 L22 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M74 18 L926 18 L966 90 L926 162 L74 162 L34 90 Z" stroke="var(--f-hi)" stroke-width="1.4" opacity=".88"/>
+        <path d="M460 10 L488 -4 L500 12 L512 -4 L540 10" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <path d="M460 170 L488 184 L500 168 L512 184 L540 170" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <path d="M52 24 L4 90 L52 156 M26 52 L14 90 L26 128" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <path d="M948 24 L996 90 L948 156 M974 52 L986 90 L974 128" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <line x1="20" y1="68" x2="20" y2="112" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <line x1="980" y1="68" x2="980" y2="112" stroke="var(--f-hi)" stroke-width="2.2"/>`;
+    case "cybersigil":
+      // Y2K sharp tribal cybersigil spikes
+      return `
+        <path d="M72 14 L340 14 L360 6 L640 6 L660 14 L928 14 L972 90 L928 166 L660 166 L640 174 L360 174 L340 166 L72 166 L28 90 Z" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M60 30 L8 42 L34 78 L0 90 L34 102 L8 138 L60 150" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <path d="M940 30 L992 42 L966 78 L1000 90 L966 102 L992 138 L940 150" stroke="var(--f-hi)" stroke-width="2.4"/>
+        <path d="M220 14 L250 28 L280 14 M720 166 L750 152 L780 166" stroke="var(--f-hi)" stroke-width="2"/>`;
+    case "eye":
+      // Inspired by image_27aa43.jpg / image_27aa1f.jpg — spiked watching eye emblems
+      return `
+        <path d="M68 12 L932 12 L976 90 L932 168 L68 168 L24 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M12 90 Q32 66 52 90 Q32 114 12 90 Z" stroke="var(--f-hi)" stroke-width="2.2" fill="var(--f-deep)"/>
+        <circle cx="32" cy="90" r="6" fill="var(--f-hi)"/>
+        <path d="M948 90 Q968 66 988 90 Q968 114 948 90 Z" stroke="var(--f-hi)" stroke-width="2.2" fill="var(--f-deep)"/>
+        <circle cx="968" cy="90" r="6" fill="var(--f-hi)"/>
+        <path d="M32 64 L32 48 M32 116 L32 132 M968 64 L968 48 M968 116 L968 132" stroke="var(--f-core)" stroke-width="2.2"/>`;
+    case "web":
+      // Gothic spider-web corner arcs
+      return `
+        <path d="M60 12 L940 12 L980 90 L940 168 L60 168 L20 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M20 90 Q58 60 80 12 M20 90 Q58 120 80 168 M32 90 Q52 72 68 38 M32 90 Q52 108 68 142" stroke="var(--f-hi)" stroke-width="1.8" opacity=".82"/>
+        <path d="M980 90 Q942 60 920 12 M980 90 Q942 120 920 168 M968 90 Q948 72 932 38 M968 90 Q948 108 932 142" stroke="var(--f-hi)" stroke-width="1.8" opacity=".82"/>
+        <path d="M46 54 L6 90 L46 126 M954 54 L994 90 L954 126" stroke="var(--f-core)" stroke-width="2.8"/>`;
+    case "thorn":
+      // Barbed wire / thorn vine edges
+      return `
+        <path d="M60 14 L940 14 L980 90 L940 166 L60 166 L20 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M180 14 L196 2 L208 14 M360 14 L376 2 L388 14 M612 14 L624 2 L640 14 M792 14 L804 2 L820 14" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M180 166 L196 178 L208 166 M360 166 L376 178 L388 166 M612 166 L624 178 L640 166 M792 166 L804 178 L820 166" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M52 28 L4 90 L52 152 M948 28 L996 90 L948 152" stroke="var(--f-hi)" stroke-width="2.6"/>`;
+    case "stars":
+      // Y2K chrome 4-point star bursts
+      return `
+        <path d="M68 12 L932 12 L976 90 L932 168 L68 168 L24 90 Z" stroke="var(--f-core)" stroke-width="2.8"/>
+        <path d="M24 62 L30 82 L50 90 L30 98 L24 118 L18 98 L-2 90 L18 82 Z" fill="var(--f-hi)"/>
+        <path d="M976 62 L982 82 L1002 90 L982 98 L976 118 L970 98 L950 90 L970 82 Z" fill="var(--f-hi)"/>
+        <path d="M160 12 L166 24 L178 24 M840 168 L834 156 L822 156" stroke="var(--f-hi)" stroke-width="2"/>`;
+    case "fang":
+      // Jagged monster teeth / demon jaws
+      return `
+        <path d="M62 12 L938 12 L980 90 L938 168 L62 168 L20 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
+        <path d="M260 12 L274 26 L288 12 L302 24 L316 12 M684 12 L698 24 L712 12 L726 26 L740 12" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M260 168 L274 154 L288 168 L302 156 L316 168 M684 168 L698 156 L712 168 L726 154 L740 168" stroke="var(--f-hi)" stroke-width="2.2"/>
+        <path d="M54 24 L6 90 L54 156 M946 24 L994 90 L946 156" stroke="var(--f-hi)" stroke-width="3"/>`;
+    case "eclipse":
+      // Double crescent eclipse & orbital ring
+      return `
+        <path d="M74 14 Q500 2 926 14 C968 42 984 66 986 90 C984 114 968 138 926 166 Q500 178 74 166 C32 138 16 114 14 90 C16 66 32 42 74 14 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <circle cx="28" cy="90" r="14" stroke="var(--f-hi)" stroke-width="2.4" fill="var(--f-deep)"/>
+        <circle cx="33" cy="90" r="9" fill="var(--f-hi)" opacity=".9"/>
+        <circle cx="972" cy="90" r="14" stroke="var(--f-hi)" stroke-width="2.4" fill="var(--f-deep)"/>
+        <circle cx="967" cy="90" r="9" fill="var(--f-hi)" opacity=".9"/>`;
+    case "crystal":
       return `
         <path d="M66 10 Q500 2 934 10 L976 90 L934 170 Q500 178 66 170 L24 90 Z" stroke="var(--f-mid)" stroke-width="4" opacity=".82"/>
         <path d="M72 17 Q500 10 928 17 L966 90 L928 163 Q500 170 72 163 L34 90 Z" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M60 22 C18 46 6 70 2 90 C6 110 18 134 60 158" stroke="var(--f-core)" stroke-width="3.2"/>
-        <path d="M940 22 C982 46 994 70 998 90 C994 110 982 134 940 158" stroke="var(--f-core)" stroke-width="3.2"/>
-        <polygon points="22,68 42,90 22,112 6,90" fill="var(--f-hi)" opacity=".88"/>
-        <polygon points="978,68 994,90 978,112 958,90" fill="var(--f-hi)" opacity=".88"/>
-        <path d="M440 8 L500 0 L560 8" stroke="var(--f-hi)" stroke-width="2"/>
-        <path d="M440 172 L500 180 L560 172" stroke="var(--f-hi)" stroke-width="2"/>`;
-    case "cian":
-      // Sweeping tidal wave arcs + trident tips
+        <path d="M60 22 C18 46 6 70 2 90 C6 110 18 134 60 158 M940 22 C982 46 994 70 998 90 C994 110 982 134 940 158" stroke="var(--f-core)" stroke-width="3.2"/>
+        <polygon points="22,68 42,90 22,112 6,90" fill="var(--f-hi)" opacity=".9"/>
+        <polygon points="978,68 994,90 978,112 958,90" fill="var(--f-hi)" opacity=".9"/>`;
+    case "wave":
       return `
         <path d="M70 14 Q280 0 500 12 T930 14 C968 38 986 64 990 90 C986 116 968 142 930 166 Q720 180 500 168 T70 166 C32 142 14 116 10 90 C14 64 32 38 70 14 Z" stroke="var(--f-core)" stroke-width="3.2"/>
-        <path d="M76 22 Q500 12 924 22 C956 44 970 68 972 90 C970 112 956 136 924 158 Q500 168 76 158 C44 136 30 112 28 90 C30 68 44 44 76 22 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".88"/>
         <path d="M48 40 Q14 68 2 90 Q14 112 48 140 M36 90 L0 90" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M952 40 Q986 68 998 90 Q986 112 952 140 M964 90 L1000 90" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
-        <circle cx="24" cy="90" r="5" fill="var(--f-hi)"/>
-        <circle cx="976" cy="90" r="5" fill="var(--f-hi)"/>`;
-    case "oro":
-      // Ornate royal crown crest + curved solar wings
+        <path d="M952 40 Q986 68 998 90 Q986 112 952 140 M964 90 L1000 90" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>`;
+    case "crown":
       return `
-        <path d="M62 12 L938 12 L978 90 L938 168 L62 168 L22 90 Z" stroke="var(--f-mid)" stroke-width="4.5" opacity=".8"/>
-        <path d="M68 18 L932 18 L968 90 L932 162 L68 162 L32 90 Z" stroke="var(--f-core)" stroke-width="3"/>
+        <path d="M62 12 L938 12 L978 90 L938 168 L62 168 L22 90 Z" stroke="var(--f-core)" stroke-width="3"/>
         <path d="M420 12 L465 -2 L500 8 L535 -2 L580 12" stroke="var(--f-hi)" stroke-width="2.6" stroke-linejoin="round"/>
         <polygon points="500,-6 508,5 500,15 492,5" fill="var(--f-hi)"/>
-        <path d="M52 24 C24 50 10 66 2 90 C10 114 24 130 52 156" stroke="var(--f-hi)" stroke-width="2.8"/>
-        <path d="M40 50 L12 90 L40 130" stroke="var(--f-core)" stroke-width="2.5"/>
-        <path d="M948 24 C976 50 990 66 998 90 C990 114 976 130 948 156" stroke="var(--f-hi)" stroke-width="2.8"/>
-        <path d="M960 50 L988 90 L960 130" stroke="var(--f-core)" stroke-width="2.5"/>
-        <polygon points="22,74 33,90 22,106 11,90" fill="var(--f-hi)"/>
-        <polygon points="978,74 989,90 978,106 967,90" fill="var(--f-hi)"/>`;
-    case "esmeralda":
-      // Sharp angled venom/katana blades
+        <path d="M52 24 C24 50 10 66 2 90 C10 114 24 130 52 156 M948 24 C976 50 990 66 998 90 C990 114 976 130 948 156" stroke="var(--f-hi)" stroke-width="2.8"/>`;
+    case "blades":
       return `
         <path d="M58 12 L942 12 L982 90 L942 168 L58 168 L18 90 Z" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M88 22 L912 22 L958 90 L912 158 L88 158 L42 90 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".82"/>
-        <path d="M62 12 L8 30 L32 76 L0 90 L32 104 L8 150 L62 168" stroke="var(--f-core)" stroke-width="3" stroke-linejoin="miter"/>
-        <path d="M938 12 L992 30 L968 76 L1000 90 L968 104 L992 150 L938 168" stroke="var(--f-core)" stroke-width="3" stroke-linejoin="miter"/>
-        <path d="M220 12 L245 26 M780 12 L755 26 M220 168 L245 154 M780 168 L755 154" stroke="var(--f-hi)" stroke-width="2.4"/>`;
-    case "obsidian":
-      // Futuristic split cyber-hex brackets + corner nodes
+        <path d="M62 12 L8 30 L32 76 L0 90 L32 104 L8 150 L62 168 M938 12 L992 30 L968 76 L1000 90 L968 104 L992 150 L938 168" stroke="var(--f-hi)" stroke-width="2.8"/>`;
+    case "hex":
       return `
         <path d="M95 10 L360 10 L380 18 L620 18 L640 10 L905 10" stroke="var(--f-core)" stroke-width="3"/>
         <path d="M95 170 L360 170 L380 162 L620 162 L640 170 L905 170" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M72 18 L24 62 L24 118 L72 162" stroke="var(--f-hi)" stroke-width="2.8"/>
-        <path d="M928 18 L976 62 L976 118 L928 162" stroke="var(--f-hi)" stroke-width="2.8"/>
-        <path d="M40 50 L6 90 L40 130" stroke="var(--f-mid)" stroke-width="3"/>
-        <path d="M960 50 L994 90 L960 130" stroke="var(--f-mid)" stroke-width="3"/>
+        <path d="M72 18 L24 62 L24 118 L72 162 M928 18 L976 62 L976 118 L928 162" stroke="var(--f-hi)" stroke-width="2.8"/>
         <rect x="18" y="84" width="12" height="12" transform="rotate(45 24 90)" fill="var(--f-hi)"/>
         <rect x="970" y="84" width="12" height="12" transform="rotate(45 976 90)" fill="var(--f-hi)"/>`;
-    case "fuego":
-      // Curved demon horns & flame crests
+    case "horns":
       return `
         <path d="M64 14 Q500 22 936 14 L978 90 L936 166 Q500 158 64 166 L22 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
-        <path d="M58 20 C22 6 6 22 14 54 C2 70 0 90 12 108 C4 140 20 170 58 160" stroke="var(--f-hi)" stroke-width="2.8" fill="none"/>
-        <path d="M942 20 C978 6 994 22 986 54 C998 70 1000 90 988 108 C996 140 980 170 942 160" stroke="var(--f-hi)" stroke-width="2.8" fill="none"/>
-        <path d="M42 54 L6 90 L42 126" stroke="var(--f-mid)" stroke-width="3"/>
-        <path d="M958 54 L994 90 L958 126" stroke="var(--f-mid)" stroke-width="3"/>
-        <polygon points="26,76 37,90 26,104 15,90" fill="var(--f-hi)"/>
-        <polygon points="974,76 985,90 974,104 963,90" fill="var(--f-hi)"/>`;
-    case "rosa":
-      // Layered curved sakura cyber-petals
+        <path d="M58 20 C22 6 6 22 14 54 C2 70 0 90 12 108 C4 140 20 170 58 160 M942 20 C978 6 994 22 986 54 C998 70 1000 90 988 108 C996 140 980 170 942 160" stroke="var(--f-hi)" stroke-width="2.8" fill="none"/>`;
+    case "petal":
       return `
         <path d="M74 14 Q500 4 926 14 Q972 52 978 90 Q972 128 926 166 Q500 176 74 166 Q28 128 22 90 Q28 52 74 14 Z" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M58 26 Q18 32 8 68 Q22 76 10 90 Q22 104 8 112 Q18 148 58 154" stroke="var(--f-hi)" stroke-width="2.4" fill="none"/>
-        <path d="M942 26 Q982 32 992 68 Q978 76 990 90 Q978 104 992 112 Q982 148 942 154" stroke="var(--f-hi)" stroke-width="2.4" fill="none"/>
-        <circle cx="14" cy="90" r="4.5" fill="var(--f-hi)"/>
-        <circle cx="986" cy="90" r="4.5" fill="var(--f-hi)"/>
-        <path d="M460 8 Q500 0 540 8 M460 172 Q500 180 540 172" stroke="var(--f-hi)" stroke-width="2"/>`;
-    case "cobalt":
-      // Jagged electric lightning wings
+        <path d="M58 26 Q18 32 8 68 Q22 76 10 90 Q22 104 8 112 Q18 148 58 154 M942 26 Q982 32 992 68 Q978 76 990 90 Q978 104 992 112 Q982 148 942 154" stroke="var(--f-hi)" stroke-width="2.4" fill="none"/>`;
+    case "bolt":
       return `
         <path d="M62 12 L938 12 L978 90 L938 168 L62 168 L22 90 Z" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M56 26 L18 48 L36 68 L2 90 L36 112 L18 132 L56 154" stroke="var(--f-hi)" stroke-width="2.8" stroke-linejoin="miter"/>
-        <path d="M944 26 L982 48 L964 68 L998 90 L964 112 L982 132 L944 154" stroke="var(--f-hi)" stroke-width="2.8" stroke-linejoin="miter"/>
-        <path d="M290 12 L310 2 L322 14 L344 4" stroke="var(--f-hi)" stroke-width="2"/>
-        <path d="M710 168 L690 178 L678 166 L656 176" stroke="var(--f-hi)" stroke-width="2"/>`;
-    case "prisma":
-      // Dual angelic/prism wings with star cores
+        <path d="M56 26 L18 48 L36 68 L2 90 L36 112 L18 132 L56 154 M944 26 L982 48 L964 68 L998 90 L964 112 L982 132 L944 154" stroke="var(--f-hi)" stroke-width="2.8"/>`;
+    case "angel":
       return `
         <path d="M58 10 L942 10 L984 90 L942 170 L58 170 L16 90 Z" stroke="var(--f-mid)" stroke-width="4.2" opacity=".82"/>
-        <path d="M66 18 L934 18 L970 90 L934 162 L66 162 L30 90 Z" stroke="var(--f-hi)" stroke-width="2.2"/>
-        <path d="M54 18 Q18 30 2 52 Q26 62 0 90 Q26 118 2 128 Q18 150 54 162" stroke="var(--f-core)" stroke-width="3"/>
-        <path d="M946 18 Q982 30 998 52 Q974 62 1000 90 Q974 118 998 128 Q982 150 946 162" stroke="var(--f-core)" stroke-width="3"/>
-        <polygon points="24,72 36,90 24,108 12,90" fill="var(--f-hi)"/>
-        <polygon points="976,72 988,90 976,108 964,90" fill="var(--f-hi)"/>`;
+        <path d="M54 18 Q18 30 2 52 Q26 62 0 90 Q26 118 2 128 Q18 150 54 162 M946 18 Q982 30 998 52 Q974 62 1000 90 Q974 118 998 128 Q982 150 946 162" stroke="var(--f-hi)" stroke-width="2.8"/>`;
     case "carmesi":
     default:
-      // Exact original Carmesi Demon chevron wings + diamonds
       return `
         <path d="M56 8 L944 8 L982 90 L944 172 L56 172 L18 90 Z" stroke="var(--f-mid)" stroke-width="4.5" opacity=".78"/>
         <path d="M62 15 L938 15 L972 90 L938 165 L62 165 L28 90 Z" stroke="var(--f-core)" stroke-width="3.2"/>
         <path d="M68 23 L932 23 L960 90 L932 157 L68 157 L40 90 Z" stroke="var(--f-hi)" stroke-width="1.5" opacity=".88"/>
-        <path d="M52 24 L4 90 L52 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
-        <path d="M44 48 L15 90 L44 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
+        <path d="M52 24 L4 90 L52 156 M44 48 L15 90 L44 132" stroke="var(--f-core)" stroke-width="3.2"/>
         <polygon points="28,76 38,90 28,104 18,90" fill="var(--f-hi)" opacity=".92"/>
-        <path d="M948 24 L996 90 L948 156" stroke="var(--f-core)" stroke-width="3.5" stroke-linejoin="miter"/>
-        <path d="M956 48 L985 90 L956 132" stroke="var(--f-hi)" stroke-width="1.8" opacity=".85"/>
-        <polygon points="972,76 982,90 972,104 962,90" fill="var(--f-hi)" opacity=".92"/>
-        <path d="M135 8 L155 2 L245 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M865 8 L845 2 L755 2" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M135 172 L155 178 L245 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>
-        <path d="M865 172 L845 178 L755 178" stroke="var(--f-hi)" stroke-width="1.6" opacity=".65"/>`;
+        <path d="M948 24 L996 90 L948 156 M956 48 L985 90 L956 132" stroke="var(--f-core)" stroke-width="3.2"/>
+        <polygon points="972,76 982,90 972,104 962,90" fill="var(--f-hi)" opacity=".92"/>`;
   }
 }
 
-/* 10 unique circular avatar-ring SVGs (spikes, curves, crowns, diamonds) matching each frame! */
-function getSculptedAvatarSvg(id){
+/* 20 Distinct Round Avatar Ring SVGs matching each archetype */
+function getSculptedAvatarSvg(arch){
   let paths = "";
-  switch(id){
-    case "amatista":
-      // Crystal facet spikes on 4 axes + inner circle
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
-        <polygon points="80,2 88,20 80,26 72,20" fill="var(--f-hi)"/>
-        <polygon points="80,158 88,140 80,134 72,140" fill="var(--f-hi)"/>
-        <polygon points="2,80 20,72 26,80 20,88" fill="var(--f-hi)"/>
-        <polygon points="158,80 140,72 134,80 140,88" fill="var(--f-hi)"/>
-        <path d="M36 28 Q80 10 124 28 M36 132 Q80 150 124 132" stroke="var(--f-hi)" stroke-width="2"/>`;
+  switch(arch){
+    case "eldritch":
+      paths = `<circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.8"/><path d="M36 30 C8 14 2 2 18 0 C22 18 32 26 48 22 M124 30 C152 14 158 2 142 0 C138 18 128 26 112 22 M20 62 L2 80 L20 98 M140 62 L158 80 L140 98" stroke="var(--f-hi)" stroke-width="2.5" stroke-linecap="round"/><polygon points="80,156 87,138 80,143 73,138" fill="var(--f-hi)"/>`;
       break;
-    case "cian":
-      // Tidal wave curves + trident tips
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-mid)" stroke-width="2.5"/>
-        <path d="M18 68 Q4 80 18 92 M142 68 Q156 80 142 92" stroke="var(--f-hi)" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M22 46 Q46 14 80 14 Q114 14 138 46" stroke="var(--f-core)" stroke-width="2.8" stroke-linecap="round"/>
-        <path d="M22 114 Q46 146 80 146 Q114 146 138 114" stroke="var(--f-core)" stroke-width="2.8" stroke-linecap="round"/>
-        <circle cx="80" cy="14" r="4" fill="var(--f-hi)"/><circle cx="80" cy="146" r="4" fill="var(--f-hi)"/>`;
+    case "gothic":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/><path d="M62 20 L80 0 L98 20 M62 140 L80 160 L98 140 M20 62 L0 80 L20 98 M140 62 L160 80 L140 98" stroke="var(--f-hi)" stroke-width="2.4"/><line x1="80" y1="6" x2="80" y2="24" stroke="var(--f-hi)" stroke-width="2"/>`;
       break;
-    case "oro":
-      // Royal top crown + 4 solar cardinal spikes
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
-        <path d="M56 20 L65 4 L80 14 L95 4 L104 20" stroke="var(--f-hi)" stroke-width="2.6" stroke-linejoin="round"/>
-        <polygon points="80,0 85,9 80,17 75,9" fill="var(--f-hi)"/>
-        <path d="M16 58 L2 80 L16 102 M144 58 L158 80 L144 102" stroke="var(--f-hi)" stroke-width="2.6"/>
-        <path d="M62 142 L80 156 L98 142" stroke="var(--f-core)" stroke-width="2.4"/>`;
+    case "cybersigil":
+      paths = `<circle cx="80" cy="80" r="60" stroke="var(--f-core)" stroke-width="2.4" stroke-dasharray="18 6"/><path d="M18 46 L2 52 L16 74 L0 80 L16 86 L2 108 L18 114 M142 46 L158 52 L144 74 L160 80 L144 86 L158 108 L142 114" stroke="var(--f-hi)" stroke-width="2.3"/>`;
       break;
-    case "esmeralda":
-      // Sharp angled venom/katana fangs
-      paths = `
-        <circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.6"/>
-        <path d="M24 36 L6 52 L18 76 L2 80 L18 84 L6 108 L24 124" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
-        <path d="M136 36 L154 52 L142 76 L158 80 L142 84 L154 108 L136 124" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
-        <polygon points="80,4 85,18 75,18" fill="var(--f-hi)"/>
-        <polygon points="80,156 85,142 75,142" fill="var(--f-hi)"/>`;
+    case "eye":
+      paths = `<circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.6"/><path d="M62 18 Q80 4 98 18 Q80 32 62 18 Z" fill="var(--f-deep)" stroke="var(--f-hi)" stroke-width="2"/><circle cx="80" cy="18" r="3.5" fill="var(--f-hi)"/><path d="M62 142 Q80 128 98 142 Q80 156 62 142 Z" fill="var(--f-deep)" stroke="var(--f-hi)" stroke-width="2"/><circle cx="80" cy="142" r="3.5" fill="var(--f-hi)"/>`;
       break;
-    case "obsidian":
-      // Segmented cyber-hex ring + diamond nodes
-      paths = `
-        <polygon points="80,10 138,44 138,116 80,150 22,116 22,44" stroke="var(--f-core)" stroke-width="2.8" fill="none"/>
-        <polygon points="80,18 130,48 130,112 80,142 30,112 30,48" stroke="var(--f-hi)" stroke-width="1.3" opacity=".8" fill="none"/>
-        <rect x="74" y="4" width="12" height="12" transform="rotate(45 80 10)" fill="var(--f-hi)"/>
-        <rect x="74" y="144" width="12" height="12" transform="rotate(45 80 150)" fill="var(--f-hi)"/>
-        <rect x="16" y="74" width="10" height="10" transform="rotate(45 21 79)" fill="var(--f-core)"/>
-        <rect x="134" y="74" width="10" height="10" transform="rotate(45 139 79)" fill="var(--f-core)"/>`;
+    case "web":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/><path d="M22 44 Q4 80 22 116 M138 44 Q156 80 138 116 M44 22 Q80 4 116 22 M44 138 Q80 156 116 138" stroke="var(--f-hi)" stroke-width="1.8"/><polygon points="80,4 86,16 74,16" fill="var(--f-hi)"/>`;
       break;
-    case "fuego":
-      // Curved twin demon horns + flame tip
-      paths = `
-        <circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.8"/>
-        <path d="M40 32 C18 18 16 2 30 6 C26 18 32 26 48 24" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M120 32 C142 18 144 2 130 6 C134 18 128 26 112 24" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>
-        <path d="M18 66 L4 80 L18 94 M142 66 L156 80 L142 94" stroke="var(--f-mid)" stroke-width="2.6"/>
-        <polygon points="80,156 88,139 80,144 72,139" fill="var(--f-hi)"/>`;
+    case "thorn":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/><path d="M80 2 L84 18 L76 18 Z M80 158 L84 142 L76 142 Z M2 80 L18 76 L18 84 Z M158 80 L142 76 L142 84 Z M26 26 L38 32 L32 38 Z M134 26 L122 32 L128 38 Z M26 134 L38 128 L32 122 Z M134 134 L122 128 L128 122 Z" fill="var(--f-hi)"/>`;
       break;
-    case "rosa":
-      // Curved sakura petal wings + pearl dots
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
-        <path d="M24 52 Q2 66 12 80 Q2 94 24 108" stroke="var(--f-hi)" stroke-width="2.6"/>
-        <path d="M136 52 Q158 66 148 80 Q158 94 136 108" stroke="var(--f-hi)" stroke-width="2.6"/>
-        <path d="M52 22 Q80 2 108 22 M52 138 Q80 158 108 138" stroke="var(--f-hi)" stroke-width="2.2"/>
-        <circle cx="80" cy="10" r="4" fill="var(--f-hi)"/><circle cx="80" cy="150" r="4" fill="var(--f-hi)"/>`;
+    case "stars":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.5"/><path d="M80 0 L84 14 L98 18 L84 22 L80 36 L76 22 L62 18 L76 14 Z M80 124 L84 138 L98 142 L84 146 L80 160 L76 146 L62 142 L76 138 Z" fill="var(--f-hi)"/>`;
       break;
-    case "cobalt":
-      // Electric lightning spikes around circle
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/>
-        <path d="M20 56 L6 66 L18 76 L2 80 L18 84 L6 94 L20 104" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
-        <path d="M140 56 L154 66 L142 76 L158 80 L142 84 L154 94 L140 104" stroke="var(--f-hi)" stroke-width="2.4" stroke-linejoin="miter"/>
-        <path d="M72 18 L80 2 L84 14 L92 6" stroke="var(--f-hi)" stroke-width="2.2"/>
-        <path d="M88 142 L80 158 L76 146 L68 154" stroke="var(--f-hi)" stroke-width="2.2"/>`;
+    case "fang":
+      paths = `<circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.8"/><path d="M48 22 L56 8 L64 20 L80 4 L96 20 L104 8 L112 22 M48 138 L56 152 L64 140 L80 156 L96 140 L104 152 L112 138" stroke="var(--f-hi)" stroke-width="2.2"/>`;
       break;
-    case "prisma":
-      // Dual angelic/prism star-wings
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
-        <path d="M26 38 Q4 52 2 80 Q4 108 26 122 M134 38 Q156 52 158 80 Q156 108 134 122" stroke="var(--f-hi)" stroke-width="2.5"/>
-        <polygon points="80,2 86,18 80,24 74,18" fill="var(--f-hi)"/>
-        <polygon points="80,158 86,142 80,136 74,142" fill="var(--f-hi)"/>
-        <polygon points="2,80 18,74 24,80 18,86" fill="var(--f-core)"/>
-        <polygon points="158,80 142,74 136,80 142,86" fill="var(--f-core)"/>`;
+    case "eclipse":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/><circle cx="18" cy="80" r="9" stroke="var(--f-hi)" stroke-width="2" fill="var(--f-deep)"/><circle cx="142" cy="80" r="9" stroke="var(--f-hi)" stroke-width="2" fill="var(--f-deep)"/>`;
+      break;
+    case "crystal":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/><polygon points="80,2 88,20 80,26 72,20" fill="var(--f-hi)"/><polygon points="80,158 88,140 80,134 72,140" fill="var(--f-hi)"/><polygon points="2,80 20,72 26,80 20,88" fill="var(--f-hi)"/><polygon points="158,80 140,72 134,80 140,88" fill="var(--f-hi)"/>`;
+      break;
+    case "wave":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-mid)" stroke-width="2.5"/><path d="M18 68 Q4 80 18 92 M142 68 Q156 80 142 92 M22 46 Q46 14 80 14 Q114 14 138 46 M22 114 Q46 146 80 146 Q114 146 138 114" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>`;
+      break;
+    case "crown":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/><path d="M56 20 L65 4 L80 14 L95 4 L104 20" stroke="var(--f-hi)" stroke-width="2.6"/><polygon points="80,0 85,9 80,17 75,9" fill="var(--f-hi)"/><path d="M16 58 L2 80 L16 102 M144 58 L158 80 L144 102" stroke="var(--f-hi)" stroke-width="2.6"/>`;
+      break;
+    case "blades":
+      paths = `<circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.6"/><path d="M24 36 L6 52 L18 76 L2 80 L18 84 L6 108 L24 124 M136 36 L154 52 L142 76 L158 80 L142 84 L154 108 L136 124" stroke="var(--f-hi)" stroke-width="2.4"/>`;
+      break;
+    case "hex":
+      paths = `<polygon points="80,10 138,44 138,116 80,150 22,116 22,44" stroke="var(--f-core)" stroke-width="2.8" fill="none"/><rect x="74" y="4" width="12" height="12" transform="rotate(45 80 10)" fill="var(--f-hi)"/><rect x="74" y="144" width="12" height="12" transform="rotate(45 80 150)" fill="var(--f-hi)"/>`;
+      break;
+    case "horns":
+      paths = `<circle cx="80" cy="80" r="61" stroke="var(--f-core)" stroke-width="2.8"/><path d="M40 32 C18 18 16 2 30 6 C26 18 32 26 48 24 M120 32 C142 18 144 2 130 6 C134 18 128 26 112 24" stroke="var(--f-hi)" stroke-width="2.6" stroke-linecap="round"/>`;
+      break;
+    case "petal":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/><path d="M24 52 Q2 66 12 80 Q2 94 24 108 M136 52 Q158 66 148 80 Q158 94 136 108" stroke="var(--f-hi)" stroke-width="2.6"/>`;
+      break;
+    case "bolt":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.6"/><path d="M20 56 L6 66 L18 76 L2 80 L18 84 L6 94 L20 104 M140 56 L154 66 L142 76 L158 80 L142 84 L154 94 L140 104" stroke="var(--f-hi)" stroke-width="2.4"/>`;
+      break;
+    case "angel":
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/><path d="M26 38 Q4 52 2 80 Q4 108 26 122 M134 38 Q156 52 158 80 Q156 108 134 122" stroke="var(--f-hi)" stroke-width="2.5"/>`;
       break;
     case "carmesi":
     default:
-      // Exact matching Carmesi Demon chevron spikes + diamonds on the circle!
-      paths = `
-        <circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/>
-        <circle cx="80" cy="80" r="56" stroke="var(--f-hi)" stroke-width="1.3" opacity=".82"/>
-        <path d="M24 44 L4 80 L24 116" stroke="var(--f-core)" stroke-width="3.2" stroke-linejoin="miter"/>
-        <path d="M18 58 L10 80 L18 102" stroke="var(--f-hi)" stroke-width="1.6"/>
-        <polygon points="16,71 23,80 16,89 9,80" fill="var(--f-hi)"/>
-        <path d="M136 44 L156 80 L136 116" stroke="var(--f-core)" stroke-width="3.2" stroke-linejoin="miter"/>
-        <path d="M142 58 L150 80 L142 102" stroke="var(--f-hi)" stroke-width="1.6"/>
-        <polygon points="144,71 151,80 144,89 137,80" fill="var(--f-hi)"/>
-        <polygon points="80,4 86,16 80,22 74,16" fill="var(--f-hi)"/>
-        <polygon points="80,156 86,144 80,138 74,144" fill="var(--f-hi)"/>`;
+      paths = `<circle cx="80" cy="80" r="62" stroke="var(--f-core)" stroke-width="2.8"/><circle cx="80" cy="80" r="56" stroke="var(--f-hi)" stroke-width="1.3" opacity=".82"/><path d="M24 44 L4 80 L24 116 M18 58 L10 80 L18 102" stroke="var(--f-core)" stroke-width="3"/><polygon points="16,71 23,80 16,89 9,80" fill="var(--f-hi)"/><path d="M136 44 L156 80 L136 116 M142 58 L150 80 L142 102" stroke="var(--f-core)" stroke-width="3"/><polygon points="144,71 151,80 144,89 137,80" fill="var(--f-hi)"/><polygon points="80,4 86,16 80,22 74,16" fill="var(--f-hi)"/><polygon points="80,156 86,144 80,138 74,144" fill="var(--f-hi)"/>`;
       break;
   }
   return `<div class="hf-avatar-spin" aria-hidden="true"></div><svg class="hf-avatar-svg" viewBox="0 0 160 160" fill="none" aria-hidden="true">${paths}</svg>`;
 }
 
-function buildSculptedFrameMarkup(id){
+function buildSculptedFrameMarkup(arch){
   const starSvg = `<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z"/></svg>`;
   return `
     <div class="hf-sheen-clip" aria-hidden="true"></div>
@@ -6067,7 +6196,7 @@ function buildSculptedFrameMarkup(id){
     <div class="hf-beam right" aria-hidden="true"></div>
     <div class="hf-frame-layer" aria-hidden="true">
       <svg class="hf-frame-svg" viewBox="0 0 1000 180" preserveAspectRatio="none" fill="none">
-        ${getSculptedBannerPaths(id)}
+        ${getSculptedBannerPaths(arch)}
       </svg>
     </div>
     <span class="hf-spark s1" aria-hidden="true">${starSvg}</span>
@@ -6080,7 +6209,8 @@ function buildSculptedFrameMarkup(id){
 function getPlayerAvatarFrameHtml(name){
   const e = getPlayerFrameEntry(name);
   if (!e || !e.id || e.customUrl) return "";
-  return getSculptedAvatarSvg(e.id);
+  const f = HAL_FRAME_BY_ID.get(e.id);
+  return f ? getSculptedAvatarSvg(f.arch) : "";
 }
 
 function applyPlayerFrameEl(el, name){
@@ -6088,9 +6218,17 @@ function applyPlayerFrameEl(el, name){
   const e = getPlayerFrameEntry(name);
   if (!e) return;
   if (e.id && !e.customUrl){
-    el.setAttribute("data-frame", e.id);
+    const f = HAL_FRAME_BY_ID.get(e.id);
+    if (!f) return;
+    el.setAttribute("data-frame", f.id);
+    el.setAttribute("data-frame-anim", f.anim);
+    el.style.setProperty("--f-core", f.core);
+    el.style.setProperty("--f-hi", f.hi);
+    el.style.setProperty("--f-mid", f.mid);
+    el.style.setProperty("--f-deep", f.deep);
+    el.style.setProperty("--f-glow", f.core + "b3");
     if (!el.querySelector(".hf-frame-layer")){
-      el.insertAdjacentHTML("afterbegin", buildSculptedFrameMarkup(e.id));
+      el.insertAdjacentHTML("afterbegin", buildSculptedFrameMarkup(f.arch));
     }
   }
   if (e.customUrl){
@@ -6106,8 +6244,12 @@ function applyPlayerFrameEl(el, name){
 function renderFramesAdminTab(){
   const sel = document.getElementById("framePlayerSelect");
   const sInp = document.getElementById("framePlayerSearch");
+  const cInp = document.getElementById("frameCatalogSearch");
+  const tSel = document.getElementById("frameTierFilter");
+  const sortBtn = document.getElementById("frameSortToggleBtn");
   const gal = document.getElementById("frameGallery");
   const act = document.getElementById("frameActiveList");
+
   const q = sInp ? String(sInp.value || "").trim().toLowerCase() : "";
   const allP = (typeof sortedPlayers === "function" ? sortedPlayers() : []).filter(p => !q || String(p.name||"").toLowerCase().includes(q));
 
@@ -6117,37 +6259,63 @@ function renderFramesAdminTab(){
     if (prev && allP.some(p => p.name === prev)) sel.value = prev;
   }
 
+  if (sortBtn){
+    sortBtn.textContent = _frameSortDesc ? "↑ Clásico a Mejor (#100→#1)" : "↓ Mejor a Clásico (#1→#100)";
+  }
+
   const chosenName = sel ? sel.value : "";
   const chosenEntry = chosenName ? getPlayerFrameEntry(chosenName) : null;
 
+  const cq = cInp ? String(cInp.value || "").trim().toLowerCase() : "";
+  const tierFilter = tSel ? tSel.value : "";
+
+  let filtered = HAL_FRAMES_CATALOG.filter(f => {
+    if (tierFilter && f.tier !== tierFilter) return false;
+    if (cq && !f.name.toLowerCase().includes(cq) && !f.colorName.toLowerCase().includes(cq) && !f.tier.toLowerCase().includes(cq)) return false;
+    return true;
+  });
+  if (_frameSortDesc) filtered = filtered.slice().reverse();
+
+  const shown = filtered.slice(0, _frameVisibleLimit);
   if (gal){
-    gal.innerHTML = HAL_FRAMES_CATALOG.map(f => {
+    const cardsHtml = shown.map(f => {
       const isSel = chosenEntry && chosenEntry.id === f.id && !chosenEntry.customUrl;
       return `
-        <button type="button" class="frame-preview-btn ${isSel ? "selected" : ""}" data-frame="${f.id}" data-pick-frame="${f.id}">
-          ${buildSculptedFrameMarkup(f.id)}
+        <button type="button" class="frame-preview-btn ${isSel ? "selected" : ""}" data-frame="${f.id}" data-frame-anim="${f.anim}" data-pick-frame="${f.id}" style="--f-core:${f.core};--f-hi:${f.hi};--f-mid:${f.mid};--f-deep:${f.deep};--f-glow:${f.core}b3">
+          ${buildSculptedFrameMarkup(f.arch)}
           <div class="frame-preview-left">
-            <div class="frame-preview-av-wrap">${getSculptedAvatarSvg(f.id)}★</div>
+            <div class="frame-preview-av-wrap">${getSculptedAvatarSvg(f.arch)}★</div>
             <div>
-              <div class="frame-preview-title">${escapeHtml(f.name)}</div>
-              <div class="frame-preview-sub">${escapeHtml(f.colorName)}</div>
+              <div class="frame-preview-title"><span class="frame-rank-num">#${f.rank}</span>${escapeHtml(f.name)}</div>
+              <div class="frame-preview-sub"><span class="frame-tier-pill">${f.tier}</span>${escapeHtml(f.colorName)}</div>
             </div>
           </div>
-          <span class="frame-preview-badge">${isSel ? "✓ ASIGNADO" : f.tag}</span>
+          <span class="frame-preview-badge">${isSel ? "✓ ASIGNADO" : f.tier}</span>
         </button>`;
-    }).join("");
+    }).join("") || `<div class="cleared-empty">No hay marcos que coincidan con la búsqueda.</div>`;
+
+    const moreHtml = filtered.length > shown.length
+      ? `<div class="frame-loadmore-wrap"><button type="button" class="sub-btn ok" id="frameLoadMoreBtn">Ver más (+${Math.min(20, filtered.length - shown.length)}) · ${shown.length}/${filtered.length}</button><button type="button" class="sub-btn" id="frameShowAllBtn">Ver todos (${filtered.length})</button></div>`
+      : (filtered.length ? `<div style="text-align:center;font-size:.75rem;color:#94a3b8;margin-top:-.3rem">Mostrando ${filtered.length} de ${HAL_FRAMES_CATALOG.length} marcos</div>` : "");
+
+    gal.innerHTML = cardsHtml + moreHtml;
+
     gal.querySelectorAll("[data-pick-frame]").forEach(b => {
       b.addEventListener("click", () => {
         const pn = sel ? sel.value : "";
         if (!pn) return setAdminMsg("adminPanelMsg", "Primero elige un jugador.", false);
-        const fObj = HAL_FRAMES_CATALOG.find(x => x.id === b.dataset.pickFrame);
+        const fObj = HAL_FRAME_BY_ID.get(b.dataset.pickFrame);
         playerFramesMap[normName(pn)] = { name: pn, id: b.dataset.pickFrame, customUrl: "" };
         savePlayerFrames();
         renderFramesAdminTab();
         if (typeof renderPlayers === "function") renderPlayers();
-        setAdminMsg("adminPanelMsg", `Marco "${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn}.`, true);
+        setAdminMsg("adminPanelMsg", `Marco "#${fObj ? fObj.rank : ""} ${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn}.`, true);
       });
     });
+    const lm = document.getElementById("frameLoadMoreBtn");
+    if (lm) lm.addEventListener("click", () => { _frameVisibleLimit += 20; renderFramesAdminTab(); });
+    const sa = document.getElementById("frameShowAllBtn");
+    if (sa) sa.addEventListener("click", () => { _frameVisibleLimit = filtered.length; renderFramesAdminTab(); });
   }
 
   if (act){
@@ -6155,7 +6323,8 @@ function renderFramesAdminTab(){
     act.innerHTML = keys.length
       ? keys.map(k => {
           const e = playerFramesMap[k];
-          const label = e.customUrl ? "Marco personalizado (imagen)" : ((HAL_FRAMES_CATALOG.find(x => x.id === e.id) || {}).name || e.id);
+          const fObj = e.id ? HAL_FRAME_BY_ID.get(e.id) : null;
+          const label = e.customUrl ? "Marco personalizado (imagen)" : (fObj ? `#${fObj.rank} ${fObj.name} (${fObj.tier})` : e.id);
           return `<div class="admin-list-row"><span><b>${escapeHtml(e.name || k)}</b> · ${escapeHtml(label)}</span><button type="button" class="admin-del-btn" data-rm-frame="${escapeHtml(k)}">Quitar</button></div>`;
         }).join("")
       : `<div class="cleared-empty">Aún no hay marcos asignados.</div>`;
@@ -6170,6 +6339,9 @@ function renderFramesAdminTab(){
 
 document.addEventListener("DOMContentLoaded", () => {
   const sInp = document.getElementById("framePlayerSearch");
+  const cInp = document.getElementById("frameCatalogSearch");
+  const tSel = document.getElementById("frameTierFilter");
+  const sortBtn = document.getElementById("frameSortToggleBtn");
   const sel = document.getElementById("framePlayerSelect");
   const rmBtn = document.getElementById("frameRemoveBtn");
   const upBtn = document.getElementById("frameCustomUploadBtn");
@@ -6179,6 +6351,9 @@ document.addEventListener("DOMContentLoaded", () => {
   const st = document.getElementById("frameCustomStatus");
 
   if (sInp) sInp.addEventListener("input", renderFramesAdminTab);
+  if (cInp) cInp.addEventListener("input", () => { _frameVisibleLimit = 20; renderFramesAdminTab(); });
+  if (tSel) tSel.addEventListener("change", () => { _frameVisibleLimit = 20; renderFramesAdminTab(); });
+  if (sortBtn) sortBtn.addEventListener("click", () => { _frameSortDesc = !_frameSortDesc; renderFramesAdminTab(); });
   if (sel) sel.addEventListener("change", renderFramesAdminTab);
   if (rmBtn) rmBtn.addEventListener("click", () => {
     const pn = sel ? sel.value : "";
