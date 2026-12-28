@@ -1276,6 +1276,25 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 .hal-copy-chip:hover{border-color:#7dd3fc;color:#fff;background:rgba(56,189,248,.22)}
 
+
+.rank-head-row{display:flex;align-items:flex-end;justify-content:space-between;gap:.8rem;flex-wrap:wrap;margin-bottom:.6rem}
+.rank-search-pill{
+  position:relative;display:inline-flex;align-items:center;
+}
+.rank-search-pill input{
+  width:210px;max-width:100%;padding:.44rem .82rem .44rem 1.95rem;border-radius:999px;
+  border:1px solid rgba(168,85,247,.42);background:rgba(15,23,42,.82);color:#fff;
+  font-family:inherit;font-size:.78rem;outline:none;transition:border-color .16s ease, box-shadow .16s ease;
+}
+.rank-search-pill input:focus{border-color:#fde047;box-shadow:0 0 14px rgba(168,85,247,.38)}
+.rank-search-pill .rsp-icon{position:absolute;left:.7rem;font-size:.76rem;opacity:.75;pointer-events:none}
+@media(max-width:640px){.rank-search-pill{width:100%}.rank-search-pill input{width:100%}}
+.manage-search-input{
+  width:100%;padding:.52rem .88rem;border-radius:10px;border:1px solid rgba(148,163,184,.28);
+  background:rgba(15,23,42,.82);color:#fff;font-family:inherit;font-size:.82rem;margin-bottom:.75rem;outline:none;
+}
+.manage-search-input:focus{border-color:#7dd3fc}
+
 </style>
 </head>
 <body>
@@ -1475,9 +1494,15 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
   <!-- ===== RANKING ===== -->
   <section id="sec-ranking" class="hidden">
-    <div class="section-head">
-      <h2>Ranking de Jugadores</h2>
-      <p>Podio de los mejores jugadores de la comunidad. Haz clic en cualquier jugador para ver su perfil.</p>
+    <div class="rank-head-row">
+      <div class="section-head" style="margin-bottom:0">
+        <h2>Ranking de Jugadores</h2>
+        <p>Podio de los mejores jugadores de la comunidad. Haz clic en cualquier jugador para ver su perfil.</p>
+      </div>
+      <div class="rank-search-pill">
+        <span class="rsp-icon">🔍</span>
+        <input type="text" id="rankingSearchInput" placeholder="Buscar jugador..." autocomplete="off">
+      </div>
     </div>
     <div id="playersContainer"></div>
   </section>
@@ -1909,6 +1934,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       </div>
 
       <div id="atab-manage" class="hidden">
+        <div class="sub-filter-bar" id="admManageFilterBar"></div>
+        <input type="text" class="manage-search-input" id="admManageSearch" placeholder="🔍 Buscar nivel, ID o jugador..." autocomplete="off">
         <div id="admManageList"></div>
       </div>
 
@@ -2834,6 +2861,25 @@ function renderPlayers(){
   box.innerHTML = "";
   const list = sortedPlayers();
   if (!list.length){ box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin jugadores</div><div class="card-meta">Agrega niveles o récords para ver el ranking.</div></div></div>`; return; }
+  const qInp = document.getElementById("rankingSearchInput");
+  const q = qInp ? String(qInp.value || "").trim().toLowerCase() : "";
+  if (q){
+    const matches = list.map((p, idx) => ({ p, idx })).filter(x => String(x.p.name || "").toLowerCase().includes(q));
+    if (!matches.length){
+      box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin coincidencias</div><div class="card-meta">No se encontró ningún jugador con "${escapeHtml(q)}".</div></div></div>`;
+      return;
+    }
+    const wrap = document.createElement("div"); wrap.className = "cards";
+    matches.forEach(({ p, idx }) => {
+      const card = document.createElement("div");
+      card.className = "card";
+      card.innerHTML = `<div class="rank-plain">#${idx + 1}</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="mission-mini-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></span></div><div class="card-meta"><span class="pts">${p.points.toLocaleString()} pts</span> · <span class="hr-label">Lista:</span> ${escapeHtml(p.hardest || "—")} · <span class="hr-label c">Challenge:</span> ${escapeHtml(p.hardestChallenge || "—")}</div></div>`;
+      card.addEventListener("click", () => { SFX.open(); renderPlayer(idx); });
+      wrap.appendChild(card);
+    });
+    box.appendChild(wrap);
+    return;
+  }
   const top3 = list.slice(0, 3);
   if (top3.length){
     const podium = document.createElement("div");
@@ -3091,8 +3137,13 @@ function populateAdminSelects(){
   }
   if (typeof renderRecItemInfo === "function") renderRecItemInfo();
 }
+var admManageSec = "all";
 function renderAdminManageList(){
   const box = document.getElementById("admManageList"); if (!box) return;
+  const fBar = document.getElementById("admManageFilterBar");
+  const sInp = document.getElementById("admManageSearch");
+  const q = sInp ? String(sInp.value || "").trim().toLowerCase() : "";
+
   const all = [
     ...levelsData.map(x => ({ ...x, listType:"levels" })),
     ...challengesData.map(x => ({ ...x, listType:"challenges" })),
@@ -3100,9 +3151,45 @@ function renderAdminManageList(){
     ...weeklyMissionsData.map(x => ({ ...x, listType:"weekly" })),
     ...monthlyMissionsData.map(x => ({ ...x, listType:"monthly" }))
   ];
-  const itemsHtml = all.map(item => `<div class="admin-list-row"><span><b>[${escapeHtml(item.listType)}]</b> ${escapeHtml(item.name)} · Récords: ${(item.records || []).length}</span><div class="admin-row-actions"><button class="admin-edit-btn" data-edit-type="${escapeHtml(item.listType)}" data-edit-name="${escapeHtml(item.name)}" type="button">Editar</button><button class="admin-del-btn" data-del-type="${escapeHtml(item.listType)}" data-del-name="${escapeHtml(item.name)}" type="button">Eliminar</button></div></div>`).join("") || `<div class="cleared-empty">No hay niveles aún.</div>`;
-  const playersHtml = playersData.map(p => `<div class="admin-list-row"><span>${p.flag || "🌐"} <b>${escapeHtml(p.name)}</b></span><div class="admin-row-actions"><button class="admin-edit-btn" data-edit-player="${escapeHtml(p.name)}" type="button">Editar</button><button class="admin-del-btn" data-del-player="${escapeHtml(p.name)}" type="button">Eliminar</button></div></div>`).join("") || `<div class="cleared-empty">No hay jugadores.</div>`;
-  box.innerHTML = `<h4 style="color:var(--orange);margin-bottom:.6rem">Niveles y Misiones</h4>${itemsHtml}<h4 style="color:var(--orange);margin:1.1rem 0 .6rem">Jugadores</h4>${playersHtml}`;
+
+  if (fBar){
+    const pills = [
+      { k:"all", l:"Todos" },
+      { k:"levels", l:`Lista (${levelsData.length})` },
+      { k:"challenges", l:`Challenge (${challengesData.length})` },
+      { k:"missions", l:`Misiones (${weeklyMissionsData.length + monthlyMissionsData.length})` },
+      { k:"impossible", l:`Impossible (${impossibleData.length})` },
+      { k:"famous", l:"★ Famous" },
+      { k:"players", l:`Jugadores (${playersData.length})` }
+    ];
+    fBar.innerHTML = pills.map(p => `<button type="button" class="sub-filter-btn ${admManageSec === p.k ? "active" : ""}" data-msf="${p.k}">${p.l}</button>`).join("");
+    fBar.querySelectorAll("[data-msf]").forEach(b => b.addEventListener("click", () => { admManageSec = b.dataset.msf; renderAdminManageList(); }));
+  }
+
+  const matchesQ = (item) => !q || String(item.name || "").toLowerCase().includes(q) || String(item.levelId || "").toLowerCase().includes(q);
+  const rowOf = (item) => `<div class="admin-list-row"><span><b>[${escapeHtml(item.listType)}]</b> ${escapeHtml(item.name)}${item.levelId ? ` · ID ${escapeHtml(item.levelId)}` : ""} · Récords: ${(item.records || []).length}</span><div class="admin-row-actions"><button class="admin-edit-btn" data-edit-type="${escapeHtml(item.listType)}" data-edit-name="${escapeHtml(item.name)}" type="button">Editar</button><button class="admin-del-btn" data-del-type="${escapeHtml(item.listType)}" data-del-name="${escapeHtml(item.name)}" type="button">Eliminar</button></div></div>`;
+  const secBlock = (title, arr) => {
+    const f = arr.filter(matchesQ);
+    if (!f.length && admManageSec === "all" && q) return "";
+    return `<h4 style="color:var(--orange);margin:.95rem 0 .5rem">${title} (${f.length})</h4>` + (f.map(rowOf).join("") || `<div class="cleared-empty">Sin elementos aquí.</div>`);
+  };
+
+  let html = "";
+  if (admManageSec === "all" || admManageSec === "levels") html += secBlock("Lista Principal", levelsData.map(x => ({ ...x, listType:"levels" })));
+  if (admManageSec === "all" || admManageSec === "challenges") html += secBlock("Challenges", challengesData.map(x => ({ ...x, listType:"challenges" })));
+  if (admManageSec === "all" || admManageSec === "missions") html += secBlock("Misiones (Semanales y Mensuales)", [...weeklyMissionsData.map(x => ({ ...x, listType:"weekly" })), ...monthlyMissionsData.map(x => ({ ...x, listType:"monthly" }))]);
+  if (admManageSec === "all" || admManageSec === "impossible") html += secBlock("Impossible List", impossibleData.map(x => ({ ...x, listType:"impossible" })));
+  if (admManageSec === "famous"){
+    const fam = challengesData.filter(x => String(x.diff || "").toLowerCase().includes("famous") || String(x.name || "").toLowerCase().includes("famous")).map(x => ({ ...x, listType:"challenges" }));
+    html += `<h4 style="color:#fde68a;margin:.95rem 0 .5rem">★ Famous Challenges (${fam.length})</h4>` + (fam.filter(matchesQ).map(rowOf).join("") || `<div class="cleared-empty">Aún no hay retos etiquetados como Famous aquí.</div>`);
+  }
+  if (admManageSec === "all" || admManageSec === "players"){
+    const pf = playersData.filter(p => !q || String(p.name || "").toLowerCase().includes(q));
+    if (pf.length || admManageSec === "players"){
+      html += `<h4 style="color:var(--orange);margin:1.05rem 0 .5rem">Jugadores (${pf.length})</h4>` + (pf.map(p => `<div class="admin-list-row"><span>${p.flag || "🌐"} <b>${escapeHtml(p.name)}</b></span><div class="admin-row-actions"><button class="admin-edit-btn" data-edit-player="${escapeHtml(p.name)}" type="button">Editar</button><button class="admin-del-btn" data-del-player="${escapeHtml(p.name)}" type="button">Eliminar</button></div></div>`).join("") || `<div class="cleared-empty">No hay jugadores.</div>`);
+    }
+  }
+  box.innerHTML = html || `<div class="cleared-empty">Sin resultados para "${escapeHtml(q)}".</div>`;
 
   box.querySelectorAll("[data-edit-type]").forEach(btn => btn.addEventListener("click", () => {
     const item = all.find(x => x.listType === btn.dataset.editType && x.name === btn.dataset.editName); if (!item) return;
@@ -3173,6 +3260,25 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
   const { url, key } = sbConfig();
   const list_type = document.getElementById("admType").value, name = document.getElementById("admName").value.trim();
   if (!name) return setAdminMsg("adminPanelMsg", "Escribe el nombre del nivel.", false);
+  const _newId = document.getElementById("admLevelId").value.trim();
+  const _allExisting = [
+    ...levelsData.map(x => ({ ...x, listType:"levels" })),
+    ...challengesData.map(x => ({ ...x, listType:"challenges" })),
+    ...impossibleData.map(x => ({ ...x, listType:"impossible" })),
+    ...weeklyMissionsData.map(x => ({ ...x, listType:"weekly" })),
+    ...monthlyMissionsData.map(x => ({ ...x, listType:"monthly" }))
+  ];
+  const _isSelf = (x) => editingItemState && x.listType === editingItemState.listType && normName(x.name) === normName(editingItemState.origName);
+  const _dupName = _allExisting.find(x => !_isSelf(x) && normName(x.name) === normName(name));
+  if (_dupName){
+    return setAdminMsg("adminPanelMsg", `Ya existe un nivel con el nombre "${_dupName.name}" en [${_dupName.listType}]. No se permiten duplicados.`, false);
+  }
+  if (_newId){
+    const _dupId = _allExisting.find(x => !_isSelf(x) && x.levelId && String(x.levelId).trim() === _newId);
+    if (_dupId){
+      return setAdminMsg("adminPanelMsg", `La ID "${_newId}" ya está registrada en "${_dupId.name}" [${_dupId.listType}]. No se permiten duplicados.`, false);
+    }
+  }
   const keptRecords = editingItemState ? editingItemState.records : [];
   const keptStart = (list_type === "weekly" || list_type === "monthly")
     ? (editingItemState && editingItemState.startDate ? editingItemState.startDate : new Date().toISOString())
@@ -5160,6 +5266,14 @@ async function publishAndRemoveRecordSub(subId){
     setAdminMsg("adminPanelMsg", err.message, false);
   }
 }
+
+
+document.addEventListener("DOMContentLoaded", () => {
+  const rs = document.getElementById("rankingSearchInput");
+  if (rs) rs.addEventListener("input", () => renderPlayers());
+  const ms = document.getElementById("admManageSearch");
+  if (ms) ms.addEventListener("input", () => renderAdminManageList());
+});
 
 /* ================= ARRANQUE ================= */
 renderLevels("");
