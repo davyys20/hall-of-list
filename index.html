@@ -1203,7 +1203,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.2);border-left:4px solid #38bdf8;
   border-radius:12px;padding:.82rem .95rem;margin-bottom:.6rem;display:flex;flex-direction:column;gap:.48rem;
 }
-.sub-card.st-approved{border-left-color:#10b981;opacity:.88}
+.sub-card.st-approved{border-left-color:#10b981;background:rgba(16,185,129,.08)}
+.sub-card.st-pending{border-left-color:#38bdf8;background:rgba(56,189,248,.07)}
 .sub-card.st-rejected{border-left-color:#ef4444;opacity:.75}
 .sub-top{display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap}
 .sub-title{font-size:.96rem;font-weight:900;color:#fff}
@@ -3138,6 +3139,7 @@ function renderAdminManageList(){
       if (!res.ok) await throwSbError(res, "Error al eliminar.");
       SFX.success(); setAdminMsg("adminPanelMsg", `Eliminado: ${btn.dataset.delName}`, true);
       await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
+    if (typeof renderRecItemInfo === "function") renderRecItemInfo();
     } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
   }));
   box.querySelectorAll("[data-del-player]").forEach(btn => btn.addEventListener("click", async () => {
@@ -3205,6 +3207,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     }
     editingItemState = null; SFX.success(); setAdminMsg("adminPanelMsg", `Guardado "${name}".`, true);
     await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
+    if (typeof renderRecItemInfo === "function") renderRecItemInfo();
   } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
 });
 document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
@@ -3232,8 +3235,18 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
       method:"PATCH", headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json" }, body:JSON.stringify({ records:nextRecords })
     });
     if (!res.ok) await throwSbError(res, "No se pudo guardar el récord.");
-    SFX.success(); setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado.`, true);
+    if (activeRecSubId){
+      try {
+        await fetch(`${url}/rest/v1/hal_submissions?id=eq.${activeRecSubId}`, {
+          method:"DELETE", headers:{ apikey:key, Authorization:"Bearer " + adminToken }
+        });
+      } catch(_){}
+      activeRecSubId = null;
+      if (typeof loadSubmissions === "function") loadSubmissions();
+    }
+    SFX.success(); setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado y limpiado de la bandeja.`, true);
     await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
+    if (typeof renderRecItemInfo === "function") renderRecItemInfo();
   } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
 });
 document.getElementById("admSavePlBtn").addEventListener("click", async () => {
@@ -4198,6 +4211,7 @@ var SUB_COOLDOWN_MS = 5 * 60 * 1000;
 var SUB_COOLDOWN_KEY = "hal_last_sub_ts";
 var SUB_SENT_KEY = "hal_sent_subs_v1";
 var submissionsData = [];
+var activeRecSubId = null;
 var subsFilter = "pending";
 
 var SUB_CAT_LABELS = {
@@ -4402,8 +4416,7 @@ function renderSubmissionsAdmin(){
         ${shotHtml}
       </div>
       <div class="sub-actions">
-        <button type="button" class="sub-btn ok" data-sub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
-        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-sub-load="${s.id}">Cargar en + Récord</button>`}
+        ${isLimitedAdmin() ? `<button type="button" class="sub-btn ok" data-sub-ok="${s.id}">✓ Verificado</button>` : `<button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button><button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>`}
         <button type="button" class="sub-btn bad" data-sub-bad="${s.id}">${isLimitedAdmin() ? "✕ Falso" : "✕ Rechazar"}</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
       </div>
@@ -4411,6 +4424,7 @@ function renderSubmissionsAdmin(){
   }).join("");
 
   listEl.querySelectorAll("[data-sub-ok]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subOk, "approved")));
+  listEl.querySelectorAll("[data-sub-pub]").forEach(b => b.addEventListener("click", () => publishAndRemoveRecordSub(b.dataset.subPub)));
   listEl.querySelectorAll("[data-sub-bad]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subBad, "rejected")));
   listEl.querySelectorAll("[data-sub-del]").forEach(b => b.addEventListener("click", () => deleteSubmission(b.dataset.subDel)));
   listEl.querySelectorAll("[data-sub-load]").forEach(b => b.addEventListener("click", () => {
@@ -4418,6 +4432,7 @@ function renderSubmissionsAdmin(){
     if (!item) return;
     switchAdminTab("record");
     populateAdminSelects();
+    activeRecSubId = item.id;
     const sel = document.getElementById("admRecItem");
     const targetVal = `${item.category}|||${item.level_name}`;
     if (sel) sel.value = targetVal;
@@ -4426,7 +4441,7 @@ function renderSubmissionsAdmin(){
     const pctInp = document.getElementById("admRecPct");
     if (pctInp) pctInp.value = Number(item.pct || 100);
     if (typeof autoSetFirstVictor === "function") autoSetFirstVictor(item.category, item.level_name);
-    if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
+    if (typeof renderRecItemInfo === "function") renderRecItemInfo();
     setAdminMsg("adminPanelMsg", `Cargado envío de "${item.player_name}" para "${item.level_name}". Revisa y dale Guardar.`, true);
   }));
 }
@@ -4939,25 +4954,26 @@ function renderModCheckPanel(){
           ${shot}
         </div>
         <div class="sub-actions">
-          <button type="button" class="sub-btn load" data-mc-loadrec="${s.id}">Cargar en + Récord</button>
-          <button type="button" class="sub-btn ok" data-mc-okrec="${s.id}">✓ Aprobar</button>
+          <button type="button" class="sub-btn ok" data-mc-pubrec="${s.id}">✓ Listo y Subir</button>
+          <button type="button" class="sub-btn load" data-mc-loadrec="${s.id}">Editar en + Récord</button>
           <button type="button" class="sub-btn bad" data-mc-badrec="${s.id}">✕ Rechazar</button>
           <button type="button" class="sub-btn" data-mc-delrec="${s.id}">Eliminar</button>
         </div>
       </div>`;
     }).join("");
-    listEl.querySelectorAll("[data-mc-okrec]").forEach(b => b.addEventListener("click", async () => { await updateSubmissionStatus(b.dataset.mcOkrec, "approved"); renderModCheckPanel(); }));
+    listEl.querySelectorAll("[data-mc-pubrec]").forEach(b => b.addEventListener("click", () => publishAndRemoveRecordSub(b.dataset.mcPubrec)));
     listEl.querySelectorAll("[data-mc-badrec]").forEach(b => b.addEventListener("click", async () => { await updateSubmissionStatus(b.dataset.mcBadrec, "rejected"); renderModCheckPanel(); }));
     listEl.querySelectorAll("[data-mc-delrec]").forEach(b => b.addEventListener("click", async () => { await deleteSubmission(b.dataset.mcDelrec); renderModCheckPanel(); }));
     listEl.querySelectorAll("[data-mc-loadrec]").forEach(b => b.addEventListener("click", () => {
       const item = (submissionsData || []).find(x => String(x.id) === String(b.dataset.mcLoadrec));
       if (!item) return;
       switchAdminTab("record"); populateAdminSelects();
+      activeRecSubId = item.id;
       const sel = document.getElementById("admRecItem"); if (sel) sel.value = `${item.category}|||${item.level_name}`;
       const pl = document.getElementById("admRecPlayer"); if (pl) pl.value = item.player_name || "";
       const pct = document.getElementById("admRecPct"); if (pct) pct.value = Number(item.pct || 100);
       if (typeof autoSetFirstVictor === "function") autoSetFirstVictor(item.category, item.level_name);
-      if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
+      if (typeof renderRecItemInfo === "function") renderRecItemInfo();
       setAdminMsg("adminPanelMsg", `Cargado desde Verificación Mod: "${item.player_name}" en "${item.level_name}".`, true);
     }));
   } else {
@@ -5095,6 +5111,55 @@ document.addEventListener("DOMContentLoaded", () => {
   }
   if (thInp) thInp.addEventListener("input", syncAdmThumbPreview);
 });
+
+
+/* ===== Publicar récord en 1 clic + borrar envío para no llenar la base de datos ===== */
+async function publishAndRemoveRecordSub(subId){
+  if (isLimitedAdmin()) return;
+  const sub = (submissionsData || []).find(x => String(x.id) === String(subId));
+  if (!sub) return;
+  const { url, key } = sbConfig();
+  const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
+  const target = (pools[sub.category] || []).find(x => x.name === sub.level_name);
+  if (!target){
+    return setAdminMsg("adminPanelMsg", `No se encontró el nivel "${sub.level_name}" en "${sub.category}".`, false);
+  }
+  const recs = Array.isArray(target.records) ? target.records.slice() : [];
+  const existingRec = recs.find(r => normName(r.player) === normName(sub.player_name));
+  if (existingRec){
+    return setAdminMsg("adminPanelMsg", `El jugador "${sub.player_name}" ya está registrado en "${sub.level_name}" (${existingRec.pct}%).`, false);
+  }
+  const isMission = (sub.category === "weekly" || sub.category === "monthly");
+  const hasVerifier = !isMission && typeof AUTO_INCLUDE_VERIFIER !== "undefined" && AUTO_INCLUDE_VERIFIER && !!String(target.verifier || "").trim();
+  if (hasVerifier && normName(target.verifier) === normName(sub.player_name)){
+    return setAdminMsg("adminPanelMsg", `"${sub.player_name}" ya es el Verificador (100%) de "${sub.level_name}".`, false);
+  }
+  const isFirst = (recs.length + (hasVerifier ? 1 : 0)) === 0;
+  recs.push({ player: sub.player_name, pct: Number(sub.pct || 100), first: isFirst });
+  try {
+    const res = await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(sub.category)}&name=eq.${encodeURIComponent(sub.level_name)}`, {
+      method: "PATCH",
+      headers: { apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json" },
+      body: JSON.stringify({ records: recs })
+    });
+    if (!res.ok) await throwSbError(res, "No se pudo publicar el récord.");
+    // Delete submission so it disappears cleanly from Supabase
+    await fetch(`${url}/rest/v1/hal_submissions?id=eq.${sub.id}`, {
+      method: "DELETE",
+      headers: { apikey:key, Authorization:"Bearer " + adminToken }
+    });
+    SFX.success();
+    setAdminMsg("adminPanelMsg", `✓ Récord de ${sub.player_name} (${sub.pct}%) publicado en "${sub.level_name}"${isFirst ? " (Primer Vencedor)" : ""} y eliminado de la bandeja.`, true);
+    await loadFromSupabase();
+    populateAdminSelects();
+    renderAdminManageList();
+    if (typeof renderRecItemInfo === "function") renderRecItemInfo();
+    await loadSubmissions();
+    if (typeof renderModCheckPanel === "function") renderModCheckPanel();
+  } catch(err){
+    setAdminMsg("adminPanelMsg", err.message, false);
+  }
+}
 
 /* ================= ARRANQUE ================= */
 renderLevels("");
