@@ -1316,6 +1316,54 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .rec-ed-btn.fc-on{background:rgba(16,185,129,.25);border-color:#34d399;color:#a7f3d0}
 .rec-ed-btn.del{background:rgba(239,68,68,.18);border-color:rgba(248,113,113,.5);color:#fecaca}
 
+
+/* ===== 20 Marcos Animados (Estética Demonlist — solo borde/aura exterior) ===== */
+@keyframes frPulse{0%,100%{filter:brightness(1)}50%{filter:brightness(1.22)}}
+@keyframes frGlowA{0%,100%{box-shadow:0 0 18px var(--fc1,#a855f7),0 0 36px var(--fc2,#7c3aed),inset 0 0 14px var(--fc1,#a855f7)}50%{box-shadow:0 0 28px var(--fc2,#ec4899),0 0 52px var(--fc1,#a855f7),inset 0 0 22px var(--fc2,#ec4899)}}
+@keyframes frEmber{0%,100%{box-shadow:0 0 16px #ef4444,0 0 34px #f97316,inset 0 0 12px rgba(239,68,68,.55)}33%{box-shadow:0 0 26px #f97316,0 0 48px #facc15,inset 0 0 18px rgba(249,115,22,.65)}66%{box-shadow:0 0 22px #dc2626,0 0 40px #991b1b,inset 0 0 16px rgba(220,38,38,.7)}}
+@keyframes frRainbow{0%{border-color:#ef4444;box-shadow:0 0 22px #ef4444}16%{border-color:#f59e0b;box-shadow:0 0 24px #f59e0b}33%{border-color:#22c55e;box-shadow:0 0 22px #22c55e}50%{border-color:#06b6d4;box-shadow:0 0 24px #06b6d4}66%{border-color:#6366f1;box-shadow:0 0 22px #6366f1}83%{border-color:#ec4899;box-shadow:0 0 24px #ec4899}100%{border-color:#ef4444;box-shadow:0 0 22px #ef4444}}
+@keyframes frGlitch{0%,100%{box-shadow:0 0 16px rgba(255,255,255,.55),-3px 0 10px rgba(239,68,68,.4),3px 0 10px rgba(56,189,248,.4)}40%{box-shadow:0 0 22px rgba(255,255,255,.8),3px 0 12px rgba(239,68,68,.55),-3px 0 12px rgba(56,189,248,.55)}70%{box-shadow:0 0 14px rgba(148,163,184,.5),-2px 0 8px rgba(255,255,255,.45)}}
+@keyframes frWave{0%,100%{background-position:0% 50%}50%{background-position:100% 50%}}
+
+[data-frame]{position:relative!important;border-width:2.5px!important;border-style:solid!important;overflow:visible}
+[data-frame].profile-banner,[data-frame].podium-card,[data-frame].card{border-width:2.5px!important}
+[data-frame="amatista"]{border-color:#c084fc!important;--fc1:#a855f7;--fc2:#7c3aed;animation:frGlowA 3.1s ease-in-out infinite}
+[data-frame="tidal-wave"]{border-color:#38bdf8!important;--fc1:#06b6d4;--fc2:#2563eb;animation:frGlowA 3.4s ease-in-out infinite}
+[data-frame="acheron"]{border-color:#f97316!important;animation:frEmber 2.3s ease-in-out infinite}
+[data-frame="slaughterhouse"]{border-color:#ef4444!important;--fc1:#dc2626;--fc2:#7f1d1d;animation:frGlowA 1.6s ease-in-out infinite}
+[data-frame="avernus"]{border-color:#f59e0b!important;animation:frEmber 2.8s ease-in-out infinite}
+[data-frame="tartarus"]{border-color:#f43f5e!important;--fc1:#e11d48;--fc2:#475569;animation:frGlowA 3.0s ease-in-out infinite}
+[data-frame="bloodbath"]{border-color:#b91c1c!important;--fc1:#dc2626;--fc2:#991b1b;animation:frGlowA 2.4s ease-in-out infinite}
+[data-frame="kyouki"]{border-color:#ec4899!important;--fc1:#ec4899;--fc2:#06b6d4;animation:frGlowA 2.2s ease-in-out infinite}
+[data-frame="sonic-wave"]{border-color:#3b82f6!important;--fc1:#2563eb;--fc2:#22d3ee;animation:frGlowA 2.0s ease-in-out infinite}
+[data-frame="silent-clubstep"]{border-color:#e2e8f0!important;--fc1:#94a3b8;--fc2:#0f172a;animation:frGlitch 2.6s steps(2,end) infinite}
+[data-frame="firework"]{border-color:#fde047!important;animation:frRainbow 3.6s linear infinite}
+[data-frame="limbo"]{border-color:#a855f7!important;animation:frRainbow 2.6s linear infinite}
+[data-frame="zodiac"]{border-color:#818cf8!important;--fc1:#facc15;--fc2:#6366f1;animation:frGlowA 3.8s ease-in-out infinite}
+[data-frame="titanium"]{border-color:#cbd5e1!important;--fc1:#f8fafc;--fc2:#64748b;animation:frGlowA 3.2s ease-in-out infinite}
+[data-frame="bloodlust"]{border-color:#dc2626!important;animation:frEmber 1.9s ease-in-out infinite}
+[data-frame="kenos"]{border-color:#fb7185!important;--fc1:#e11d48;--fc2:#be123c;animation:frGlowA 1.8s ease-in-out infinite}
+[data-frame="sakupen-circles"]{border-color:#e879f9!important;--fc1:#dc2626;--fc2:#d946ef;animation:frGlowA 2.1s ease-in-out infinite}
+[data-frame="aerial-gleam"]{border-color:#34d399!important;--fc1:#10b981;--fc2:#38bdf8;animation:frGlowA 3.0s ease-in-out infinite}
+[data-frame="nullscapes"]{border-color:#f8fafc!important;animation:frGlitch 1.7s steps(2,end) infinite}
+[data-frame="solar-flare"]{border-color:#fbbf24!important;--fc1:#facc15;--fc2:#ea580c;animation:frEmber 2.5s ease-in-out infinite}
+
+.fr-custom-overlay{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);object-fit:fill;pointer-events:none;border-radius:inherit;z-index:2;opacity:.92}
+
+/* ===== Admin Marcos UI ===== */
+.frame-dims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.55rem;margin-bottom:.9rem}
+.frame-dim-card{background:rgba(15,23,42,.82);border:1px solid rgba(148,163,184,.24);border-radius:12px;padding:.65rem .78rem;display:flex;flex-direction:column;gap:.25rem}
+.frame-dim-card strong{color:#fde68a;font-size:.8rem}
+.frame-dim-card span{color:#cbd5e1;font-size:.76rem;font-weight:700}
+.frame-gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(145px,1fr));gap:.6rem;margin:.6rem 0 1rem}
+.frame-swatch{
+  padding:.72rem .6rem;border-radius:12px;background:rgba(11,16,34,.92);color:#fff;
+  cursor:pointer;text-align:center;font-family:inherit;font-size:.77rem;font-weight:800;
+  border:2px solid rgba(148,163,184,.25);transition:transform .15s ease;
+}
+.frame-swatch:hover{transform:translateY(-2px)}
+.frame-swatch.selected{outline:2px solid #fde047;outline-offset:2px}
+
 </style>
 </head>
 <body>
@@ -1744,6 +1792,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="scale" type="button">📊 Escala / Puntos</button>
         <button class="admin-tab" data-atab="ach" type="button">🏆 Logros</button>
         <button class="admin-tab" data-atab="tags" type="button">🏷 Etiquetas</button>
+        <button class="admin-tab" data-atab="frames" type="button">🖼️ Marcos</button>
       </div>
 
       <div id="atab-item">
@@ -1952,6 +2001,49 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         </div>
         <div class="sub-filter-bar" id="modStatusBar"></div>
         <div id="modCheckList"></div>
+      </div>
+
+      <div id="atab-frames" class="hidden">
+        <h4 style="color:#fde68a;margin:0 0 .45rem">Medidas recomendadas (para importar tus propios marcos)</h4>
+        <div class="frame-dims-grid">
+          <div class="frame-dim-card">
+            <strong>Top 3 Podio</strong>
+            <span>420 × 520 px (PNG / GIF)</span>
+            <button type="button" class="hal-copy-chip" data-hcopy="420x520px" style="align-self:flex-start">📋 Copiar medida</button>
+          </div>
+          <div class="frame-dim-card">
+            <strong>Fila Ranking (#4+)</strong>
+            <span>920 × 120 px (PNG / GIF)</span>
+            <button type="button" class="hal-copy-chip" data-hcopy="920x120px" style="align-self:flex-start">📋 Copiar medida</button>
+          </div>
+          <div class="frame-dim-card">
+            <strong>Perfil / Banner</strong>
+            <span>1100 × 280 px (PNG / GIF)</span>
+            <button type="button" class="hal-copy-chip" data-hcopy="1100x280px" style="align-self:flex-start">📋 Copiar medida</button>
+          </div>
+        </div>
+
+        <h4 style="color:#e9d5ff;margin:.5rem 0 .45rem">1. Elige el jugador (con buscador)</h4>
+        <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.65rem">
+          <input type="text" class="manage-search-input" id="framePlayerSearch" placeholder="🔍 Buscar jugador..." style="flex:1;min-width:160px;margin:0">
+          <select id="framePlayerSelect" style="flex:1;min-width:160px"></select>
+          <button type="button" class="sub-btn bad" id="frameRemoveBtn">Quitar marco</button>
+        </div>
+
+        <h4 style="color:#e9d5ff;margin:.7rem 0 .35rem">2. Elige uno de los 20 Marcos Animados (clic para asignar)</h4>
+        <div class="frame-gallery" id="frameGallery"></div>
+
+        <h4 style="color:#7dd3fc;margin:.9rem 0 .4rem">3. Importar tu propio marco animado (PNG / WebP / GIF)</h4>
+        <div class="submit-upload-row">
+          <input type="file" id="frameCustomFile" accept="image/*" style="display:none">
+          <button type="button" class="submit-upload-btn" id="frameCustomUploadBtn">📤 Subir marco</button>
+          <input type="url" id="frameCustomUrl" placeholder="O pega enlace directo https://..." style="flex:1;min-width:180px">
+          <button type="button" class="sub-btn ok" id="frameCustomApplyBtn">Aplicar al jugador</button>
+        </div>
+        <div id="frameCustomStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.25rem"></div>
+
+        <h4 style="color:var(--orange);margin:1rem 0 .45rem">Marcos asignados actualmente</h4>
+        <div id="frameActiveList"></div>
       </div>
 
       <div id="atab-manage" class="hidden">
@@ -2179,7 +2271,7 @@ const CHALLENGE_SLOTS = 50;
 const IMPOSSIBLE_SLOTS = 50;
 
 const AUTO_INCLUDE_VERIFIER = true;
-const MIN_PCT_TO_CLEAR = 1;
+const MIN_PCT_TO_CLEAR = 100;
 const IMPOSSIBLE_GIVES_POINTS = false;
 
 const DEFAULT_AVATAR = "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSNqAwwpGHEZHixS_EJ0ShOVmzywxxWLIAfa5EOeSDDT1P3lTc7R00SwZI&s=10";
@@ -2833,7 +2925,7 @@ function renderDetail(l, pos, origin){
   document.getElementById("backBtn").innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 18l-6-6 6-6"/></svg> ${backLabel}`;
 
   const detail = document.getElementById("levelDetail");
-  const recordsHtml = (l.records || []).map(r => `<div class="record ${r.first ? "first" : ""}"><span>${r.first ? '<span class="tag-first">PRIMER CLEAR</span>' : ""}${escapeHtml(r.player)}</span><span><b>${r.pct}%</b></span></div>`).join("") || `<div class="cleared-empty">Aún no hay récords registrados.</div>`;
+  const recordsHtml = (l.records || []).map(r => { const _pct = Number(r.pct || 0); const _isClear = _pct >= MIN_PCT_TO_CLEAR; const _isFirst = _isClear && !!r.first; return `<div class="record ${_isFirst ? "first" : ""}"><span>${_isFirst ? '<span class="tag-first">PRIMER CLEAR</span>' : (!_isClear ? '<span class="tag-first" style="background:rgba(148,163,184,.18);color:#cbd5e1;border-color:rgba(148,163,184,.35)">PROGRESO</span>' : "")}${escapeHtml(r.player)}</span><span><b>${_pct}%</b>${!_isClear ? ' <small style="color:#94a3b8;font-weight:500">(0 pts)</small>' : ""}</span></div>`; }).join("") || `<div class="cleared-empty">Aún no hay récords registrados.</div>`;
   const vid = extractVideoId(l.videoId);
   const videoHtml = vid
     ? `<iframe src="https://www.youtube.com/embed/${vid}" title="Video de ${escapeHtml(l.name)}" allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen loading="lazy"></iframe>`
@@ -2895,6 +2987,7 @@ function renderPlayers(){
     matches.forEach(({ p, idx }) => {
       const card = document.createElement("div");
       card.className = "card";
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `<div class="rank-plain">#${idx + 1}</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="mission-mini-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></span></div><div class="card-meta"><span class="pts">${p.points.toLocaleString()} pts</span> · <span class="hr-label">Lista:</span> ${escapeHtml(p.hardest || "—")} · <span class="hr-label c">Challenge:</span> ${escapeHtml(p.hardestChallenge || "—")}</div></div>`;
       card.addEventListener("click", () => { SFX.open(); renderPlayer(idx); });
       wrap.appendChild(card);
@@ -2909,6 +3002,7 @@ function renderPlayers(){
     top3.forEach((p, i) => {
       const card = document.createElement("div");
       card.className = `podium-card p-${i + 1}`;
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `${i === 0 ? CROWN_SVG : ""}<div class="podium-pos">${i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce"}</div><img class="podium-avatar" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div><div class="podium-pts">${p.points.toLocaleString()} pts</div><div class="podium-hardest-pair"><div class="ph-row"><span class="ph-tag l">Lista</span><span class="ph-val">${escapeHtml(p.hardest || "—")}</span></div><div class="ph-row"><span class="ph-tag c">Challenge</span><span class="ph-val">${escapeHtml(p.hardestChallenge || "—")}</span></div></div>${typeof renderPlayerFlairsHtml === "function" ? renderPlayerFlairsHtml(p, i, 4, true) : ""}<div class="podium-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></div>`;
       card.addEventListener("mouseenter", () => SFX.hover());
       card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
@@ -2924,6 +3018,7 @@ function renderPlayers(){
       const i = idx + 3;
       const card = document.createElement("div");
       card.className = "card";
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `<div class="rank-plain">#${i + 1}</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="mission-mini-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></span></div><div class="card-meta"><span class="pts">${p.points.toLocaleString()} pts</span> · <span class="hr-label">Lista:</span> ${escapeHtml(p.hardest || "—")} · <span class="hr-label c">Challenge:</span> ${escapeHtml(p.hardestChallenge || "—")}</div></div>`;
       card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
       wrap.appendChild(card);
@@ -2940,7 +3035,7 @@ function getPlayerBadges(p, rankIdx){
   else if (rankIdx < 3) badges.push({ cls:"gold", text:"🏆 Podio Top 3" });
   const pNorm = normName(p.name);
   const all = [...levelsData, ...challengesData, ...impossibleData, ...weeklyMissionsData, ...monthlyMissionsData];
-  if (all.some(x => (x.records || []).some(r => normName(r.player) === pNorm && r.first))) badges.push({ cls:"green", text:"⚡ Primer Clear" });
+  if (all.some(x => (x.records || []).some(r => normName(r.player) === pNorm && r.first && Number(r.pct || 0) >= MIN_PCT_TO_CLEAR))) badges.push({ cls:"green", text:"⚡ Primer Clear" });
   if ([...levelsData, ...challengesData, ...impossibleData].some(x => normName(x.creator) === pNorm)) badges.push({ cls:"cyan", text:"🛠️ Creador" });
   if (p.weeklyCleared.length + p.monthlyCleared.length > 0) badges.push({ cls:"pink", text:"🎯 Cazador de Misiones" });
   if (p.levelsCleared.length + p.challengesCleared.length >= 3) badges.push({ cls:"cyan", text:"🔥 Veterano" });
@@ -2969,7 +3064,7 @@ function renderPlayer(i){
     : `<div class="cleared-empty">Aún no ha completado misiones.</div>`;
 
   box.innerHTML = `
-    <div class="profile-banner ${rankCls}">
+    <div class="profile-banner ${rankCls}" ${typeof getPlayerFrameAttr === "function" ? getPlayerFrameAttr(p.name) : ""}>${typeof getPlayerCustomFrameImg === "function" ? getPlayerCustomFrameImg(p.name) : ""}
       ${i === 0 ? CROWN_SVG : ""}
       <div class="avatar-ring"><img class="avatar-lg" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"></div>
       <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
@@ -3086,7 +3181,7 @@ function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
 }
 var MOD_ALLOWED_TABS = ["subs", "lvlsubs"];
-var OWNER_BLOCKED_FOR_MOD = ["item","record","player","manage","scale","ach","tags","modcheck"];
+var OWNER_BLOCKED_FOR_MOD = ["item","record","player","manage","scale","ach","tags","frames","modcheck"];
 function applyAdminRoleUI(){
   const limited = isLimitedAdmin();
   OWNER_BLOCKED_FOR_MOD.forEach(k => {
@@ -3108,13 +3203,14 @@ function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/
 function switchAdminTab(t){
   if (isLimitedAdmin() && !MOD_ALLOWED_TABS.includes(t)) t = "subs";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags"].forEach(k => {
+  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags","frames"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
   if (t === "scale") renderScaleTab();
   if (t === "ach") renderAchievementsFeed();
   if (t === "tags") renderTagsAdminTab();
+  if (t === "frames") renderFramesAdminTab();
   if (t === "subs") loadSubmissions();
   if (t === "lvlsubs") loadLevelSubmissions();
   if (t === "modcheck") loadModCheckAll();
@@ -3353,7 +3449,7 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
   const [list_type, name] = val.split("|||");
   const player = document.getElementById("admRecPlayer").value.trim();
   const pct = Number(document.getElementById("admRecPct").value || 100);
-  const first = document.getElementById("admRecFirst").value === "true";
+  const first = pct >= MIN_PCT_TO_CLEAR && (document.getElementById("admRecFirst").value === "true");
   if (!player) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
   const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
   const target = (pools[list_type] || []).find(x => x.name === name); if (!target) return;
@@ -3381,7 +3477,7 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
       activeRecSubId = null;
       if (typeof loadSubmissions === "function") loadSubmissions();
     }
-    SFX.success(); setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado y limpiado de la bandeja.`, true);
+    SFX.success(); setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado${pct < MIN_PCT_TO_CLEAR ? " como progreso (0 pts hasta 100%)" : ""} y limpiado de la bandeja.`, true);
     await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
     if (typeof renderRecItemInfo === "function") renderRecItemInfo();
   } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
@@ -4029,8 +4125,9 @@ function renderRecItemInfo(){
     rowsHtml += `<div class="rec-more-row"><span><strong>${escapeHtml(verifierName)}</strong> <span class="rec-fc">Verificador</span></span><span>100%</span></div>`;
   }
   recs.forEach(r => {
-    const fc = r.first ? ` <span class="rec-fc">1er Clear</span>` : "";
-    rowsHtml += `<div class="rec-more-row"><span><strong>${escapeHtml(r.player || "—")}</strong>${fc}</span><span>${Number(r.pct || 0)}%</span></div>`;
+    const _rp = Number(r.pct || 0);
+    const fc = (r.first && _rp >= MIN_PCT_TO_CLEAR) ? ` <span class="rec-fc">1er Clear</span>` : (_rp < MIN_PCT_TO_CLEAR ? ` <span style="font-size:.66rem;padding:.08rem .35rem;border-radius:999px;background:rgba(148,163,184,.18);color:#cbd5e1">Progreso · 0 pts</span>` : "");
+    rowsHtml += `<div class="rec-more-row"><span><strong>${escapeHtml(r.player || "—")}</strong>${fc}</span><span>${_rp}%</span></div>`;
   });
   if (!rowsHtml){
     rowsHtml = `<div class="rec-more-row" style="color:#94a3b8;justify-content:center">Nadie lo ha pasado todavía.</div>`;
@@ -4079,47 +4176,151 @@ var TAG_DIFF_LABELS = {
   "insane-demon":"Insane Demon","extreme-demon":"Extreme Demon"
 };
 
+function _tagDiffKey(item){ return String((item && item.diff) || "").toLowerCase().trim(); }
+function _playerTagStats(p){
+  const pn = normName(p.name);
+  const lvls = Array.isArray(p.levelsCleared) ? p.levelsCleared : [];
+  const chals = Array.isArray(p.challengesCleared) ? p.challengesCleared : [];
+  const wk = Array.isArray(p.weeklyCleared) ? p.weeklyCleared : [];
+  const mo = Array.isArray(p.monthlyCleared) ? p.monthlyCleared : [];
+  const allClears = [...lvls, ...chals, ...wk, ...mo];
+  const allLive = [...(levelsData || []), ...(challengesData || [])];
+  const verified = allLive.filter(x => x.verifier && normName(x.verifier) === pn);
+  const firstClears = allLive.filter(x => (x.records || []).some(r => normName(r.player) === pn && r.first && Number(r.pct || 0) >= MIN_PCT_TO_CLEAR));
+  const hasDiff = (d) => allClears.some(x => _tagDiffKey(x) === d);
+  const countDiff = (d) => allClears.filter(x => _tagDiffKey(x) === d).length;
+  const hasVerDiff = (d) => verified.some(x => _tagDiffKey(x) === d);
+  const verCountDiff = (d) => verified.filter(x => _tagDiffKey(x) === d).length;
+  return {
+    l: lvls.length, c: chals.length, w: wk.length, m: mo.length,
+    total: lvls.length + chals.length, missions: wk.length + mo.length,
+    ver: verified.length, fc: firstClears.length,
+    pts: Number(p.points || 0), lPts: Number(p.listPoints || 0),
+    cPts: Number(p.challengePoints || 0), mPts: Number(p.missionPoints || 0),
+    hasDiff, countDiff, hasVerDiff, verCountDiff
+  };
+}
+
 var HAL_DEFAULT_TAGS = [
-  // Easy (3)
-  { id:"e1", name:"Recién Llegado", diff:"easy", color:"#0ea5e9", req:"Aparecer en el Ranking", auto:p => p.points >= 1 },
-  { id:"e2", name:"Primer Paso",    diff:"easy", color:"#0284c7", req:"Completar 1 nivel de la Lista", auto:p => p.levelsCleared.length >= 1 },
-  { id:"e3", name:"Chispa Semanal", diff:"easy", color:"#38bdf8", req:"Completar tu primera misión semanal", auto:p => p.weeklyCleared.length >= 1 },
-  // Normal (3)
-  { id:"n1", name:"Retador",        diff:"normal", color:"#22c55e", req:"Completar 1 Challenge", auto:p => p.challengesCleared.length >= 1 },
-  { id:"n2", name:"Constante",      diff:"normal", color:"#16a34a", req:"Sumar 100+ puntos totales", auto:p => p.points >= 100 },
-  { id:"n3", name:"Coleccionista",  diff:"normal", color:"#4ade80", req:"Completar 2+ niveles en la Lista", auto:p => p.levelsCleared.length >= 2 },
-  // Hard (3)
-  { id:"h1", name:"Fuego Rápido",   diff:"hard", color:"#eab308", req:"Completar 2+ Challenges", auto:p => p.challengesCleared.length >= 2 },
-  { id:"h2", name:"Cazador Mensual",diff:"hard", color:"#ca8a04", req:"Completar 1 misión mensual", auto:p => p.monthlyCleared.length >= 1 },
-  { id:"h3", name:"Paso Firme",     diff:"hard", color:"#facc15", req:"Superar 200 puntos totales", auto:p => p.points >= 200 },
-  // Harder (3)
-  { id:"hr1", name:"Imparable",     diff:"harder", color:"#f97316", req:"Completar 3+ Challenges", auto:p => p.challengesCleared.length >= 3 },
-  { id:"hr2", name:"Sangre Fría",   diff:"harder", color:"#ea580c", req:"Superar 300 puntos totales", auto:p => p.points >= 300 },
-  { id:"hr3", name:"Doble Corona",  diff:"harder", color:"#fb923c", req:"Completar niveles en Lista y Challenge", auto:p => p.levelsCleared.length >= 1 && p.challengesCleared.length >= 1 },
-  // Insane (3)
-  { id:"i1", name:"Reflejo Puro",   diff:"insane", color:"#ec4899", req:"Completar un Challenge Insane+", auto:p => !!p.hardestChallenge && p.challengePoints >= 100 },
-  { id:"i2", name:"Veterano",       diff:"insane", color:"#db2777", req:"Alcanzar 400+ puntos totales", auto:p => p.points >= 400 },
-  { id:"i3", name:"Podio de Élite", diff:"insane", color:"#f472b6", req:"Entrar al Top #3 del Ranking", auto:(p,idx) => idx < 3 },
-  // Easy Demon (3)
-  { id:"ed1", name:"Caza Demons",   diff:"easy-demon", color:"#8b5cf6", req:"Completar 1 Easy Demon o superior", auto:p => p.listPoints >= 120 },
-  { id:"ed2", name:"Racha Letal",   diff:"easy-demon", color:"#7c3aed", req:"Completar 2+ misiones totales", auto:p => (p.weeklyCleared.length + p.monthlyCleared.length) >= 2 },
-  { id:"ed3", name:"Sombra Oscura", diff:"easy-demon", color:"#a78bfa", req:"Superar 500 puntos totales", auto:p => p.points >= 500 },
-  // Medium Demon (3)
-  { id:"md1", name:"Bestia Media",  diff:"medium-demon", color:"#a855f7", req:"Completar 1 Medium Demon o superior", auto:p => p.listPoints >= 150 },
-  { id:"md2", name:"Mano Firme",    diff:"medium-demon", color:"#9333ea", req:"Tener 5+ clears sumados", auto:p => (p.levelsCleared.length + p.challengesCleared.length) >= 5 },
-  { id:"md3", name:"Número Uno",    diff:"medium-demon", color:"#c084fc", req:"Alcanzar el Top #1 del Ranking", auto:(p,idx) => idx === 0 },
-  // Hard Demon (3)
-  { id:"hd1", name:"Acero Vivo",    diff:"hard-demon", color:"#ef4444", req:"Alcanzar 700+ puntos totales", auto:p => p.points >= 700 },
-  { id:"hd2", name:"Demon Slayer",  diff:"hard-demon", color:"#dc2626", req:"Completar 1 Hard Demon o superior", auto:p => p.listPoints >= 210 },
-  { id:"hd3", name:"Titán de Retos",diff:"hard-demon", color:"#f87171", req:"Sumar 300+ pts solo en Challenge", auto:p => p.challengePoints >= 300 },
-  // Insane Demon (3)
-  { id:"id1", name:"Inquebrantable",diff:"insane-demon", color:"#b91c1c", req:"Superar 1,000 puntos totales", auto:p => p.points >= 1000 },
-  { id:"id2", name:"Pesadilla",     diff:"insane-demon", color:"#991b1b", req:"Completar 1 Insane Demon o superior", auto:p => p.listPoints >= 290 },
-  { id:"id3", name:"Señor de Misión",diff:"insane-demon",color:"#f43f5e", req:"Completar 5+ misiones totales", auto:p => (p.weeklyCleared.length + p.monthlyCleared.length) >= 5 },
-  // Extreme Demon (3)
-  { id:"xd1", name:"Leyenda HAL",   diff:"extreme-demon", color:"#fbbf24", req:"Superar 1,500 puntos totales", auto:p => p.points >= 1500 },
-  { id:"xd2", name:"Rey Extreme",   diff:"extreme-demon", color:"#be123c", req:"Completar 1 Extreme Demon", auto:p => p.listPoints >= 400 },
-  { id:"xd3", name:"Inmortal",      diff:"extreme-demon", color:"#e11d48", req:"Completar 1 nivel de la Impossible List", auto:p => p.impossibleCleared.length >= 1 }
+  // ===== EASY (10) =====
+  { id:"e1",  name:"Primer Clear",       diff:"easy", color:"#0ea5e9", req:"Completar 1 nivel de la Lista Principal", auto:p => _playerTagStats(p).l >= 1 },
+  { id:"e2",  name:"Retador Novato",     diff:"easy", color:"#38bdf8", req:"Completar 1 Challenge", auto:p => _playerTagStats(p).c >= 1 },
+  { id:"e3",  name:"Chispa Semanal",     diff:"easy", color:"#0284c7", req:"Completar 1 misión semanal", auto:p => _playerTagStats(p).w >= 1 },
+  { id:"e4",  name:"Paso Inicial",       diff:"easy", color:"#0ea5e9", req:"Alcanzar 50 puntos totales", auto:p => _playerTagStats(p).pts >= 50 },
+  { id:"e5",  name:"Aprendiz Easy",      diff:"easy", color:"#38bdf8", req:"Completar 1 nivel o reto Easy", auto:p => _playerTagStats(p).hasDiff("easy") },
+  { id:"e6",  name:"Doble Intento",      diff:"easy", color:"#0284c7", req:"Completar 2 niveles o retos en total", auto:p => _playerTagStats(p).total >= 2 },
+  { id:"e7",  name:"Estreno Mensual",    diff:"easy", color:"#0ea5e9", req:"Completar 1 misión mensual", auto:p => _playerTagStats(p).m >= 1 },
+  { id:"e8",  name:"Verificador Inicial",diff:"easy", color:"#38bdf8", req:"Ser verificador de 1 nivel o reto", auto:p => _playerTagStats(p).ver >= 1 },
+  { id:"e9",  name:"Brillo Fácil",       diff:"easy", color:"#0284c7", req:"Completar 2 niveles o retos Easy", auto:p => _playerTagStats(p).countDiff("easy") >= 2 },
+  { id:"e10", name:"Primera Huella",     diff:"easy", color:"#0ea5e9", req:"Conseguir 1 Primer Clear (First Victor)", auto:p => _playerTagStats(p).fc >= 1 },
+
+  // ===== NORMAL (10) =====
+  { id:"n1",  name:"Explorador Normal",  diff:"normal", color:"#22c55e", req:"Completar 1 nivel o reto Normal", auto:p => _playerTagStats(p).hasDiff("normal") },
+  { id:"n2",  name:"Constante",          diff:"normal", color:"#16a34a", req:"Alcanzar 150 puntos totales", auto:p => _playerTagStats(p).pts >= 150 },
+  { id:"n3",  name:"Coleccionista",      diff:"normal", color:"#4ade80", req:"Completar 2 niveles de la Lista", auto:p => _playerTagStats(p).l >= 2 },
+  { id:"n4",  name:"Racha Retadora",     diff:"normal", color:"#22c55e", req:"Completar 2 Challenges", auto:p => _playerTagStats(p).c >= 2 },
+  { id:"n5",  name:"Rutina Semanal",     diff:"normal", color:"#16a34a", req:"Completar 2 misiones semanales", auto:p => _playerTagStats(p).w >= 2 },
+  { id:"n6",  name:"Verificador Normal", diff:"normal", color:"#4ade80", req:"Verificar 1 nivel o reto Normal", auto:p => _playerTagStats(p).hasVerDiff("normal") },
+  { id:"n7",  name:"Cazador Doble",      diff:"normal", color:"#22c55e", req:"Completar 2 misiones en total", auto:p => _playerTagStats(p).missions >= 2 },
+  { id:"n8",  name:"Doble Lista",        diff:"normal", color:"#16a34a", req:"Completar 1 nivel y 1 Challenge", auto:p => _playerTagStats(p).l >= 1 && _playerTagStats(p).c >= 1 },
+  { id:"n9",  name:"Segundo Sello",      diff:"normal", color:"#4ade80", req:"Ser verificador de 2 niveles o retos", auto:p => _playerTagStats(p).ver >= 2 },
+  { id:"n10", name:"Mano Rápida",        diff:"normal", color:"#22c55e", req:"Sumar 100+ puntos en Challenge", auto:p => _playerTagStats(p).cPts >= 100 },
+
+  // ===== HARD (10) =====
+  { id:"h1",  name:"Guerrero Hard",      diff:"hard", color:"#eab308", req:"Completar 1 nivel o reto Hard", auto:p => _playerTagStats(p).hasDiff("hard") },
+  { id:"h2",  name:"Paso Firme",         diff:"hard", color:"#ca8a04", req:"Alcanzar 300 puntos totales", auto:p => _playerTagStats(p).pts >= 300 },
+  { id:"h3",  name:"Fuego Rápido",       diff:"hard", color:"#facc15", req:"Completar 3 Challenges", auto:p => _playerTagStats(p).c >= 3 },
+  { id:"h4",  name:"Tres Listas",        diff:"hard", color:"#eab308", req:"Completar 3 niveles de la Lista", auto:p => _playerTagStats(p).l >= 3 },
+  { id:"h5",  name:"Sello de Bronce",    diff:"hard", color:"#ca8a04", req:"Completar 4 niveles o retos en total", auto:p => _playerTagStats(p).total >= 4 },
+  { id:"h6",  name:"Verificador Hard",   diff:"hard", color:"#facc15", req:"Verificar 1 nivel o reto Hard", auto:p => _playerTagStats(p).hasVerDiff("hard") },
+  { id:"h7",  name:"Cazador Mensual",    diff:"hard", color:"#eab308", req:"Completar 2 misiones mensuales", auto:p => _playerTagStats(p).m >= 2 },
+  { id:"h8",  name:"Misión Constante",   diff:"hard", color:"#ca8a04", req:"Completar 3 misiones en total", auto:p => _playerTagStats(p).missions >= 3 },
+  { id:"h9",  name:"Pionero",            diff:"hard", color:"#facc15", req:"Conseguir 2 Primeros Clears", auto:p => _playerTagStats(p).fc >= 2 },
+  { id:"h10", name:"Top 10 HAL",         diff:"hard", color:"#eab308", req:"Entrar al Top #10 del Ranking", auto:(p,idx) => idx < 10 && _playerTagStats(p).pts > 0 },
+
+  // ===== HARDER (10) =====
+  { id:"hr1", name:"Domador Harder",     diff:"harder", color:"#f97316", req:"Completar 1 nivel o reto Harder", auto:p => _playerTagStats(p).hasDiff("harder") },
+  { id:"hr2", name:"Sangre Fría",        diff:"harder", color:"#ea580c", req:"Alcanzar 500 puntos totales", auto:p => _playerTagStats(p).pts >= 500 },
+  { id:"hr3", name:"Imparable",          diff:"harder", color:"#fb923c", req:"Completar 5 Challenges", auto:p => _playerTagStats(p).c >= 5 },
+  { id:"hr4", name:"Escudo de Lista",    diff:"harder", color:"#f97316", req:"Completar 5 niveles de la Lista", auto:p => _playerTagStats(p).l >= 5 },
+  { id:"hr5", name:"Verificador Harder", diff:"harder", color:"#ea580c", req:"Verificar 1 nivel o reto Harder", auto:p => _playerTagStats(p).hasVerDiff("harder") },
+  { id:"hr6", name:"Maestro Semanal",    diff:"harder", color:"#fb923c", req:"Completar 5 misiones semanales", auto:p => _playerTagStats(p).w >= 5 },
+  { id:"hr7", name:"Colección Viva",     diff:"harder", color:"#f97316", req:"Completar 6 niveles o retos en total", auto:p => _playerTagStats(p).total >= 6 },
+  { id:"hr8", name:"Verificador Activo", diff:"harder", color:"#ea580c", req:"Verificar 3 niveles o retos", auto:p => _playerTagStats(p).ver >= 3 },
+  { id:"hr9", name:"Rey del Reto",       diff:"harder", color:"#fb923c", req:"Sumar 250+ puntos en Challenge", auto:p => _playerTagStats(p).cPts >= 250 },
+  { id:"hr10",name:"Top 5 HAL",          diff:"harder", color:"#f97316", req:"Entrar al Top #5 del Ranking", auto:(p,idx) => idx < 5 && _playerTagStats(p).pts > 0 },
+
+  // ===== INSANE (10) =====
+  { id:"i1",  name:"Reflejo Puro",       diff:"insane", color:"#ec4899", req:"Completar 1 nivel o reto Insane", auto:p => _playerTagStats(p).hasDiff("insane") },
+  { id:"i2",  name:"Veterano HAL",       diff:"insane", color:"#db2777", req:"Alcanzar 750 puntos totales", auto:p => _playerTagStats(p).pts >= 750 },
+  { id:"i3",  name:"Doble Insane",       diff:"insane", color:"#f472b6", req:"Completar 2 niveles o retos Insane", auto:p => _playerTagStats(p).countDiff("insane") >= 2 },
+  { id:"i4",  name:"Verificador Insane", diff:"insane", color:"#ec4899", req:"Verificar 1 nivel o reto Insane", auto:p => _playerTagStats(p).hasVerDiff("insane") },
+  { id:"i5",  name:"Racha de Acero",     diff:"insane", color:"#db2777", req:"Completar 8 niveles o retos en total", auto:p => _playerTagStats(p).total >= 8 },
+  { id:"i6",  name:"Mensualista",        diff:"insane", color:"#f472b6", req:"Completar 4 misiones mensuales", auto:p => _playerTagStats(p).m >= 4 },
+  { id:"i7",  name:"Caza Primeros",      diff:"insane", color:"#ec4899", req:"Conseguir 3 Primeros Clears", auto:p => _playerTagStats(p).fc >= 3 },
+  { id:"i8",  name:"Furia Challenge",    diff:"insane", color:"#db2777", req:"Completar 8 Challenges", auto:p => _playerTagStats(p).c >= 8 },
+  { id:"i9",  name:"Sello de Plata",     diff:"insane", color:"#f472b6", req:"Sumar 400+ puntos en Misiones", auto:p => _playerTagStats(p).mPts >= 400 },
+  { id:"i10", name:"Podio de Élite",     diff:"insane", color:"#ec4899", req:"Alcanzar el Top #3 del Ranking", auto:(p,idx) => idx < 3 && _playerTagStats(p).pts > 0 },
+
+  // ===== EASY DEMON (10) =====
+  { id:"ed1", name:"Caza Easy Demon",    diff:"easy-demon", color:"#8b5cf6", req:"Completar 1 nivel o reto Easy Demon", auto:p => _playerTagStats(p).hasDiff("easy-demon") },
+  { id:"ed2", name:"Mil Puntos",         diff:"easy-demon", color:"#7c3aed", req:"Alcanzar 1,000 puntos totales", auto:p => _playerTagStats(p).pts >= 1000 },
+  { id:"ed3", name:"Doble Easy Demon",   diff:"easy-demon", color:"#a78bfa", req:"Completar 2 Easy Demons", auto:p => _playerTagStats(p).countDiff("easy-demon") >= 2 },
+  { id:"ed4", name:"Verificador E-Demon",diff:"easy-demon", color:"#8b5cf6", req:"Verificar 1 Easy Demon", auto:p => _playerTagStats(p).hasVerDiff("easy-demon") },
+  { id:"ed5", name:"Maratón Semanal",    diff:"easy-demon", color:"#7c3aed", req:"Completar 10 misiones semanales", auto:p => _playerTagStats(p).w >= 10 },
+  { id:"ed6", name:"Sello de Diez",      diff:"easy-demon", color:"#a78bfa", req:"Completar 10 niveles o retos en total", auto:p => _playerTagStats(p).total >= 10 },
+  { id:"ed7", name:"Verificador Pro",    diff:"easy-demon", color:"#8b5cf6", req:"Verificar 5 niveles o retos", auto:p => _playerTagStats(p).ver >= 5 },
+  { id:"ed8", name:"Conquistador Lista", diff:"easy-demon", color:"#7c3aed", req:"Completar 8 niveles de la Lista", auto:p => _playerTagStats(p).l >= 8 },
+  { id:"ed9", name:"Lluvia de Retos",    diff:"easy-demon", color:"#a78bfa", req:"Sumar 500+ puntos en Challenge", auto:p => _playerTagStats(p).cPts >= 500 },
+  { id:"ed10",name:"Subcampeón HAL",     diff:"easy-demon", color:"#8b5cf6", req:"Alcanzar el Top #2 del Ranking", auto:(p,idx) => idx < 2 && _playerTagStats(p).pts > 0 },
+
+  // ===== MEDIUM DEMON (10) =====
+  { id:"md1", name:"Bestia Media",       diff:"medium-demon", color:"#a855f7", req:"Completar 1 nivel o reto Medium Demon", auto:p => _playerTagStats(p).hasDiff("medium-demon") },
+  { id:"md2", name:"Ascenso Púrpura",    diff:"medium-demon", color:"#9333ea", req:"Alcanzar 1,500 puntos totales", auto:p => _playerTagStats(p).pts >= 1500 },
+  { id:"md3", name:"Doble Media",        diff:"medium-demon", color:"#c084fc", req:"Completar 2 Medium Demons", auto:p => _playerTagStats(p).countDiff("medium-demon") >= 2 },
+  { id:"md4", name:"Verificador M-Demon",diff:"medium-demon", color:"#a855f7", req:"Verificar 1 Medium Demon", auto:p => _playerTagStats(p).hasVerDiff("medium-demon") },
+  { id:"md5", name:"Titán Mensual",      diff:"medium-demon", color:"#9333ea", req:"Completar 6 misiones mensuales", auto:p => _playerTagStats(p).m >= 6 },
+  { id:"md6", name:"Maestro de Misión",  diff:"medium-demon", color:"#c084fc", req:"Completar 15 misiones en total", auto:p => _playerTagStats(p).missions >= 15 },
+  { id:"md7", name:"Sello de Quince",    diff:"medium-demon", color:"#a855f7", req:"Completar 15 niveles o retos en total", auto:p => _playerTagStats(p).total >= 15 },
+  { id:"md8", name:"Velocista Primero",  diff:"medium-demon", color:"#9333ea", req:"Conseguir 5 Primeros Clears", auto:p => _playerTagStats(p).fc >= 5 },
+  { id:"md9", name:"Tormenta Challenge", diff:"medium-demon", color:"#c084fc", req:"Completar 12 Challenges", auto:p => _playerTagStats(p).c >= 12 },
+  { id:"md10",name:"Número Uno",         diff:"medium-demon", color:"#a855f7", req:"Alcanzar el Top #1 del Ranking", auto:(p,idx) => idx === 0 && _playerTagStats(p).pts >= 100 },
+
+  // ===== HARD DEMON (10) =====
+  { id:"hd1", name:"Demon Slayer",       diff:"hard-demon", color:"#ef4444", req:"Completar 1 nivel o reto Hard Demon", auto:p => _playerTagStats(p).hasDiff("hard-demon") },
+  { id:"hd2", name:"Acero Vivo",         diff:"hard-demon", color:"#dc2626", req:"Alcanzar 2,000 puntos totales", auto:p => _playerTagStats(p).pts >= 2000 },
+  { id:"hd3", name:"Doble Hard Demon",   diff:"hard-demon", color:"#f87171", req:"Completar 2 Hard Demons", auto:p => _playerTagStats(p).countDiff("hard-demon") >= 2 },
+  { id:"hd4", name:"Verificador H-Demon",diff:"hard-demon", color:"#ef4444", req:"Verificar 1 Hard Demon", auto:p => _playerTagStats(p).hasVerDiff("hard-demon") },
+  { id:"hd5", name:"Racha de Veinte",    diff:"hard-demon", color:"#dc2626", req:"Completar 20 niveles o retos en total", auto:p => _playerTagStats(p).total >= 20 },
+  { id:"hd6", name:"Maestro Semanal II", diff:"hard-demon", color:"#f87171", req:"Completar 15 misiones semanales", auto:p => _playerTagStats(p).w >= 15 },
+  { id:"hd7", name:"Guardián Mensual",   diff:"hard-demon", color:"#ef4444", req:"Completar 10 misiones mensuales", auto:p => _playerTagStats(p).m >= 10 },
+  { id:"hd8", name:"Mano de Oro",        diff:"hard-demon", color:"#dc2626", req:"Conseguir 8 Primeros Clears", auto:p => _playerTagStats(p).fc >= 8 },
+  { id:"hd9", name:"Coloso de Retos",    diff:"hard-demon", color:"#f87171", req:"Sumar 1,000+ puntos en Challenge", auto:p => _playerTagStats(p).cPts >= 1000 },
+  { id:"hd10",name:"Verificador Élite",  diff:"hard-demon", color:"#ef4444", req:"Verificar 8 niveles o retos", auto:p => _playerTagStats(p).ver >= 8 },
+
+  // ===== INSANE DEMON (10) =====
+  { id:"id1", name:"Pesadilla Real",     diff:"insane-demon", color:"#b91c1c", req:"Completar 1 nivel o reto Insane Demon", auto:p => _playerTagStats(p).hasDiff("insane-demon") },
+  { id:"id2", name:"Inquebrantable",     diff:"insane-demon", color:"#991b1b", req:"Alcanzar 3,000 puntos totales", auto:p => _playerTagStats(p).pts >= 3000 },
+  { id:"id3", name:"Doble Insane Demon", diff:"insane-demon", color:"#f43f5e", req:"Completar 2 Insane Demons", auto:p => _playerTagStats(p).countDiff("insane-demon") >= 2 },
+  { id:"id4", name:"Verificador I-Demon",diff:"insane-demon", color:"#b91c1c", req:"Verificar 1 Insane Demon", auto:p => _playerTagStats(p).hasVerDiff("insane-demon") },
+  { id:"id5", name:"Leyenda Mensual",    diff:"insane-demon", color:"#991b1b", req:"Completar 15 misiones mensuales", auto:p => _playerTagStats(p).m >= 15 },
+  { id:"id6", name:"Señor de Misiones",  diff:"insane-demon", color:"#f43f5e", req:"Completar 25 misiones en total", auto:p => _playerTagStats(p).missions >= 25 },
+  { id:"id7", name:"Coleccionista Pro",  diff:"insane-demon", color:"#b91c1c", req:"Completar 25 niveles o retos en total", auto:p => _playerTagStats(p).total >= 25 },
+  { id:"id8", name:"Estrella Primero",   diff:"insane-demon", color:"#991b1b", req:"Conseguir 10 Primeros Clears", auto:p => _playerTagStats(p).fc >= 10 },
+  { id:"id9", name:"Cuatro Mil",         diff:"insane-demon", color:"#f43f5e", req:"Alcanzar 4,000 puntos totales", auto:p => _playerTagStats(p).pts >= 4000 },
+  { id:"id10",name:"Verificador Supremo",diff:"insane-demon", color:"#b91c1c", req:"Verificar 12 niveles o retos", auto:p => _playerTagStats(p).ver >= 12 },
+
+  // ===== EXTREME DEMON (10) =====
+  { id:"xd1", name:"Rey Extreme",        diff:"extreme-demon", color:"#fbbf24", req:"Completar 1 nivel o reto Extreme Demon", auto:p => _playerTagStats(p).hasDiff("extreme-demon") },
+  { id:"xd2", name:"Doble Corona XD",    diff:"extreme-demon", color:"#be123c", req:"Completar 2 Extreme Demons", auto:p => _playerTagStats(p).countDiff("extreme-demon") >= 2 },
+  { id:"xd3", name:"Verificador Extreme",diff:"extreme-demon", color:"#e11d48", req:"Verificar 1 Extreme Demon", auto:p => _playerTagStats(p).hasVerDiff("extreme-demon") },
+  { id:"xd4", name:"Cinco Mil Puntos",   diff:"extreme-demon", color:"#fbbf24", req:"Alcanzar 5,000 puntos totales", auto:p => _playerTagStats(p).pts >= 5000 },
+  { id:"xd5", name:"Inmortal Mensual",   diff:"extreme-demon", color:"#be123c", req:"Completar 20 misiones mensuales", auto:p => _playerTagStats(p).m >= 20 },
+  { id:"xd6", name:"Emperador Semanal",  diff:"extreme-demon", color:"#e11d48", req:"Completar 25 misiones semanales", auto:p => _playerTagStats(p).w >= 25 },
+  { id:"xd7", name:"Siete Mil Quinientos",diff:"extreme-demon",color:"#fbbf24", req:"Alcanzar 7,500 puntos totales", auto:p => _playerTagStats(p).pts >= 7500 },
+  { id:"xd8", name:"Quince Primeros",    diff:"extreme-demon", color:"#be123c", req:"Conseguir 15 Primeros Clears", auto:p => _playerTagStats(p).fc >= 15 },
+  { id:"xd9", name:"Trono de 30 Clears", diff:"extreme-demon", color:"#e11d48", req:"Completar 30 niveles o retos en total", auto:p => _playerTagStats(p).total >= 30 },
+  { id:"xd10",name:"Dios de Hall of List",diff:"extreme-demon",color:"#fbbf24", req:"Alcanzar 10,000 puntos totales", auto:p => _playerTagStats(p).pts >= 10000 }
 ];
 
 var tagsState = { autoEnabled:true, customTags:[], manualGrants:{}, logs:[] };
@@ -4156,12 +4357,12 @@ function renderPlayerFlairsHtml(p, rankIdx, limit=4, isPodium=false){
   return `<div class="${isPodium ? "podium-flairs" : "profile-flairs-wrap"}">${show.map(t => flairChipHtml(t)).join("")}</div>`;
 }
 function renderPlayerProfileFlairsHtml(p, rankIdx){
-  const earned = getPlayerEarnedTags(p, rankIdx);
-  if (!earned.length) return "";
+  const best = getPlayerEarnedTags(p, rankIdx).slice(0, 12);
+  if (!best.length) return "";
   const visibleLimit = 3;
-  const top = earned.slice(0, visibleLimit).map(t => flairChipHtml(t)).join("");
-  const rest = earned.slice(visibleLimit).map(t => flairChipHtml(t, "pf-extra")).join("");
-  const extraCount = earned.length - visibleLimit;
+  const top = best.slice(0, visibleLimit).map(t => flairChipHtml(t)).join("");
+  const rest = best.slice(visibleLimit).map(t => flairChipHtml(t, "pf-extra")).join("");
+  const extraCount = best.length - visibleLimit;
   const moreBtn = extraCount > 0 ? `<button type="button" class="pf-more-btn" onclick="this.parentElement.classList.toggle('expanded');this.textContent=this.parentElement.classList.contains('expanded')?'Ocultar':'Ver más (+${extraCount})'">Ver más (+${extraCount})</button>` : "";
   return `<div class="profile-flairs-wrap">${top}${rest}${moreBtn}</div>`;
 }
@@ -5271,8 +5472,11 @@ async function publishAndRemoveRecordSub(subId){
   if (hasVerifier && normName(target.verifier) === normName(sub.player_name)){
     return setAdminMsg("adminPanelMsg", `"${sub.player_name}" ya es el Verificador (100%) de "${sub.level_name}".`, false);
   }
-  const isFirst = (recs.length + (hasVerifier ? 1 : 0)) === 0;
-  recs.push({ player: sub.player_name, pct: Number(sub.pct || 100), first: isFirst });
+  const subPct = Number(sub.pct || 100);
+  const isClear = subPct >= MIN_PCT_TO_CLEAR;
+  const priorClears = recs.filter(r => Number(r.pct || 0) >= MIN_PCT_TO_CLEAR).length + (hasVerifier ? 1 : 0);
+  const isFirst = isClear && priorClears === 0;
+  recs.push({ player: sub.player_name, pct: subPct, first: isFirst });
   try {
     const res = await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(sub.category)}&name=eq.${encodeURIComponent(sub.level_name)}`, {
       method: "PATCH",
@@ -5286,7 +5490,7 @@ async function publishAndRemoveRecordSub(subId){
       headers: { apikey:key, Authorization:"Bearer " + adminToken }
     });
     SFX.success();
-    setAdminMsg("adminPanelMsg", `✓ Récord de ${sub.player_name} (${sub.pct}%) publicado en "${sub.level_name}"${isFirst ? " (Primer Vencedor)" : ""} y eliminado de la bandeja.`, true);
+    setAdminMsg("adminPanelMsg", `✓ Récord de ${sub.player_name} (${subPct}%) publicado en "${sub.level_name}"${isFirst ? " (Primer Vencedor)" : (!isClear ? " (Progreso · 0 pts)" : "")} y eliminado de la bandeja.`, true);
     await loadFromSupabase();
     populateAdminSelects();
     renderAdminManageList();
@@ -5361,9 +5565,11 @@ function renderManageRecordsEditor(){
   box.querySelectorAll("[data-re-pct]").forEach(inp => inp.addEventListener("input", () => {
     const i = Number(inp.dataset.rePct);
     _recEditState.records[i].pct = Math.max(1, Math.min(100, Number(inp.value || 0)));
+    if (_recEditState.records[i].pct < MIN_PCT_TO_CLEAR) _recEditState.records[i].first = false;
   }));
   box.querySelectorAll("[data-re-fc]").forEach(b => b.addEventListener("click", () => {
     const i = Number(b.dataset.reFc);
+    if (Number(_recEditState.records[i].pct || 0) < MIN_PCT_TO_CLEAR) return setAdminMsg("adminPanelMsg", "Solo un récord al 100% puede ser Primer Clear.", false);
     const nextVal = !_recEditState.records[i].first;
     _recEditState.records.forEach(r => r.first = false);
     _recEditState.records[i].first = nextVal;
@@ -5412,6 +5618,181 @@ function renderManageRecordsEditor(){
     } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
   });
 }
+
+
+/* ================= SISTEMA DE 20 MARCOS ANIMADOS (SIN TOCAR SUPABASE) ================= */
+var FRAMES_STORAGE_KEY = "hal_player_frames_v1";
+var HAL_FRAMES_CATALOG = [
+  { id:"amatista",        name:"Amatista" },
+  { id:"tidal-wave",      name:"Tidal Wave" },
+  { id:"acheron",         name:"Acheron" },
+  { id:"slaughterhouse",  name:"Slaughterhouse" },
+  { id:"avernus",         name:"Avernus" },
+  { id:"tartarus",        name:"Tartarus" },
+  { id:"bloodbath",       name:"Bloodbath" },
+  { id:"kyouki",          name:"Kyouki" },
+  { id:"sonic-wave",      name:"Sonic Wave" },
+  { id:"silent-clubstep", name:"Silent Clubstep" },
+  { id:"firework",        name:"Firework" },
+  { id:"limbo",           name:"Limbo" },
+  { id:"zodiac",          name:"Zodiac" },
+  { id:"titanium",        name:"Titanium" },
+  { id:"bloodlust",       name:"Bloodlust" },
+  { id:"kenos",           name:"Kenos" },
+  { id:"sakupen-circles", name:"Sakupen Circles" },
+  { id:"aerial-gleam",    name:"Aerial Gleam" },
+  { id:"nullscapes",      name:"Nullscapes" },
+  { id:"solar-flare",     name:"Solar Flare" }
+];
+var playerFramesMap = {};
+try {
+  const _rf = localStorage.getItem(FRAMES_STORAGE_KEY);
+  if (_rf) playerFramesMap = JSON.parse(_rf) || {};
+} catch(e){}
+
+function savePlayerFrames(){
+  try { localStorage.setItem(FRAMES_STORAGE_KEY, JSON.stringify(playerFramesMap)); } catch(e){}
+}
+function getPlayerFrameEntry(name){
+  if (!name) return null;
+  return playerFramesMap[normName(name)] || null;
+}
+function getPlayerFrameAttr(name){
+  const e = getPlayerFrameEntry(name);
+  return (e && e.id) ? `data-frame="${escapeHtml(e.id)}"` : "";
+}
+function getPlayerCustomFrameImg(name){
+  const e = getPlayerFrameEntry(name);
+  return (e && e.customUrl) ? `<img class="fr-custom-overlay" src="${escapeHtml(e.customUrl)}" alt="" aria-hidden="true">` : "";
+}
+function applyPlayerFrameEl(el, name){
+  if (!el) return;
+  const e = getPlayerFrameEntry(name);
+  if (!e) return;
+  if (e.id) el.setAttribute("data-frame", e.id);
+  if (e.customUrl){
+    const img = document.createElement("img");
+    img.className = "fr-custom-overlay";
+    img.src = e.customUrl;
+    img.alt = "";
+    img.setAttribute("aria-hidden","true");
+    el.appendChild(img);
+  }
+}
+
+function renderFramesAdminTab(){
+  const sel = document.getElementById("framePlayerSelect");
+  const sInp = document.getElementById("framePlayerSearch");
+  const gal = document.getElementById("frameGallery");
+  const act = document.getElementById("frameActiveList");
+  const q = sInp ? String(sInp.value || "").trim().toLowerCase() : "";
+  const allP = (typeof sortedPlayers === "function" ? sortedPlayers() : []).filter(p => !q || String(p.name||"").toLowerCase().includes(q));
+
+  if (sel){
+    const prev = sel.value;
+    sel.innerHTML = allP.map(p => `<option value="${escapeHtml(p.name)}">${p.flag || "🌍"} ${escapeHtml(p.name)}</option>`).join("") || `<option value="">Sin coincidencias</option>`;
+    if (prev && allP.some(p => p.name === prev)) sel.value = prev;
+  }
+
+  const chosenName = sel ? sel.value : "";
+  const chosenEntry = chosenName ? getPlayerFrameEntry(chosenName) : null;
+
+  if (gal){
+    gal.innerHTML = HAL_FRAMES_CATALOG.map(f => {
+      const isSel = chosenEntry && chosenEntry.id === f.id;
+      return `<button type="button" class="frame-swatch ${isSel ? "selected" : ""}" data-frame="${f.id}" data-pick-frame="${f.id}">${escapeHtml(f.name)}</button>`;
+    }).join("");
+    gal.querySelectorAll("[data-pick-frame]").forEach(b => {
+      b.addEventListener("click", () => {
+        const pn = sel ? sel.value : "";
+        if (!pn) return setAdminMsg("adminPanelMsg", "Primero elige un jugador.", false);
+        playerFramesMap[normName(pn)] = { name: pn, id: b.dataset.pickFrame, customUrl: "" };
+        savePlayerFrames();
+        renderFramesAdminTab();
+        if (typeof renderPlayers === "function") renderPlayers();
+        setAdminMsg("adminPanelMsg", `Marco "${b.textContent}" asignado a ${pn}.`, true);
+      });
+    });
+  }
+
+  if (act){
+    const keys = Object.keys(playerFramesMap);
+    act.innerHTML = keys.length
+      ? keys.map(k => {
+          const e = playerFramesMap[k];
+          const label = e.customUrl ? "Marco personalizado (imagen)" : ((HAL_FRAMES_CATALOG.find(x => x.id === e.id) || {}).name || e.id);
+          return `<div class="admin-list-row"><span><b>${escapeHtml(e.name || k)}</b> · ${escapeHtml(label)}</span><button type="button" class="admin-del-btn" data-rm-frame="${escapeHtml(k)}">Quitar</button></div>`;
+        }).join("")
+      : `<div class="cleared-empty">Aún no hay marcos asignados.</div>`;
+    act.querySelectorAll("[data-rm-frame]").forEach(b => b.addEventListener("click", () => {
+      delete playerFramesMap[b.dataset.rmFrame];
+      savePlayerFrames();
+      renderFramesAdminTab();
+      if (typeof renderPlayers === "function") renderPlayers();
+    }));
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const sInp = document.getElementById("framePlayerSearch");
+  const sel = document.getElementById("framePlayerSelect");
+  const rmBtn = document.getElementById("frameRemoveBtn");
+  const upBtn = document.getElementById("frameCustomUploadBtn");
+  const fInp = document.getElementById("frameCustomFile");
+  const uInp = document.getElementById("frameCustomUrl");
+  const apBtn = document.getElementById("frameCustomApplyBtn");
+  const st = document.getElementById("frameCustomStatus");
+
+  if (sInp) sInp.addEventListener("input", renderFramesAdminTab);
+  if (sel) sel.addEventListener("change", renderFramesAdminTab);
+  if (rmBtn) rmBtn.addEventListener("click", () => {
+    const pn = sel ? sel.value : "";
+    if (!pn) return;
+    delete playerFramesMap[normName(pn)];
+    savePlayerFrames();
+    renderFramesAdminTab();
+    if (typeof renderPlayers === "function") renderPlayers();
+    setAdminMsg("adminPanelMsg", `Marco quitado a ${pn}.`, true);
+  });
+  if (upBtn && fInp){
+    upBtn.addEventListener("click", () => fInp.click());
+    fInp.addEventListener("change", async () => {
+      const f = fInp.files && fInp.files[0];
+      if (!f) return;
+      if (st) st.textContent = "Subiendo marco...";
+      upBtn.disabled = true;
+      try {
+        // Upload raw file if GIF to preserve animation, otherwise WebP
+        let urlOut;
+        if (f.type === "image/gif"){
+          const { url, key } = sbConfig();
+          const sn = `frame_${Date.now()}.gif`;
+          const res = await fetch(`${url}/storage/v1/object/hal-images/${sn}`, {
+            method:"POST", headers:{ apikey:key, Authorization:"Bearer " + (adminToken || key), "Content-Type":"image/gif", "x-upsert":"true" }, body:f
+          });
+          if (!res.ok) throw new Error("No se pudo subir el GIF.");
+          urlOut = `${url}/storage/v1/object/public/hal-images/${sn}`;
+        } else {
+          urlOut = await uploadImageToSupabase(f, "frame", 1100);
+        }
+        if (uInp) uInp.value = urlOut;
+        if (st) st.textContent = "Marco subido. Dale 'Aplicar al jugador'.";
+      } catch(err){ if (st) st.textContent = err.message; }
+      finally { upBtn.disabled = false; }
+    });
+  }
+  if (apBtn) apBtn.addEventListener("click", () => {
+    const pn = sel ? sel.value : "";
+    const cu = uInp ? uInp.value.trim() : "";
+    if (!pn) return setAdminMsg("adminPanelMsg", "Elige un jugador.", false);
+    if (!cu) return setAdminMsg("adminPanelMsg", "Sube o pega el enlace del marco primero.", false);
+    playerFramesMap[normName(pn)] = { name: pn, id: "", customUrl: cu };
+    savePlayerFrames();
+    renderFramesAdminTab();
+    if (typeof renderPlayers === "function") renderPlayers();
+    setAdminMsg("adminPanelMsg", `Marco personalizado aplicado a ${pn}.`, true);
+  });
+});
 
 /* ================= ARRANQUE ================= */
 renderLevels("");
