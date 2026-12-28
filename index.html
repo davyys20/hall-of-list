@@ -1327,21 +1327,21 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
 /* ===== 5 Marcos Esculpidos Neón Animados (Estilo Demonlist / Chevron Wings) ===== */
 @keyframes hfPulse{
-  0%,100%{filter:drop-shadow(0 0 8px var(--f-glow)) drop-shadow(0 0 18px var(--f-glow))}
-  50%{filter:drop-shadow(0 0 14px var(--f-core)) drop-shadow(0 0 30px var(--f-glow))}
+  0%,100%{filter:drop-shadow(0 0 6px var(--f-glow)) drop-shadow(0 0 14px var(--f-glow))}
+  50%{filter:drop-shadow(0 0 12px var(--f-core)) drop-shadow(0 0 24px var(--f-glow))}
 }
 @keyframes hfTwinkle{
   0%,100%{opacity:.22;transform:scale(.68) rotate(0deg)}
-  45%{opacity:1;transform:scale(1.18) rotate(12deg)}
-  70%{opacity:.55;transform:scale(.9) rotate(-6deg)}
+  45%{opacity:1;transform:scale(1.15) rotate(12deg)}
+  70%{opacity:.55;transform:scale(.88) rotate(-6deg)}
 }
 @keyframes hfBeam{
-  0%,100%{opacity:.48;transform:scaleX(.92)}
+  0%,100%{opacity:.52;transform:scaleX(.92)}
   50%{opacity:1;transform:scaleX(1.06)}
 }
 @keyframes hfSheen{
   0%{transform:translateX(-140%) skewX(-22deg);opacity:0}
-  18%{opacity:.34}
+  18%{opacity:.30}
   42%{transform:translateX(240%) skewX(-22deg);opacity:0}
   100%{transform:translateX(240%) skewX(-22deg);opacity:0}
 }
@@ -1350,8 +1350,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   100%{transform:rotate(360deg)}
 }
 @keyframes hfRingPulse{
-  0%,100%{box-shadow:0 0 16px var(--f-glow),0 0 34px color-mix(in srgb,var(--f-core) 45%,transparent),inset 0 0 10px var(--f-core)}
-  50%{box-shadow:0 0 26px var(--f-core),0 0 50px var(--f-glow),inset 0 0 16px var(--f-hi)}
+  0%,100%{box-shadow:0 0 14px var(--f-glow),0 0 28px color-mix(in srgb,var(--f-core) 42%,transparent),inset 0 0 8px var(--f-core)}
+  50%{box-shadow:0 0 22px var(--f-core),0 0 42px var(--f-glow),inset 0 0 12px var(--f-hi)}
 }
 
 /* Color palettes for the 5 sculpted editions */
@@ -1361,77 +1361,82 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 [data-frame="oro"]{--f-core:#fbbf24;--f-hi:#fef08a;--f-mid:#d97706;--f-deep:#291402;--f-glow:rgba(245,158,11,.70)}
 [data-frame="esmeralda"]{--f-core:#10f99b;--f-hi:#a7f3d0;--f-mid:#059669;--f-deep:#022115;--f-glow:rgba(16,185,129,.68)}
 
-/* Host cards (Ranking row, Podium card, Profile Banner) */
+/* Host cards: Ranking row, Podium card, Preview button */
 [data-frame]{
   position:relative!important;
   overflow:visible!important;
   border:none!important;
   background:radial-gradient(ellipse at 50% 50%, color-mix(in srgb,var(--f-core) 14%,#07030f) 0%, var(--f-deep) 55%, #06030d 100%)!important;
-  box-shadow:0 0 22px color-mix(in srgb,var(--f-core) 34%,transparent), 0 10px 30px rgba(0,0,0,.52)!important;
+  box-shadow:0 0 20px color-mix(in srgb,var(--f-core) 32%,transparent), 0 8px 26px rgba(0,0,0,.48)!important;
   border-radius:14px!important;
   isolation:isolate;
 }
-[data-frame] > *:not(.hf-frame-layer):not(.fr-custom-overlay){position:relative;z-index:3}
-[data-frame].profile-banner{
-  padding:2.35rem 2.8rem 1.85rem!important;
-  margin-bottom:1.15rem!important;
+/* NEVER touch position:absolute on frame overlay elements! */
+[data-frame] > *:not(.hf-frame-layer):not(.hf-spark):not(.hf-beam):not(.hf-sheen-clip):not(.fr-custom-overlay){
+  position:relative;
+  z-index:3;
 }
 [data-frame].card{
-  padding:.95rem 2.2rem!important;
+  padding:.92rem 2.35rem!important;
 }
 [data-frame].podium-card{
   padding:1.55rem 1.25rem 1.35rem!important;
 }
+/* Clean outer border on opened Profile Banner (doesn't touch or push anything inside) */
+[data-frame].profile-banner{
+  border:2px solid var(--f-core)!important;
+  box-shadow:0 0 22px var(--f-glow), 0 0 42px color-mix(in srgb,var(--f-core) 28%,transparent), inset 0 0 22px color-mix(in srgb,var(--f-core) 16%,transparent)!important;
+}
 
-/* Sculpted SVG + Beam + Sparkle Layer */
+/* Sculpted SVG + Beam + Sparkle Layer — STRICTLY position:absolute */
 .hf-frame-layer{
-  position:absolute;
-  inset:-6px -18px;
-  pointer-events:none;
-  z-index:2;
-  overflow:visible;
+  position:absolute!important;
+  inset:-6px -18px!important;
+  pointer-events:none!important;
+  z-index:2!important;
+  overflow:visible!important;
   animation:hfPulse 3.2s ease-in-out infinite;
 }
-[data-frame].profile-banner .hf-frame-layer{inset:-8px -22px}
-[data-frame].podium-card .hf-frame-layer{inset:-6px -10px}
-.hf-frame-svg{width:100%;height:100%;display:block;overflow:visible}
+[data-frame].podium-card .hf-frame-layer{inset:-6px -10px!important}
+.hf-frame-svg{width:100%!important;height:100%!important;display:block!important;overflow:visible!important}
 
 /* Sweeping light sheen inside the frame bounds */
 .hf-sheen-clip{
-  position:absolute;inset:2px;border-radius:12px;overflow:hidden;pointer-events:none;z-index:1;
+  position:absolute!important;inset:2px!important;border-radius:12px!important;overflow:hidden!important;pointer-events:none!important;z-index:1!important;
 }
 .hf-sheen-clip::before{
   content:"";position:absolute;top:-20%;bottom:-20%;width:28%;
-  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--f-hi) 42%,transparent) 50%,transparent 100%);
+  background:linear-gradient(90deg,transparent 0%,color-mix(in srgb,var(--f-hi) 40%,transparent) 50%,transparent 100%);
   animation:hfSheen 5.2s ease-in-out infinite;
 }
 
 /* Horizontal side laser flare beams */
 .hf-beam{
-  position:absolute;top:50%;height:2px;width:44px;margin-top:-1px;pointer-events:none;z-index:1;
+  position:absolute!important;top:50%!important;height:2px!important;width:44px!important;margin-top:-1px!important;pointer-events:none!important;z-index:1!important;
   background:linear-gradient(90deg,transparent,var(--f-core),var(--f-hi));
   box-shadow:0 0 10px var(--f-core),0 0 20px var(--f-glow);
   animation:hfBeam 2.6s ease-in-out infinite;
 }
-.hf-beam.left{left:-34px;transform-origin:right center}
-.hf-beam.right{right:-34px;background:linear-gradient(270deg,transparent,var(--f-core),var(--f-hi));transform-origin:left center}
-[data-frame].podium-card .hf-beam{width:24px}
-[data-frame].podium-card .hf-beam.left{left:-18px}
-[data-frame].podium-card .hf-beam.right{right:-18px}
+.hf-beam.left{left:-34px!important;transform-origin:right center}
+.hf-beam.right{right:-34px!important;background:linear-gradient(270deg,transparent,var(--f-core),var(--f-hi));transform-origin:left center}
+[data-frame].podium-card .hf-beam{width:22px!important}
+[data-frame].podium-card .hf-beam.left{left:-16px!important}
+[data-frame].podium-card .hf-beam.right{right:-16px!important}
 
-/* Twinkling 4-point star sparkles */
+/* Twinkling 4-point star sparkles — strictly tiny & absolute */
 .hf-spark{
-  position:absolute;width:13px;height:13px;pointer-events:none;z-index:4;
+  position:absolute!important;width:12px!important;height:12px!important;pointer-events:none!important;z-index:4!important;
   color:var(--f-hi);filter:drop-shadow(0 0 6px var(--f-core));
   animation:hfTwinkle 2.8s ease-in-out infinite;
+  display:block!important;line-height:0!important;
 }
-.hf-spark svg{width:100%;height:100%;display:block}
-.hf-spark.s1{top:-6px;left:10%;animation-delay:.1s;width:12px;height:12px}
-.hf-spark.s2{bottom:-7px;left:18%;animation-delay:.9s;width:10px;height:10px}
-.hf-spark.s3{top:-7px;right:14%;animation-delay:1.4s;width:14px;height:14px}
-.hf-spark.s4{bottom:-6px;right:8%;animation-delay:2.1s;width:11px;height:11px}
+.hf-spark svg{width:100%!important;height:100%!important;display:block!important}
+.hf-spark.s1{top:-6px!important;left:10%!important;animation-delay:.1s}
+.hf-spark.s2{bottom:-6px!important;left:18%!important;animation-delay:.9s;width:10px!important;height:10px!important}
+.hf-spark.s3{top:-7px!important;right:14%!important;animation-delay:1.4s;width:13px!important;height:13px!important}
+.hf-spark.s4{bottom:-6px!important;right:8%!important;animation-delay:2.1s;width:10px!important;height:10px!important}
 
-/* ===== Avatar Ring Esculpido para el Perfil Abierto ===== */
+/* ===== Anillo Redondo Esculpido para la Foto del Perfil Abierto ===== */
 [data-frame] .avatar-ring{
   position:relative!important;
   width:132px!important;height:132px!important;
@@ -1451,20 +1456,19 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   filter:drop-shadow(0 0 8px var(--f-core));
 }
 [data-frame] .avatar-ring::after{
-  content:"";position:absolute;inset:-10px;border-radius:50%;pointer-events:none;
-  border:1.5px solid color-mix(in srgb,var(--f-hi) 65%,transparent);
-  clip-path:polygon(50% 0%,56% 6%,94% 44%,100% 50%,94% 56%,56% 94%,50% 100%,44% 94%,6% 56%,0% 50%,6% 44%,44% 6%);
-  opacity:.72;
-  filter:drop-shadow(0 0 6px var(--f-core));
+  content:"";position:absolute;inset:-11px;border-radius:50%;pointer-events:none;
+  border:1.5px solid color-mix(in srgb,var(--f-hi) 75%,transparent);
+  box-shadow:0 0 10px var(--f-glow), inset 0 0 6px var(--f-glow);
+  opacity:.82;
 }
 [data-frame] .avatar-ring .avatar-lg{
   width:100%!important;height:100%!important;border-radius:50%!important;
   position:relative;z-index:2;
   border:2px solid var(--f-hi)!important;
-  box-shadow:inset 0 0 12px color-mix(in srgb,var(--f-core) 55%,transparent);
+  box-shadow:inset 0 0 10px color-mix(in srgb,var(--f-core) 50%,transparent);
 }
 
-.fr-custom-overlay{position:absolute;inset:-4px;width:calc(100% + 8px);height:calc(100% + 8px);object-fit:fill;pointer-events:none;border-radius:inherit;z-index:2;opacity:.92}
+.fr-custom-overlay{position:absolute!important;inset:-4px!important;width:calc(100% + 8px)!important;height:calc(100% + 8px)!important;object-fit:fill;pointer-events:none;border-radius:inherit;z-index:2;opacity:.92}
 
 /* ===== Admin Marcos UI (5 Diseños Esculpidos) ===== */
 .frame-dims-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:.55rem;margin-bottom:.9rem}
@@ -1487,11 +1491,9 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .frame-preview-badge{font-size:.72rem;font-weight:800;padding:.28rem .62rem;border-radius:999px;background:rgba(0,0,0,.45);border:1px solid color-mix(in srgb,var(--f-hi) 55%,transparent);color:var(--f-hi);white-space:nowrap}
 
 @media (max-width:640px){
-  [data-frame].profile-banner{padding:1.6rem 1.2rem 1.4rem!important}
   [data-frame].card{padding:.85rem 1.15rem!important}
-  .hf-beam{display:none}
-  .hf-frame-layer{inset:-5px -8px}
-  [data-frame].profile-banner .hf-frame-layer{inset:-5px -8px}
+  .hf-beam{display:none!important}
+  .hf-frame-layer{inset:-5px -8px!important}
   .frame-gallery{padding:.25rem .45rem}
   .frame-preview-btn{padding:.9rem 1.15rem!important}
 }
@@ -3140,8 +3142,8 @@ function renderPlayers(){
     matches.forEach(({ p, idx }) => {
       const card = document.createElement("div");
       card.className = "card";
-      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `<div class="rank-plain">#${idx + 1}</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="mission-mini-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></span></div><div class="card-meta"><span class="pts">${p.points.toLocaleString()} pts</span> · <span class="hr-label">Lista:</span> ${escapeHtml(p.hardest || "—")} · <span class="hr-label c">Challenge:</span> ${escapeHtml(p.hardestChallenge || "—")}</div></div>`;
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.addEventListener("click", () => { SFX.open(); renderPlayer(idx); });
       wrap.appendChild(card);
     });
@@ -3155,8 +3157,8 @@ function renderPlayers(){
     top3.forEach((p, i) => {
       const card = document.createElement("div");
       card.className = `podium-card p-${i + 1}`;
-      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `${i === 0 ? CROWN_SVG : ""}<div class="podium-pos">${i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce"}</div><img class="podium-avatar" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div><div class="podium-pts">${p.points.toLocaleString()} pts</div><div class="podium-hardest-pair"><div class="ph-row"><span class="ph-tag l">Lista</span><span class="ph-val">${escapeHtml(p.hardest || "—")}</span></div><div class="ph-row"><span class="ph-tag c">Challenge</span><span class="ph-val">${escapeHtml(p.hardestChallenge || "—")}</span></div></div>${typeof renderPlayerFlairsHtml === "function" ? renderPlayerFlairsHtml(p, i, 4, true) : ""}<div class="podium-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></div>`;
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.addEventListener("mouseenter", () => SFX.hover());
       card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
       podium.appendChild(card);
@@ -3171,8 +3173,8 @@ function renderPlayers(){
       const i = idx + 3;
       const card = document.createElement("div");
       card.className = "card";
-      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.innerHTML = `<div class="rank-plain">#${i + 1}</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="mission-mini-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></span></div><div class="card-meta"><span class="pts">${p.points.toLocaleString()} pts</span> · <span class="hr-label">Lista:</span> ${escapeHtml(p.hardest || "—")} · <span class="hr-label c">Challenge:</span> ${escapeHtml(p.hardestChallenge || "—")}</div></div>`;
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
       card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
       wrap.appendChild(card);
     });
@@ -3217,7 +3219,7 @@ function renderPlayer(i){
     : `<div class="cleared-empty">Aún no ha completado misiones.</div>`;
 
   box.innerHTML = `
-    <div class="profile-banner ${rankCls}" ${typeof getPlayerFrameAttr === "function" ? getPlayerFrameAttr(p.name) : ""}>${typeof getPlayerSculptedFrameHtml === "function" ? getPlayerSculptedFrameHtml(p.name) : ""}${typeof getPlayerCustomFrameImg === "function" ? getPlayerCustomFrameImg(p.name) : ""}
+    <div class="profile-banner ${rankCls}" ${typeof getPlayerFrameAttr === "function" ? getPlayerFrameAttr(p.name) : ""}>${typeof getPlayerCustomFrameImg === "function" ? getPlayerCustomFrameImg(p.name) : ""}
       ${i === 0 ? CROWN_SVG : ""}
       <div class="avatar-ring"><img class="avatar-lg" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"></div>
       <div class="profile-name">${p.flag} ${escapeHtml(p.name)}</div>
