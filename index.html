@@ -2279,6 +2279,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <div style="display:flex;gap:.5rem;flex-wrap:wrap;margin-bottom:.7rem">
           <input type="text" class="manage-search-input" id="framePlayerSearch" placeholder="🔍 Buscar jugador..." style="flex:1;min-width:160px;margin:0">
           <select id="framePlayerSelect" style="flex:1;min-width:160px"></select>
+          <button type="button" class="sub-btn ok" id="frameSyncAllBtn" style="font-weight:800">💾 Confirmar y Guardar</button>
           <button type="button" class="sub-btn bad" id="frameRemoveBtn">Quitar marco</button>
         </div>
 
@@ -6103,25 +6104,24 @@ async function loadPlayerFramesFromSupabase(){
     const res = await fetch(`${url}/rest/v1/hal_player_frames?select=*`, { headers:{ apikey:key } });
     if (!res.ok) return;
     const rows = await res.json();
-    if (!Array.isArray(rows)) return;
-    const remoteMap = {};
+    if (!Array.isArray(rows) || rows.length === 0) return;
     rows.forEach(r => {
       const pk = String(r.player_key || normName(r.player_name || "")).trim();
       if (!pk) return;
       const fid = String(r.frame_id || "");
       const curl = String(r.custom_url || "");
       if (curl || (fid && HAL_VALID_FRAME_IDS.has(fid))){
-        remoteMap[pk] = { name: r.player_name || pk, id: fid, customUrl: curl };
+        playerFramesMap[pk] = { name: r.player_name || pk, id: fid, customUrl: curl };
       }
     });
-    playerFramesMap = remoteMap;
     savePlayerFrames();
     if (typeof renderPlayers === "function") renderPlayers();
-    if (typeof renderFramesAdminTab === "function" && !document.getElementById("atab-frames").classList.contains("hidden")) renderFramesAdminTab();
+    const tab = document.getElementById("atab-frames");
+    if (typeof renderFramesAdminTab === "function" && tab && !tab.classList.contains("hidden")) renderFramesAdminTab();
   } catch(e){}
 }
 async function syncPlayerFrameUpsert(playerName, frameId, customUrl){
-  if (!adminToken) return false;
+  if (!adminToken) return { ok:false, error:"Inicia sesión como Admin primero." };
   try {
     const { url, key } = sbConfig();
     const pk = normName(playerName);
@@ -6130,8 +6130,29 @@ async function syncPlayerFrameUpsert(playerName, frameId, customUrl){
       headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json", Prefer:"resolution=merge-duplicates" },
       body:JSON.stringify({ player_key:pk, player_name:playerName, frame_id:frameId || "", custom_url:customUrl || "" })
     });
-    return res.ok;
-  } catch(e){ return false; }
+    if (!res.ok){
+      const txt = await res.text().catch(() => "");
+      return { ok:false, error:`HTTP ${res.status}: ${txt.slice(0,120)}` };
+    }
+    return { ok:true, error:"" };
+  } catch(e){ return { ok:false, error:e.message || "Error de red" }; }
+}
+async function syncAllLocalFramesToSupabase(){
+  const keys = Object.keys(playerFramesMap);
+  if (!keys.length) return setAdminMsg("adminPanelMsg", "Primero asigna al menos un marco a un jugador.", false);
+  let okCount = 0;
+  let lastErr = "";
+  for (const k of keys){
+    const e = playerFramesMap[k];
+    const r = await syncPlayerFrameUpsert(e.name || k, e.id || "", e.customUrl || "");
+    if (r.ok) okCount++; else lastErr = r.error;
+  }
+  if (okCount === keys.length){
+    if (typeof SFX !== "undefined" && SFX.success) SFX.success();
+    setAdminMsg("adminPanelMsg", `✓ ${okCount} marco(s) confirmados y guardados en Supabase. Ya no se quitarán al recargar ni en teléfonos.`, true);
+  } else {
+    setAdminMsg("adminPanelMsg", `Solo se sincronizaron ${okCount}/${keys.length}. Error: ${lastErr || "Ejecuta el SQL de hal_player_frames en Supabase."}`, false);
+  }
 }
 async function syncPlayerFrameDelete(playerKey){
   if (!adminToken) return false;
@@ -6484,10 +6505,10 @@ function renderFramesAdminTab(){
         savePlayerFrames();
         renderFramesAdminTab();
         if (typeof renderPlayers === "function") renderPlayers();
-        syncPlayerFrameUpsert(pn, b.dataset.pickFrame, "").then(ok => {
-          setAdminMsg("adminPanelMsg", ok
-            ? `✓ Marco "#${fObj ? fObj.rank : ""} ${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn} y sincronizado (visible en móvil y PC).`
-            : `Marco asignado en este navegador. Ejecuta el SQL de hal_player_frames en Supabase para que se vea en teléfonos.`, ok);
+        syncPlayerFrameUpsert(pn, b.dataset.pickFrame, "").then(r => {
+          setAdminMsg("adminPanelMsg", r.ok
+            ? `✓ Marco "#${fObj ? fObj.rank : ""} ${fObj ? fObj.name : b.dataset.pickFrame}" asignado a ${pn} y guardado en Supabase (visible en móvil y PC).`
+            : `Guardado localmente, pero falló Supabase (${r.error}). Verifica el SQL de hal_player_frames.`, r.ok);
         });
       });
     });
@@ -6536,6 +6557,8 @@ document.addEventListener("DOMContentLoaded", () => {
   if (tSel) tSel.addEventListener("change", () => { _frameVisibleLimit = 20; renderFramesAdminTab(); });
   if (sortBtn) sortBtn.addEventListener("click", () => { _frameSortDesc = !_frameSortDesc; renderFramesAdminTab(); });
   if (sel) sel.addEventListener("change", renderFramesAdminTab);
+  const syncAllBtn = document.getElementById("frameSyncAllBtn");
+  if (syncAllBtn) syncAllBtn.addEventListener("click", syncAllLocalFramesToSupabase);
   if (rmBtn) rmBtn.addEventListener("click", () => {
     const pn = sel ? sel.value : "";
     if (!pn) return;
@@ -6583,10 +6606,10 @@ document.addEventListener("DOMContentLoaded", () => {
     savePlayerFrames();
     renderFramesAdminTab();
     if (typeof renderPlayers === "function") renderPlayers();
-    syncPlayerFrameUpsert(pn, "", cu).then(ok => {
-      setAdminMsg("adminPanelMsg", ok
-        ? `✓ Marco personalizado aplicado a ${pn} y sincronizado (visible en móvil y PC).`
-        : `Marco personalizado guardado localmente. Ejecuta el SQL de hal_player_frames en Supabase para verlo en teléfonos.`, ok);
+    syncPlayerFrameUpsert(pn, "", cu).then(r => {
+      setAdminMsg("adminPanelMsg", r.ok
+        ? `✓ Marco personalizado aplicado a ${pn} y guardado en Supabase (visible en móvil y PC).`
+        : `Guardado localmente, pero falló Supabase (${r.error}). Verifica el SQL de hal_player_frames.`, r.ok);
     });
   });
 });
