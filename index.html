@@ -1266,6 +1266,15 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   border-color:rgba(251,191,36,.5);
 }
 
+
+.hal-copy-row{display:flex;gap:.32rem;flex-wrap:wrap;margin:.1rem 0}
+.hal-copy-chip{
+  padding:.18rem .48rem;border-radius:7px;border:1px solid rgba(148,163,184,.28);
+  background:rgba(30,41,59,.72);color:#cbd5e1;font-size:.67rem;font-weight:800;
+  cursor:pointer;font-family:inherit;transition:all .14s ease;
+}
+.hal-copy-chip:hover{border-color:#7dd3fc;color:#fff;background:rgba(56,189,248,.22)}
+
 </style>
 </head>
 <body>
@@ -1764,8 +1773,14 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
             <input type="number" id="admDays" value="7">
           </div>
           <div class="admin-field full">
-            <label for="admThumb">Enlace de miniatura (opcional)</label>
-            <input type="text" id="admThumb" placeholder="https://...">
+            <label for="admThumb">Portada / miniatura (sube desde tu carpeta o pega link)</label>
+            <div class="submit-upload-row">
+              <input type="file" id="admThumbFileInput" accept="image/*" style="display:none">
+              <button type="button" class="submit-upload-btn" id="admThumbUploadBtn">📤 Subir portada</button>
+              <input type="text" id="admThumb" placeholder="Se llena solo al subir, o pega https://..." style="flex:1;min-width:190px">
+            </div>
+            <div id="admThumbUploadStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.22rem"></div>
+            <img id="admThumbPreview" class="submit-preview-img hidden" alt="Vista previa portada">
           </div>
           <div class="admin-field full">
             <label for="admVideo">Video de YouTube (URL o ID, opcional)</label>
@@ -3101,6 +3116,7 @@ function renderAdminManageList(){
     document.getElementById("admDuration").value = item.duration || "00:00";
     document.getElementById("admDays").value = item.days || (item.listType === "monthly" ? 30 : 7);
     document.getElementById("admThumb").value = item.thumbnail || "";
+    if (typeof syncAdmThumbPreview === "function") syncAdmThumbPreview();
     document.getElementById("admVideo").value = item.videoId || "";
     switchAdminTab("item");
     setAdminMsg("adminPanelMsg", `Editando "${item.name}".`, true);
@@ -4375,6 +4391,11 @@ function renderSubmissionsAdmin(){
           <span class="sub-pill ${stCls}">${stLbl}</span>
         </div>
       </div>
+      <div class="hal-copy-row">
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.player_name)}">📋 Usuario</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_name)}">📋 Nivel</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.video_url)}">📋 Video</button>
+      </div>
       <div class="sub-meta">
         <span>🕒 ${escapeHtml(dt)}</span>
         <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver video</a>
@@ -4404,6 +4425,7 @@ function renderSubmissionsAdmin(){
     if (plInp) plInp.value = item.player_name || "";
     const pctInp = document.getElementById("admRecPct");
     if (pctInp) pctInp.value = Number(item.pct || 100);
+    if (typeof autoSetFirstVictor === "function") autoSetFirstVictor(item.category, item.level_name);
     if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
     setAdminMsg("adminPanelMsg", `Cargado envío de "${item.player_name}" para "${item.level_name}". Revisa y dale Guardar.`, true);
   }));
@@ -4462,6 +4484,13 @@ document.addEventListener("DOMContentLoaded", () => {
       const shot = (document.getElementById("subShotUrl").value || "").trim();
 
       if (!player) return setSubMsg("Escribe tu nombre de usuario exacto de la lista.", false);
+      const _knownPlayers = new Set([
+        ...((typeof sortedPlayers === "function" ? sortedPlayers() : []).map(p => normName(p.name))),
+        ...((typeof playersData !== "undefined" ? playersData : []).map(p => normName(p.name)))
+      ]);
+      if (_knownPlayers.size > 0 && !_knownPlayers.has(normName(player))){
+        return setSubMsg(`El usuario "${player}" no existe o está mal escrito. Elige tu nombre exacto de la lista o regístrate primero en Discord.`, false);
+      }
       if (!lvlVal || !lvlVal.includes("|||")) return setSubMsg("Elige un nivel de la lista.", false);
       if (!video || !/^https?:\/\//i.test(video)) return setSubMsg("Pega un enlace de video válido (que empiece con http:// o https://).", false);
 
@@ -4682,6 +4711,14 @@ function renderLevelSubmissionsAdmin(){
           <span class="sub-pill ${stCls}">${stLbl}</span>
         </div>
       </div>
+      <div class="hal-copy-row">
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_name)}">📋 Nivel</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_id || "")}">📋 ID</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.creator_name)}">📋 Creador(es)</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.verifier_name)}">📋 Verificador</button>
+        <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.duration || "")}">📋 Duración</button>
+        ${s.thumb_url ? `<button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.thumb_url)}">📋 Portada</button>` : ""}
+      </div>
       <div class="sub-meta">
         <span>👤 Creador: <strong>${escapeHtml(s.creator_name)}</strong></span>
         <span>✔ Verificador: <strong>${escapeHtml(s.verifier_name)}</strong></span>
@@ -4859,7 +4896,7 @@ function renderModCheckPanel(){
 
   if (statusBar){
     const pills = [
-      { k:"approved", l:`✓ Aceptados (${okCnt})` },
+      { k:"approved", l:`✓ Verificados por Mods (${okCnt})` },
       { k:"rejected", l:`✕ Rechazados (${badCnt})` },
       { k:"pending", l:`⏳ Pendientes (${pendCnt})` },
       { k:"all", l:`Todos (${source.length})` }
@@ -4891,6 +4928,11 @@ function renderModCheckPanel(){
             <span class="sub-pill ${stCls}">${stLbl}</span>
           </div>
         </div>
+        <div class="hal-copy-row">
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.player_name)}">📋 Usuario</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_name)}">📋 Nivel</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.video_url)}">📋 Video</button>
+        </div>
         <div class="sub-meta">
           <span>🕒 ${escapeHtml(dt)}</span>
           <a href="${escapeHtml(s.video_url)}" target="_blank" rel="noopener">▶ Ver video</a>
@@ -4914,6 +4956,7 @@ function renderModCheckPanel(){
       const sel = document.getElementById("admRecItem"); if (sel) sel.value = `${item.category}|||${item.level_name}`;
       const pl = document.getElementById("admRecPlayer"); if (pl) pl.value = item.player_name || "";
       const pct = document.getElementById("admRecPct"); if (pct) pct.value = Number(item.pct || 100);
+      if (typeof autoSetFirstVictor === "function") autoSetFirstVictor(item.category, item.level_name);
       if (typeof updateRecItemInfoBox === "function") updateRecItemInfoBox();
       setAdminMsg("adminPanelMsg", `Cargado desde Verificación Mod: "${item.player_name}" en "${item.level_name}".`, true);
     }));
@@ -4930,6 +4973,14 @@ function renderModCheckPanel(){
             <span class="sub-pill">${escapeHtml(LVL_DEST_LABELS[s.dest_list] || s.dest_list)}</span>
             <span class="sub-pill ${stCls}">${stLbl}</span>
           </div>
+        </div>
+        <div class="hal-copy-row">
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_name)}">📋 Nivel</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.level_id || "")}">📋 ID</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.creator_name)}">📋 Creador(es)</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.verifier_name)}">📋 Verificador</button>
+          <button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.duration || "")}">📋 Duración</button>
+          ${s.thumb_url ? `<button type="button" class="hal-copy-chip" data-hcopy="${escapeHtml(s.thumb_url)}">📋 Portada</button>` : ""}
         </div>
         <div class="sub-meta">
           <span>👤 Creador: <strong>${escapeHtml(s.creator_name)}</strong></span>
@@ -4976,6 +5027,73 @@ document.addEventListener("DOMContentLoaded", () => {
   });
   const refMc = document.getElementById("admRefreshModCheckBtn");
   if (refMc) refMc.addEventListener("click", loadModCheckAll);
+});
+
+
+/* ===== Utilidades: Copiado rápido, Primer Vencedor auto y Portada en + Nivel ===== */
+function syncAdmThumbPreview(){
+  const inp = document.getElementById("admThumb");
+  const prev = document.getElementById("admThumbPreview");
+  if (!inp || !prev) return;
+  const v = (inp.value || "").trim();
+  if (v){ prev.src = v; prev.classList.remove("hidden"); }
+  else prev.classList.add("hidden");
+}
+
+function autoSetFirstVictor(list_type, levelName){
+  const fSel = document.getElementById("admRecFirst");
+  if (!fSel) return;
+  const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
+  const target = (pools[list_type] || []).find(x => x.name === levelName);
+  if (!target){ fSel.value = "false"; return; }
+  const recs = Array.isArray(target.records) ? target.records : [];
+  const isMission = (list_type === "weekly" || list_type === "monthly");
+  const hasVerifier = !isMission && typeof AUTO_INCLUDE_VERIFIER !== "undefined" && AUTO_INCLUDE_VERIFIER && !!String(target.verifier || "").trim();
+  const existingVictors = recs.length + (hasVerifier ? 1 : 0);
+  fSel.value = existingVictors === 0 ? "true" : "false";
+}
+
+document.addEventListener("click", (e) => {
+  const btn = e.target && e.target.closest ? e.target.closest("[data-hcopy]") : null;
+  if (!btn) return;
+  const val = btn.dataset.hcopy || "";
+  if (!val) return;
+  const orig = btn.textContent;
+  const done = () => { btn.textContent = "✓ Copiado"; setTimeout(() => { btn.textContent = orig; }, 1100); };
+  if (navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(val).then(done).catch(() => { done(); });
+  } else {
+    const ta = document.createElement("textarea"); ta.value = val; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); } catch(_){}
+    ta.remove(); done();
+  }
+});
+
+document.addEventListener("DOMContentLoaded", () => {
+  const upBtn = document.getElementById("admThumbUploadBtn");
+  const fInp = document.getElementById("admThumbFileInput");
+  const thInp = document.getElementById("admThumb");
+  const upSt = document.getElementById("admThumbUploadStatus");
+  if (upBtn && fInp){
+    upBtn.addEventListener("click", () => fInp.click());
+    fInp.addEventListener("change", async () => {
+      const f = fInp.files && fInp.files[0];
+      if (!f) return;
+      if (upSt) upSt.textContent = "Optimizando y subiendo portada...";
+      upBtn.disabled = true;
+      try {
+        const publicUrl = await uploadImageToSupabase(f, "cover", 960);
+        if (thInp) thInp.value = publicUrl;
+        syncAdmThumbPreview();
+        if (upSt) upSt.textContent = "Portada subida y lista (WebP).";
+      } catch(err){
+        if (upSt) upSt.textContent = err.message;
+      } finally {
+        upBtn.disabled = false;
+      }
+    });
+  }
+  if (thInp) thInp.addEventListener("input", syncAdmThumbPreview);
 });
 
 /* ================= ARRANQUE ================= */
