@@ -5311,10 +5311,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
       const [category, level_name] = lvlVal.split("|||");
       const dupKey = `${normName(player)}||${normName(level_name)}`;
-      let sent = [];
-      try { sent = JSON.parse(localStorage.getItem(SUB_SENT_KEY) || "[]"); } catch(e){}
-      if (sent.includes(dupKey)){
-        return setSubMsg("Ya enviaste este nivel con ese usuario. Espera a que el Admin lo revise.", false);
+      const sentMap = readSentTimeMap(SUB_SENT_KEY);
+      const lastDupTs = Number(sentMap[dupKey] || 0);
+      const dupWaitMs = LVL_SUB_RESEND_MS - (Date.now() - lastDupTs);
+      if (lastDupTs > 0 && dupWaitMs > 0){
+        const mins = Math.floor(dupWaitMs / 60000);
+        const secs = Math.ceil((dupWaitMs % 60000) / 1000);
+        return setSubMsg(`Ya enviaste este récord hace poco. Si fue rechazado o corregiste algo, podrás reenviarlo en ${mins}:${String(secs).padStart(2,"0")}.`, false);
       }
 
       const lastTs = Number(localStorage.getItem(SUB_COOLDOWN_KEY) || 0);
@@ -5338,9 +5341,9 @@ document.addEventListener("DOMContentLoaded", () => {
           })
         });
         if (!res.ok) throw new Error("No se pudo enviar. Verifica que la tabla hal_submissions ya esté creada en Supabase.");
-        sent.push(dupKey);
+        sentMap[dupKey] = Date.now();
+        saveSentTimeMap(SUB_SENT_KEY, sentMap);
         try {
-          localStorage.setItem(SUB_SENT_KEY, JSON.stringify(sent));
           localStorage.setItem(SUB_COOLDOWN_KEY, String(Date.now()));
         } catch(e){}
         SFX.success();
@@ -5398,6 +5401,23 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ================= SISTEMA ENVIAR NIVEL / FAMOUS + BANDEJA ADMIN ================= */
 var LVL_SUB_COOLDOWN_KEY = "hal_last_lvlsub_ts";
 var LVL_SUB_SENT_KEY = "hal_sent_lvlsubs_v1";
+var LVL_SUB_RESEND_MS = 10 * 60 * 1000; // 10 min para reenviar un nivel rechazado/eliminado
+
+function readSentTimeMap(storageKey){
+  try {
+    const raw = JSON.parse(localStorage.getItem(storageKey) || "{}");
+    if (Array.isArray(raw)){
+      // Migrar formato antiguo (bloqueo permanente) con timestamp 0 para que ya puedan reenviar
+      const m = {};
+      raw.forEach(k => { if (typeof k === "string") m[k] = 0; });
+      return m;
+    }
+    return (raw && typeof raw === "object") ? raw : {};
+  } catch(e){ return {}; }
+}
+function saveSentTimeMap(storageKey, map){
+  try { localStorage.setItem(storageKey, JSON.stringify(map || {})); } catch(e){}
+}
 var levelSubmissionsData = [];
 var lvlSubsFilter = "pending";
 var currentLvlSubmitKind = "standard";
@@ -5644,10 +5664,13 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!video_url || !/^https?:\/\//i.test(video_url)) return setLvlSubMsg("Pega un enlace de verificación de YouTube válido.", false);
 
       const dupKey = `${dest_list}||${normName(level_name)}`;
-      let sent = [];
-      try { sent = JSON.parse(localStorage.getItem(LVL_SUB_SENT_KEY) || "[]"); } catch(e){}
-      if (sent.includes(dupKey)){
-        return setLvlSubMsg("Ya enviaste este nivel. No hagas spam, espera a que lo revisen.", false);
+      const sentMap = readSentTimeMap(LVL_SUB_SENT_KEY);
+      const lastDupTs = Number(sentMap[dupKey] || 0);
+      const dupWaitMs = LVL_SUB_RESEND_MS - (Date.now() - lastDupTs);
+      if (lastDupTs > 0 && dupWaitMs > 0){
+        const mins = Math.floor(dupWaitMs / 60000);
+        const secs = Math.ceil((dupWaitMs % 60000) / 1000);
+        return setLvlSubMsg(`Ya enviaste este nivel hace poco. Si fue rechazado o ya lo corregiste, podrás reenviarlo en ${mins}:${String(secs).padStart(2,"0")}.`, false);
       }
 
       const lastTs = Number(localStorage.getItem(LVL_SUB_COOLDOWN_KEY) || 0);
@@ -5659,9 +5682,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       sendBtn.disabled = true;
-      setLvlSubMsg("Enviando nivel...", true);
+      setLvlSubMsg("Verificando y enviando nivel...", true);
       try {
         const { url, key } = sbConfig();
+        try {
+          const chk = await fetch(`${url}/rest/v1/hal_level_submissions?select=id,level_name&dest_list=eq.${encodeURIComponent(dest_list)}&status=eq.pending`, {
+            headers: { apikey: key, Authorization: "Bearer " + key }
+          });
+          if (chk.ok){
+            const pendRows = await chk.json();
+            if (Array.isArray(pendRows) && pendRows.some(r => normName(r.level_name) === normName(level_name))){
+              sendBtn.disabled = false;
+              return setLvlSubMsg("Este nivel ya está en revisión. No hagas spam, espera a que el Admin lo revise.", false);
+            }
+          }
+        } catch(_){}
         const res = await fetch(`${url}/rest/v1/hal_level_submissions`, {
           method: "POST",
           headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -5675,9 +5710,9 @@ document.addEventListener("DOMContentLoaded", () => {
           try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
           throw new Error(`No se pudo enviar (${res.status}): ${detail || "Ejecuta el SQL de hal_level_submissions en Supabase."}`);
         }
-        sent.push(dupKey);
+        sentMap[dupKey] = Date.now();
+        saveSentTimeMap(LVL_SUB_SENT_KEY, sentMap);
         try {
-          localStorage.setItem(LVL_SUB_SENT_KEY, JSON.stringify(sent));
           localStorage.setItem(LVL_SUB_COOLDOWN_KEY, String(Date.now()));
         } catch(e){}
         SFX.success();
@@ -6768,6 +6803,198 @@ document.addEventListener("DOMContentLoaded", () => {
         ? `✓ Marco personalizado aplicado a ${pn} y guardado en Supabase (visible en móvil y PC).`
         : `Guardado localmente, pero falló Supabase (${r.error}). Verifica el SQL de hal_player_frames.`, r.ok);
     });
+  });
+});
+
+/* ================= HISTORIAL DE ACTIVIDAD DE MODERADORES (hal_mod_logs) ================= */
+var MOD_LOGS_STORAGE_KEY = "hal_mod_logs_v1";
+var _modLogsCache = [];
+var _modLogsFilter = "all";
+var _modLogsNote = "";
+
+function readLocalModLogs(){
+  try {
+    const raw = localStorage.getItem(MOD_LOGS_STORAGE_KEY);
+    const parsed = raw ? JSON.parse(raw) : [];
+    return Array.isArray(parsed) ? parsed : [];
+  } catch(e){ return []; }
+}
+function saveLocalModLogs(list){
+  try {
+    localStorage.setItem(MOD_LOGS_STORAGE_KEY, JSON.stringify((list || []).slice(0, 200)));
+  } catch(e){}
+}
+async function logModAction(action, target, details){
+  const entry = {
+    id: "local_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+    mod_email: String(adminEmail || "moderador").trim(),
+    action: String(action || "info").trim(),
+    target: String(target || "").trim(),
+    details: String(details || "").trim(),
+    created_at: new Date().toISOString()
+  };
+  const local = readLocalModLogs();
+  local.unshift(entry);
+  saveLocalModLogs(local);
+  _modLogsCache = local;
+
+  try {
+    const { url, key } = sbConfig();
+    if (!url || !key || !adminToken) return;
+    await fetch(`${url}/rest/v1/hal_mod_logs`, {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+        apikey: key,
+        Authorization: `Bearer ${adminToken}`,
+        Prefer: "return=minimal"
+      },
+      body: JSON.stringify({
+        mod_email: entry.mod_email,
+        action: entry.action,
+        target: entry.target,
+        details: entry.details,
+        created_at: entry.created_at
+      })
+    });
+  } catch(e){}
+}
+
+function modLogMeta(action){
+  const map = {
+    record_publish: { label: "Récord publicado", color: "#34d399", bg: "rgba(16,185,129,.14)", bd: "rgba(52,211,153,.4)" },
+    level_add:      { label: "Nivel / Misión",   color: "#60a5fa", bg: "rgba(59,130,246,.14)", bd: "rgba(96,165,250,.4)" },
+    player_add:     { label: "Jugador agregado", color: "#c084fc", bg: "rgba(168,85,247,.14)", bd: "rgba(192,132,252,.4)" },
+    record_reject:  { label: "Récord rechazado", color: "#fb7185", bg: "rgba(244,63,94,.14)",  bd: "rgba(251,113,133,.4)" },
+    level_reject:   { label: "Nivel rechazado",  color: "#fb923c", bg: "rgba(249,115,22,.14)", bd: "rgba(251,146,60,.4)" }
+  };
+  return map[action] || { label: String(action || "Acción"), color: "#cbd5e1", bg: "rgba(148,163,184,.12)", bd: "rgba(148,163,184,.35)" };
+}
+
+function renderModLogs(){
+  const listEl = document.getElementById("modLogsList");
+  if (!listEl) return;
+
+  const filterBar = document.getElementById("modLogsFilterBar");
+  if (filterBar){
+    filterBar.querySelectorAll(".sub-filter-btn").forEach(b => {
+      b.classList.toggle("active", (b.dataset.mlf || "all") === _modLogsFilter);
+    });
+  }
+
+  const all = Array.isArray(_modLogsCache) ? _modLogsCache : [];
+  const rows = all.filter(it => {
+    if (_modLogsFilter === "all") return true;
+    if (_modLogsFilter === "reject") return it.action === "record_reject" || it.action === "level_reject";
+    return it.action === _modLogsFilter;
+  });
+
+  let banner = "";
+  if (_modLogsNote){
+    banner = `<div style="font-size:.76rem;color:#fcd34d;background:rgba(245,158,11,.1);border:1px solid rgba(251,191,36,.32);border-radius:10px;padding:.5rem .75rem;margin-bottom:.75rem">${escapeHtml(_modLogsNote)}</div>`;
+  }
+
+  if (!rows.length){
+    listEl.innerHTML = banner + `<div style="text-align:center;color:#94a3b8;font-size:.84rem;padding:1.4rem .8rem;background:rgba(15,10,30,.45);border:1px dashed rgba(148,163,184,.25);border-radius:12px">No hay registros en esta categoría todavía.</div>`;
+    return;
+  }
+
+  listEl.innerHTML = banner + rows.map(it => {
+    const m = modLogMeta(it.action);
+    let dateStr = "";
+    try {
+      const d = new Date(it.created_at);
+      if (!isNaN(d.getTime())){
+        dateStr = d.toLocaleString("es-ES", { day:"2-digit", month:"short", year:"numeric", hour:"2-digit", minute:"2-digit" });
+      }
+    } catch(e){}
+    return `<div style="background:rgba(16,11,34,.82);border:1px solid ${m.bd};border-left:3.5px solid ${m.color};border-radius:12px;padding:.7rem .85rem;margin-bottom:.55rem;display:flex;flex-direction:column;gap:.28rem">
+      <div style="display:flex;align-items:center;justify-content:space-between;gap:.5rem;flex-wrap:wrap">
+        <div style="display:flex;align-items:center;gap:.45rem;flex-wrap:wrap">
+          <span style="font-size:.67rem;font-weight:800;color:${m.color};background:${m.bg};border:1px solid ${m.bd};border-radius:999px;padding:.14rem .55rem;letter-spacing:.2px">${escapeHtml(m.label)}</span>
+          <strong style="font-size:.84rem;color:#f8fafc">${escapeHtml(it.target || "Sin título")}</strong>
+        </div>
+        <span style="font-size:.7rem;color:#94a3b8">${escapeHtml(dateStr)}</span>
+      </div>
+      ${it.details ? `<div style="font-size:.77rem;color:#cbd5e1">${escapeHtml(it.details)}</div>` : ""}
+      <div style="font-size:.7rem;color:#a78bfa">Por: ${escapeHtml(it.mod_email || "moderador")}</div>
+    </div>`;
+  }).join("");
+}
+
+async function loadModLogs(){
+  const btn = document.getElementById("modLogsRefreshBtn");
+  const listEl = document.getElementById("modLogsList");
+  const local = readLocalModLogs();
+  _modLogsCache = local.slice();
+  _modLogsNote = "";
+
+  if (btn){ btn.disabled = true; btn.textContent = "↻ Cargando..."; }
+  if (listEl && !local.length){
+    listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:.82rem;padding:1.2rem">Cargando historial de moderadores...</div>`;
+  }
+
+  try {
+    const { url, key } = sbConfig();
+    if (!url || !key || !adminToken){
+      _modLogsNote = !adminToken
+        ? "Inicia sesión como Admin para sincronizar el historial desde Supabase."
+        : "Mostrando historial guardado localmente.";
+      renderModLogs();
+      return;
+    }
+    const res = await fetch(`${url}/rest/v1/hal_mod_logs?select=*&order=created_at.desc&limit=150`, {
+      headers: {
+        apikey: key,
+        Authorization: `Bearer ${adminToken}`
+      }
+    });
+    if (!res.ok){
+      const errTxt = await res.text().catch(() => "");
+      if (res.status === 401){
+        _modLogsNote = "Tu sesión expiró (HTTP 401). Cierra sesión e inicia de nuevo para ver el historial en línea.";
+      } else if (res.status === 404 || errTxt.includes("does not exist")){
+        _modLogsNote = "Mostrando historial local. Crea la tabla hal_mod_logs en Supabase si quieres sincronizar entre dispositivos.";
+      } else {
+        _modLogsNote = `Mostrando historial local (Supabase HTTP ${res.status}).`;
+      }
+      renderModLogs();
+      return;
+    }
+    const remote = await res.json();
+    if (Array.isArray(remote)){
+      const seen = new Set();
+      const merged = [];
+      for (const it of [...remote, ...local]){
+        const sig = `${it.action || ""}|${it.target || ""}|${String(it.created_at || "").slice(0, 19)}`;
+        if (seen.has(sig)) continue;
+        seen.add(sig);
+        merged.push(it);
+      }
+      merged.sort((a, b) => new Date(b.created_at || 0).getTime() - new Date(a.created_at || 0).getTime());
+      _modLogsCache = merged;
+    }
+  } catch(e){
+    _modLogsNote = "Sin conexión con Supabase. Mostrando historial local.";
+  } finally {
+    if (btn){ btn.disabled = false; btn.textContent = "↻ Actualizar"; }
+    renderModLogs();
+  }
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const refBtn = document.getElementById("modLogsRefreshBtn");
+  if (refBtn) refBtn.addEventListener("click", () => {
+    if (typeof SFX !== "undefined" && SFX.hover) SFX.hover();
+    loadModLogs();
+  });
+  const fBar = document.getElementById("modLogsFilterBar");
+  if (fBar) fBar.addEventListener("click", (e) => {
+    const b = e.target.closest(".sub-filter-btn");
+    if (!b) return;
+    _modLogsFilter = b.dataset.mlf || "all";
+    if (typeof SFX !== "undefined" && SFX.hover) SFX.hover();
+    renderModLogs();
   });
 });
 
