@@ -1675,6 +1675,70 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   .rw-tile-av{width:42px;height:42px}
   .rw-strip-wrap::before,.rw-strip-wrap::after{width:28px}
 }
+
+/* === NAVBAR MÓVIL COMPACTO + BOTONES FLOTANTES LIMPIOS === */
+@media (max-width: 720px){
+  nav.topbar, header.topbar, nav{
+    padding:.48rem .68rem!important;
+  }
+  .nav-inner{
+    display:grid!important;
+    grid-template-columns:auto 1fr!important;
+    grid-template-areas:
+      "logo right"
+      "links links"!important;
+    align-items:center!important;
+    gap:.42rem .5rem!important;
+  }
+  .logo-btn{
+    grid-area:logo!important;
+    font-size:.98rem!important;
+    gap:.38rem!important;
+    white-space:nowrap!important;
+  }
+  .logo-btn img{
+    width:24px!important;
+    height:24px!important;
+  }
+  .nav-right{
+    grid-area:right!important;
+    justify-content:flex-end!important;
+    gap:.32rem!important;
+    flex-wrap:nowrap!important;
+  }
+  .nav-right .icon-pill{
+    width:30px!important;
+    height:30px!important;
+    flex-shrink:0!important;
+  }
+  .nav-cta{
+    padding:.34rem .58rem!important;
+    font-size:.71rem!important;
+    border-radius:999px!important;
+    white-space:nowrap!important;
+    line-height:1.15!important;
+  }
+  .nav-links{
+    grid-area:links!important;
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:none!important;
+    gap:.28rem!important;
+    padding:2px 0 3px!important;
+    margin:0!important;
+    justify-content:flex-start!important;
+  }
+  .nav-links::-webkit-scrollbar{display:none!important}
+  .nav-link{
+    flex:0 0 auto!important;
+    padding:.34rem .62rem!important;
+    font-size:.74rem!important;
+    border-radius:999px!important;
+    white-space:nowrap!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1701,9 +1765,6 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
     <div class="nav-right">
       <button class="icon-pill" data-discord="1" title="Unirse a Discord" aria-label="Discord">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
-      </button>
-      <button class="icon-pill" id="soundToggleBtn" type="button" title="Activar o silenciar efectos de sonido" aria-label="SFX">
-        <span id="soundIcon">🔊</span>
       </button>
       <button class="nav-cta alt" data-page="submitLevel">Enviar Nivel</button>
       <button class="nav-cta" data-page="submit">Enviar Récord</button>
@@ -2898,15 +2959,7 @@ const sections = {
 };
 document.getElementById("footerDiscord").href = DISCORD_URL;
 
-const soundBtn = document.getElementById("soundToggleBtn");
-const soundIcon = document.getElementById("soundIcon");
-function syncSoundBtn(){
-  const on = SFX.isOn();
-  soundBtn.classList.toggle("sound-off", !on);
-  soundIcon.textContent = on ? "🔊" : "🔇";
-}
-syncSoundBtn();
-soundBtn.addEventListener("click", () => { SFX.toggle(); syncSoundBtn(); });
+// Botón de sonido eliminado por preferencia de interfaz limpia.
 
 /* ================= UTILIDADES (con fix de comillas en onerror) ================= */
 function escapeHtml(s){
@@ -3117,6 +3170,17 @@ function showPage(name){
   void sec.offsetWidth;
   sec.classList.add("page-anim");
   document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.page === name));
+  const isHome = (name === "home");
+  ["tagsSideBtn", "rouletteFab", "impossibleCornerBtn"].forEach(id => {
+    const el = document.getElementById(id);
+    if (el) el.classList.toggle("hidden", !isHome);
+  });
+  if (!isHome){
+    const td = document.getElementById("tagsDrawer");
+    const tdb = document.getElementById("tagsDrawerBackdrop");
+    if (td) td.classList.add("hidden");
+    if (tdb) tdb.classList.add("hidden");
+  }
   window.scrollTo({ top: 0, behavior: "smooth" });
 }
 document.querySelectorAll("[data-page]").forEach(btn => {
@@ -5137,17 +5201,30 @@ async function updateSubmissionStatus(id, status){
 }
 
 async function deleteSubmission(id){
-  if (isLimitedAdmin()) return;
-  if (!confirm("¿Eliminar este envío permanentemente?")) return;
+  const target = (submissionsData || []).find(x => String(x.id) === String(id));
+  if (target && isLimitedAdmin() && isModProtectedName(target.player_name)){
+    setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden eliminar envíos de Xnexis o EllenJGD.", false);
+    return false;
+  }
+  if (!confirm("¿Rechazar y eliminar este envío permanentemente?")) return false;
   const { url, key } = sbConfig();
   try {
     const res = await fetch(`${url}/rest/v1/hal_submissions?id=eq.${id}`, {
       method: "DELETE",
       headers: { apikey: key, Authorization: "Bearer " + adminToken }
     });
-    if (!res.ok) throw new Error("No se pudo eliminar el envío.");
+    if (!res.ok){
+      let detail = "";
+      try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
+      throw new Error(`No se pudo eliminar el envío (HTTP ${res.status})${detail ? ": " + detail : "."}`);
+    }
+    setAdminMsg("adminPanelMsg", "Envío rechazado y eliminado correctamente.", true);
     await loadSubmissions();
-  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+    return true;
+  } catch(err){
+    setAdminMsg("adminPanelMsg", err.message, false);
+    return false;
+  }
 }
 
 function renderSubmissionsAdmin(){
@@ -5223,8 +5300,8 @@ function renderSubmissionsAdmin(){
     if (it && isLimitedAdmin() && isModProtectedName(it.player_name)){
       return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar envíos de Xnexis o EllenJGD.", false);
     }
-    await deleteSubmission(b.dataset.subRejdel);
-    if (it && isLimitedAdmin() && typeof logModAction === "function"){
+    const ok = await deleteSubmission(b.dataset.subRejdel);
+    if (ok && it && isLimitedAdmin() && typeof logModAction === "function"){
       logModAction("record_reject", `${it.player_name} · ${it.level_name}`, `Récord rechazado y eliminado (${Number(it.pct || 100)}%)`);
     }
   }));
@@ -5504,17 +5581,30 @@ async function updateLevelSubStatus(id, status){
 }
 
 async function deleteLevelSub(id){
-  if (isLimitedAdmin()) return;
-  if (!confirm("¿Eliminar este envío de nivel permanentemente?")) return;
+  const target = (levelSubmissionsData || []).find(x => String(x.id) === String(id));
+  if (target && isLimitedAdmin() && (isModProtectedName(target.creator_name) || isModProtectedName(target.verifier_name))){
+    setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden eliminar niveles de Xnexis o EllenJGD.", false);
+    return false;
+  }
+  if (!confirm("¿Rechazar y eliminar este envío de nivel permanentemente?")) return false;
   const { url, key } = sbConfig();
   try {
     const res = await fetch(`${url}/rest/v1/hal_level_submissions?id=eq.${id}`, {
       method: "DELETE",
       headers: { apikey: key, Authorization: "Bearer " + adminToken }
     });
-    if (!res.ok) throw new Error("No se pudo eliminar.");
+    if (!res.ok){
+      let detail = "";
+      try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
+      throw new Error(`No se pudo eliminar el nivel (HTTP ${res.status})${detail ? ": " + detail : "."}`);
+    }
+    setAdminMsg("adminPanelMsg", "Envío de nivel rechazado y eliminado correctamente.", true);
     await loadLevelSubmissions();
-  } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
+    return true;
+  } catch(err){
+    setAdminMsg("adminPanelMsg", err.message, false);
+    return false;
+  }
 }
 
 function renderLevelSubmissionsAdmin(){
@@ -5594,8 +5684,8 @@ function renderLevelSubmissionsAdmin(){
     if (it && isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
       return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar niveles de Xnexis o EllenJGD.", false);
     }
-    await deleteLevelSub(b.dataset.lsubRejdel);
-    if (it && isLimitedAdmin() && typeof logModAction === "function"){
+    const ok = await deleteLevelSub(b.dataset.lsubRejdel);
+    if (ok && it && isLimitedAdmin() && typeof logModAction === "function"){
       logModAction("level_reject", it.level_name, `Nivel rechazado y eliminado · Creador: ${it.creator_name} · Verif: ${it.verifier_name}`);
     }
   }));
