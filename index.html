@@ -2060,6 +2060,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="ach" type="button">🏆 Logros</button>
         <button class="admin-tab" data-atab="tags" type="button">🏷 Etiquetas</button>
         <button class="admin-tab" data-atab="frames" type="button">🖼️ Marcos</button>
+        <button class="admin-tab" data-atab="modlogs" type="button">📋 Actividad Mods</button>
       </div>
 
       <div id="atab-item">
@@ -2330,6 +2331,21 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
         <h4 style="color:var(--orange);margin:1rem 0 .45rem">Marcos asignados actualmente</h4>
         <div id="frameActiveList"></div>
+      </div>
+
+      <div id="atab-modlogs" class="hidden">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;margin-bottom:.65rem">
+          <div style="font-size:.82rem;color:#cbd5e1">Historial de todo lo que publicaron, agregaron o rechazaron los moderadores.</div>
+          <button type="button" class="sub-btn" id="modLogsRefreshBtn">↻ Actualizar</button>
+        </div>
+        <div class="sub-filter-bar" id="modLogsFilterBar">
+          <button type="button" class="sub-filter-btn active" data-mlf="all">Todos</button>
+          <button type="button" class="sub-filter-btn" data-mlf="record_publish">Récords</button>
+          <button type="button" class="sub-filter-btn" data-mlf="level_add">Niveles</button>
+          <button type="button" class="sub-filter-btn" data-mlf="player_add">Jugadores</button>
+          <button type="button" class="sub-filter-btn" data-mlf="reject">Rechazos</button>
+        </div>
+        <div id="modLogsList"></div>
       </div>
 
       <div id="atab-manage" class="hidden">
@@ -3504,8 +3520,14 @@ try { adminEmail = sessionStorage.getItem("hal_admin_email") || ""; } catch(e) {
 function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
 }
-var MOD_ALLOWED_TABS = ["subs", "lvlsubs"];
-var OWNER_BLOCKED_FOR_MOD = ["item","record","player","manage","scale","ach","tags","frames","modcheck"];
+var MOD_ALLOWED_TABS = ["subs", "lvlsubs", "player", "item", "record"];
+var OWNER_BLOCKED_FOR_MOD = ["manage","scale","ach","tags","frames","modcheck","modlogs"];
+var MOD_PROTECTED_USERS = ["xnexis", "ellenjgd"];
+var activeLvlSubId = null;
+function isModProtectedName(raw){
+  if (!raw) return false;
+  return String(raw).split(/[,/&]+/).map(x => normName(x)).some(n => n && MOD_PROTECTED_USERS.includes(n));
+}
 function applyAdminRoleUI(){
   const limited = isLimitedAdmin();
   OWNER_BLOCKED_FOR_MOD.forEach(k => {
@@ -3520,14 +3542,14 @@ function applyAdminRoleUI(){
   }
   const lbl = document.getElementById("adminUserLabel");
   if (lbl && adminEmail){
-    lbl.textContent = "Conectado como " + adminEmail + (limited ? " (Moderador · Solo Revisión)" : " (Admin)");
+    lbl.textContent = "Conectado como " + adminEmail + (limited ? " (Moderador)" : " (Admin)");
   }
 }
 function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/$/, ""), key: String(SUPABASE_ANON_KEY || "").trim() }; }
 function switchAdminTab(t){
   if (isLimitedAdmin() && !MOD_ALLOWED_TABS.includes(t)) t = "subs";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags","frames"].forEach(k => {
+  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags","frames","modlogs"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
@@ -3538,6 +3560,7 @@ function switchAdminTab(t){
   if (t === "subs") loadSubmissions();
   if (t === "lvlsubs") loadLevelSubmissions();
   if (t === "modcheck") loadModCheckAll();
+  if (t === "modlogs") loadModLogs();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -3749,6 +3772,9 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
     records: keptRecords
   };
+  if (isLimitedAdmin() && (isModProtectedName(payload.creator) || isModProtectedName(payload.verifier))){
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden subir ni modificar niveles de Xnexis o EllenJGD.", false);
+  }
   try {
     const keyChanged = editingItemState && (editingItemState.listType !== list_type || editingItemState.origName !== name);
     const res = await fetch(`${url}/rest/v1/hal_items?on_conflict=list_type,name`, {
@@ -3761,6 +3787,18 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
       await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(editingItemState.listType)}&name=eq.${encodeURIComponent(editingItemState.origName)}`, {
         method:"DELETE", headers:{ apikey:key, Authorization:"Bearer " + adminToken }
       });
+    }
+    if (activeLvlSubId){
+      try {
+        await fetch(`${url}/rest/v1/hal_level_submissions?id=eq.${activeLvlSubId}`, {
+          method:"DELETE", headers:{ apikey:key, Authorization:"Bearer " + adminToken }
+        });
+      } catch(_){}
+      activeLvlSubId = null;
+      if (typeof loadLevelSubmissions === "function") loadLevelSubmissions();
+    }
+    if (isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("level_add", name, `Lista: ${list_type} · Diff: ${payload.diff} · ${payload.points} pts · Creador: ${payload.creator} · Verif: ${payload.verifier}`);
     }
     editingItemState = null; SFX.success(); setAdminMsg("adminPanelMsg", `Guardado "${name}".`, true);
     await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
@@ -3775,6 +3813,9 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
   const pct = Number(document.getElementById("admRecPct").value || 100);
   const first = pct >= MIN_PCT_TO_CLEAR && (document.getElementById("admRecFirst").value === "true");
   if (!player) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
+  if (isLimitedAdmin() && isModProtectedName(player)){
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden agregar récords de Xnexis o EllenJGD.", false);
+  }
   const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
   const target = (pools[list_type] || []).find(x => x.name === name); if (!target) return;
   const existingRec = (target.records || []).find(r => normName(r.player) === normName(player));
@@ -3801,6 +3842,9 @@ document.getElementById("admSaveRecBtn").addEventListener("click", async () => {
       activeRecSubId = null;
       if (typeof loadSubmissions === "function") loadSubmissions();
     }
+    if (isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("record_publish", `${player} · ${name}`, `${pct}% en ${list_type}${first ? " · Primer Clear" : (pct < MIN_PCT_TO_CLEAR ? " · Progreso (0 pts)" : "")}`);
+    }
     SFX.success(); setAdminMsg("adminPanelMsg", `Récord de ${player} (${pct}%) guardado${pct < MIN_PCT_TO_CLEAR ? " como progreso (0 pts hasta 100%)" : ""} y limpiado de la bandeja.`, true);
     await loadFromSupabase(); populateAdminSelects(); renderAdminManageList();
     if (typeof renderRecItemInfo === "function") renderRecItemInfo();
@@ -3810,13 +3854,28 @@ document.getElementById("admSavePlBtn").addEventListener("click", async () => {
   const { url, key } = sbConfig();
   const name = document.getElementById("admPlName").value.trim();
   if (!name) return setAdminMsg("adminPanelMsg", "Escribe el nombre del jugador.", false);
+  const existingPl = (playersData || []).find(p => normName(p.name) === normName(name));
+  if (isLimitedAdmin()){
+    if (isModProtectedName(name)) return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden modificar a Xnexis o EllenJGD.", false);
+    if (existingPl) return setAdminMsg("adminPanelMsg", `El jugador "${name}" ya existe. Solo el Admin principal puede editar perfiles existentes.`, false);
+  }
+  const inFlag = document.getElementById("admPlFlag").value.trim();
+  const inAvatar = document.getElementById("admPlAvatar").value.trim();
+  const inDate = document.getElementById("admPlDate").value;
+  // PRESERVE existing flag, avatar, and join_date so blank inputs NEVER reset a player to 🌐 or default avatar!
+  const finalFlag = inFlag || (existingPl && existingPl.flag ? existingPl.flag : "🌐");
+  const finalAvatar = inAvatar || (existingPl && existingPl.avatar ? existingPl.avatar : "");
+  const finalDate = inDate || (existingPl && existingPl.joinDate ? existingPl.joinDate : null);
   try {
     const res = await fetch(`${url}/rest/v1/hal_players?on_conflict=name`, {
       method:"POST", headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json", Prefer:"resolution=merge-duplicates" },
-      body:JSON.stringify({ name, flag:document.getElementById("admPlFlag").value.trim() || "🌐", avatar:document.getElementById("admPlAvatar").value.trim(), join_date:document.getElementById("admPlDate").value || null })
+      body:JSON.stringify({ name: existingPl ? existingPl.name : name, flag: finalFlag, avatar: finalAvatar, join_date: finalDate })
     });
     if (!res.ok) await throwSbError(res, "No se pudo guardar.");
-    SFX.success(); setAdminMsg("adminPanelMsg", `Perfil de ${name} guardado.`, true);
+    if (isLimitedAdmin() && !existingPl && typeof logModAction === "function"){
+      logModAction("player_add", name, `País/Bandera: ${finalFlag}${finalAvatar ? " · Con avatar" : ""}`);
+    }
+    SFX.success(); setAdminMsg("adminPanelMsg", `Perfil de ${existingPl ? existingPl.name : name} guardado (bandera y foto protegidas).`, true);
     await loadFromSupabase(); renderAdminManageList();
   } catch (err) { setAdminMsg("adminPanelMsg", err.message, false); }
 });
@@ -5078,8 +5137,9 @@ function renderSubmissionsAdmin(){
         ${shotHtml}
       </div>
       <div class="sub-actions">
-        ${isLimitedAdmin() ? `<button type="button" class="sub-btn ok" data-sub-ok="${s.id}">✓ Verificado</button>` : `<button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button><button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>`}
-        <button type="button" class="sub-btn bad" data-sub-bad="${s.id}">${isLimitedAdmin() ? "✕ Falso" : "✕ Rechazar"}</button>
+        <button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button>
+        <button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>
+        <button type="button" class="sub-btn bad" data-sub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
       </div>
     </div>`;
@@ -5088,10 +5148,23 @@ function renderSubmissionsAdmin(){
   listEl.querySelectorAll("[data-sub-ok]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subOk, "approved")));
   listEl.querySelectorAll("[data-sub-pub]").forEach(b => b.addEventListener("click", () => publishAndRemoveRecordSub(b.dataset.subPub)));
   listEl.querySelectorAll("[data-sub-bad]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subBad, "rejected")));
+  listEl.querySelectorAll("[data-sub-rejdel]").forEach(b => b.addEventListener("click", async () => {
+    const it = (submissionsData || []).find(x => String(x.id) === String(b.dataset.subRejdel));
+    if (it && isLimitedAdmin() && isModProtectedName(it.player_name)){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar envíos de Xnexis o EllenJGD.", false);
+    }
+    await deleteSubmission(b.dataset.subRejdel);
+    if (it && isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("record_reject", `${it.player_name} · ${it.level_name}`, `Récord rechazado y eliminado (${Number(it.pct || 100)}%)`);
+    }
+  }));
   listEl.querySelectorAll("[data-sub-del]").forEach(b => b.addEventListener("click", () => deleteSubmission(b.dataset.subDel)));
   listEl.querySelectorAll("[data-sub-load]").forEach(b => b.addEventListener("click", () => {
     const item = (submissionsData || []).find(x => String(x.id) === String(b.dataset.subLoad));
     if (!item) return;
+    if (isLimitedAdmin() && isModProtectedName(item.player_name)){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden editar récords de Xnexis o EllenJGD.", false);
+    }
     switchAdminTab("record");
     populateAdminSelects();
     activeRecSubId = item.id;
@@ -5404,9 +5477,9 @@ function renderLevelSubmissionsAdmin(){
         ${imgHtml}
       </div>
       <div class="sub-actions">
-        <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
-        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>`}
-        <button type="button" class="sub-btn bad" data-lsub-bad="${s.id}">${isLimitedAdmin() ? "✕ Falso" : "✕ Rechazar"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">✓ Listo</button>`}
+        <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
+        <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
       </div>
     </div>`;
@@ -5414,10 +5487,24 @@ function renderLevelSubmissionsAdmin(){
 
   listEl.querySelectorAll("[data-lsub-ok]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubOk, "approved")));
   listEl.querySelectorAll("[data-lsub-bad]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubBad, "rejected")));
+  listEl.querySelectorAll("[data-lsub-rejdel]").forEach(b => b.addEventListener("click", async () => {
+    const it = (levelSubmissionsData || []).find(x => String(x.id) === String(b.dataset.lsubRejdel));
+    if (it && isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar niveles de Xnexis o EllenJGD.", false);
+    }
+    await deleteLevelSub(b.dataset.lsubRejdel);
+    if (it && isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("level_reject", it.level_name, `Nivel rechazado y eliminado · Creador: ${it.creator_name} · Verif: ${it.verifier_name}`);
+    }
+  }));
   listEl.querySelectorAll("[data-lsub-del]").forEach(b => b.addEventListener("click", () => deleteLevelSub(b.dataset.lsubDel)));
   listEl.querySelectorAll("[data-lsub-load]").forEach(b => b.addEventListener("click", () => {
     const it = (levelSubmissionsData || []).find(x => String(x.id) === String(b.dataset.lsubLoad));
     if (!it) return;
+    if (isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden cargar niveles de Xnexis o EllenJGD.", false);
+    }
+    activeLvlSubId = it.id;
     switchAdminTab("item");
     if (it.dest_list !== "famous") document.getElementById("admType").value = it.dest_list;
     else document.getElementById("admType").value = "challenges";
@@ -5777,9 +5864,11 @@ document.addEventListener("DOMContentLoaded", () => {
 
 /* ===== Publicar récord en 1 clic + borrar envío para no llenar la base de datos ===== */
 async function publishAndRemoveRecordSub(subId){
-  if (isLimitedAdmin()) return;
   const sub = (submissionsData || []).find(x => String(x.id) === String(subId));
   if (!sub) return;
+  if (isLimitedAdmin() && isModProtectedName(sub.player_name)){
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden aceptar ni subir récords de Xnexis o EllenJGD.", false);
+  }
   const { url, key } = sbConfig();
   const pools = { levels:levelsData, challenges:challengesData, impossible:impossibleData, weekly:weeklyMissionsData, monthly:monthlyMissionsData };
   const target = (pools[sub.category] || []).find(x => x.name === sub.level_name);
@@ -5813,6 +5902,9 @@ async function publishAndRemoveRecordSub(subId){
       method: "DELETE",
       headers: { apikey:key, Authorization:"Bearer " + adminToken }
     });
+    if (isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("record_publish", `${sub.player_name} · ${sub.level_name}`, `${subPct}% en ${sub.category}${isFirst ? " · Primer Clear automático" : (!isClear ? " · Progreso (0 pts)" : "")}`);
+    }
     SFX.success();
     setAdminMsg("adminPanelMsg", `✓ Récord de ${sub.player_name} (${subPct}%) publicado en "${sub.level_name}"${isFirst ? " (Primer Vencedor)" : (!isClear ? " (Progreso · 0 pts)" : "")} y eliminado de la bandeja.`, true);
     await loadFromSupabase();
@@ -6784,6 +6876,105 @@ document.addEventListener("DOMContentLoaded", () => {
   if (cls) cls.addEventListener("click", closeRouletteModal);
   if (bd) bd.addEventListener("click", e => { if (e.target === bd) closeRouletteModal(); });
   if (spin) spin.addEventListener("click", spinRouletteWheel);
+});
+
+/* ================= REGISTRO DE ACTIVIDAD DE MODERADORES (hal_mod_logs) ================= */
+var MOD_LOGS_KEY = "hal_mod_logs_v1";
+var modLogsData = [];
+var modLogsFilter = "all";
+try {
+  const _ml = localStorage.getItem(MOD_LOGS_KEY);
+  if (_ml) modLogsData = JSON.parse(_ml) || [];
+} catch(e){}
+
+function saveModLogsLocal(){
+  try { localStorage.setItem(MOD_LOGS_KEY, JSON.stringify(modLogsData.slice(0, 200))); } catch(e){}
+}
+
+async function logModAction(action, target, details){
+  const entry = {
+    mod_email: adminEmail || "moderador",
+    action: String(action || "info"),
+    target: String(target || ""),
+    details: String(details || ""),
+    created_at: new Date().toISOString()
+  };
+  modLogsData.unshift(entry);
+  saveModLogsLocal();
+  try {
+    const { url, key } = sbConfig();
+    if (!url || !key || !adminToken) return;
+    await fetch(`${url}/rest/v1/hal_mod_logs`, {
+      method:"POST",
+      headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json" },
+      body:JSON.stringify(entry)
+    });
+  } catch(e){}
+}
+
+async function loadModLogs(){
+  try {
+    const { url, key } = sbConfig();
+    if (url && key && adminToken){
+      const res = await fetch(`${url}/rest/v1/hal_mod_logs?select=*&order=created_at.desc&limit=200`, {
+        headers:{ apikey:key, Authorization:"Bearer " + adminToken }
+      });
+      if (res.ok){
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length){
+          modLogsData = rows;
+          saveModLogsLocal();
+        }
+      }
+    }
+  } catch(e){}
+  renderModLogs();
+}
+
+function renderModLogs(){
+  const box = document.getElementById("modLogsList");
+  if (!box) return;
+  const labels = {
+    record_publish: { t:"✓ Récord Publicado", cls:"ok" },
+    level_add:      { t:"📦 Nivel Subido",     cls:"ok" },
+    player_add:     { t:"👤 Jugador Agregado", cls:"pend" },
+    record_reject:  { t:"✕ Récord Rechazado",  cls:"bad" },
+    level_reject:   { t:"✕ Nivel Rechazado",   cls:"bad" }
+  };
+  const filtered = (modLogsData || []).filter(m => {
+    if (modLogsFilter === "all") return true;
+    if (modLogsFilter === "reject") return m.action === "record_reject" || m.action === "level_reject";
+    return m.action === modLogsFilter;
+  });
+  if (!filtered.length){
+    box.innerHTML = `<div class="cleared-empty" style="text-align:center;padding:1rem">Aún no hay actividad registrada de moderadores en esta categoría.</div>`;
+    return;
+  }
+  box.innerHTML = filtered.map(m => {
+    const info = labels[m.action] || { t:m.action, cls:"pend" };
+    const dt = m.created_at ? new Date(m.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
+    return `<div class="sub-card">
+      <div class="sub-top">
+        <div class="sub-title">${escapeHtml(m.target || "—")}</div>
+        <span class="sub-pill ${info.cls}">${info.t}</span>
+      </div>
+      <div class="sub-meta">
+        <span>🛡️ <strong>${escapeHtml(m.mod_email || "moderador")}</strong></span>
+        <span>🕒 ${escapeHtml(dt)}</span>
+      </div>
+      ${m.details ? `<div style="font-size:.78rem;color:#cbd5e1;margin-top:.28rem">${escapeHtml(m.details)}</div>` : ""}
+    </div>`;
+  }).join("");
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  const rb = document.getElementById("modLogsRefreshBtn");
+  if (rb) rb.addEventListener("click", loadModLogs);
+  document.querySelectorAll("[data-mlf]").forEach(b => b.addEventListener("click", () => {
+    modLogsFilter = b.dataset.mlf || "all";
+    document.querySelectorAll("[data-mlf]").forEach(x => x.classList.toggle("active", x === b));
+    renderModLogs();
+  }));
 });
 
 /* ================= ARRANQUE ================= */
