@@ -1540,97 +1540,141 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 
 
-/* ===== Ruleta Minimalista de Jugadores (arriba de Impossible, responsive PC + móvil) ===== */
+/* ===== Ruleta Horizontal Dinámica (Estilo Tira / Confeti, PC + Móvil) ===== */
 @keyframes rwSlowSpin{0%{transform:rotate(0deg)}100%{transform:rotate(360deg)}}
-@keyframes rwWinnerPop{0%{transform:scale(.78);opacity:0}65%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes rwWinnerPop{0%{transform:scale(.76);opacity:0}65%{transform:scale(1.06);opacity:1}100%{transform:scale(1);opacity:1}}
+@keyframes rwIdleScroll{0%{transform:translateX(0)}100%{transform:translateX(-50%)}}
 .roulette-fab{
   position:fixed;left:18px;bottom:74px;z-index:122;
   display:inline-flex;align-items:center;gap:.45rem;
   padding:.38rem .72rem .38rem .42rem;border-radius:999px;cursor:pointer;
   font-family:inherit;font-size:.76rem;font-weight:800;letter-spacing:.3px;
-  color:#f5f3ff;
-  background:rgba(13,10,28,.90);
-  backdrop-filter:blur(8px);
+  color:#f5f3ff;background:rgba(13,10,28,.90);backdrop-filter:blur(8px);
   border:1.5px solid rgba(167,139,250,.55);
-  box-shadow:0 8px 22px rgba(0,0,0,.52), 0 0 14px rgba(139,92,246,.32);
-  transition:transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+  box-shadow:0 8px 22px rgba(0,0,0,.52),0 0 14px rgba(139,92,246,.32);
+  transition:transform .18s ease,box-shadow .18s ease,border-color .18s ease;
 }
 .roulette-fab:hover{transform:translateY(-2px);border-color:#e9d5ff;box-shadow:0 10px 26px rgba(0,0,0,.6),0 0 22px rgba(167,139,250,.55)}
 .rw-mini-wheel{
   width:24px;height:24px;border-radius:50%;flex-shrink:0;
   background:conic-gradient(#ff3b6b 0deg 60deg,#f59e0b 60deg 120deg,#10b981 120deg 180deg,#06b6d4 180deg 240deg,#8b5cf6 240deg 300deg,#ec4899 300deg 360deg);
-  border:1.5px solid #fff;
-  box-shadow:0 0 8px rgba(167,139,250,.65);
-  animation:rwSlowSpin 7s linear infinite;
-  position:relative;
+  border:1.5px solid #fff;box-shadow:0 0 8px rgba(167,139,250,.65);
+  animation:rwSlowSpin 7s linear infinite;position:relative;
 }
-.rw-mini-wheel::after{
-  content:"";position:absolute;inset:7px;border-radius:50%;background:#0f0b1e;border:1px solid rgba(255,255,255,.75);
+.rw-mini-wheel::after{content:"";position:absolute;inset:7px;border-radius:50%;background:#0f0b1e;border:1px solid rgba(255,255,255,.75)}
+
+.rw-backdrop{position:fixed;inset:0;z-index:290;background:rgba(3,2,12,.78);backdrop-filter:blur(7px);display:flex;align-items:center;justify-content:center;padding:1rem}
+.rw-confetti-canvas{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:295}
+.rw-modal{
+  width:min(580px,95vw);max-height:92vh;overflow-y:auto;
+  background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.24),rgba(10,8,24,.97) 62%);
+  border:1.5px solid rgba(167,139,250,.52);
+  border-radius:20px;padding:1.15rem 1.2rem 1.3rem;
+  box-shadow:0 24px 64px rgba(0,0,0,.82),0 0 42px rgba(139,92,246,.28);
+  position:relative;text-align:center;z-index:292;
+}
+.rw-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.45rem}
+.rw-head h3{margin:0;font-size:1.08rem;font-weight:900;color:#f5f3ff}
+.rw-sub{font-size:.76rem;color:#cbd5e1;margin-bottom:.9rem}
+
+.rw-strip-wrap{
+  position:relative;width:100%;height:132px;margin:0 auto .95rem;
+  background:rgba(6,4,16,.92);
+  border:1.5px solid rgba(167,139,250,.38);
+  border-radius:16px;overflow:hidden;
+  box-shadow:inset 0 0 28px rgba(0,0,0,.78);
+}
+.rw-strip-wrap::before,.rw-strip-wrap::after{
+  content:"";position:absolute;top:0;bottom:0;width:54px;z-index:4;pointer-events:none;
+}
+.rw-strip-wrap::before{left:0;background:linear-gradient(90deg,rgba(6,4,16,.96),transparent)}
+.rw-strip-wrap::after{right:0;background:linear-gradient(270deg,rgba(6,4,16,.96),transparent)}
+
+.rw-center-line{
+  position:absolute;top:0;bottom:0;left:50%;width:2.5px;transform:translateX(-50%);
+  background:linear-gradient(180deg,transparent,#fde047 22%,#fde047 78%,transparent);
+  box-shadow:0 0 12px rgba(250,204,21,.95);
+  z-index:6;pointer-events:none;
+}
+.rw-pointer-up{
+  position:relative;margin:-18px auto .85rem;z-index:7;
+  width:0;height:0;
+  border-left:13px solid transparent;border-right:13px solid transparent;
+  border-bottom:18px solid #fde047;
+  filter:drop-shadow(0 0 10px rgba(250,204,21,.95));
 }
 
-.rw-backdrop{position:fixed;inset:0;z-index:290;background:rgba(3,2,12,.76);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:1rem}
-.rw-modal{
-  width:min(420px,95vw);max-height:92vh;overflow-y:auto;
-  background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.22),rgba(10,8,24,.97) 60%);
-  border:1.5px solid rgba(167,139,250,.48);
-  border-radius:20px;padding:1.1rem 1.15rem 1.25rem;
-  box-shadow:0 24px 60px rgba(0,0,0,.78),0 0 36px rgba(139,92,246,.26);
-  position:relative;text-align:center;
+.rw-track{
+  display:flex;align-items:center;height:100%;will-change:transform;
+  gap:10px;padding:0 8px;
 }
-.rw-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;margin-bottom:.7rem}
-.rw-head h3{margin:0;font-size:1.05rem;font-weight:900;color:#f5f3ff}
-.rw-sub{font-size:.74rem;color:#cbd5e1;margin-bottom:.75rem}
-.rw-stage{position:relative;width:min(300px,76vw);height:min(300px,76vw);margin:0 auto .9rem;display:flex;align-items:center;justify-content:center}
-.rw-pointer{
-  position:absolute;top:-10px;left:50%;transform:translateX(-50%);z-index:5;
-  width:0;height:0;
-  border-left:12px solid transparent;border-right:12px solid transparent;border-top:22px solid #fde047;
-  filter:drop-shadow(0 2px 8px rgba(250,204,21,.85));
+.rw-tile{
+  width:104px;height:106px;flex:0 0 104px;
+  border-radius:14px;
+  background:linear-gradient(180deg,rgba(30,24,58,.92),rgba(13,10,28,.96));
+  border:1.5px solid rgba(148,163,184,.28);
+  border-bottom:4px solid var(--rw-c,#8b5cf6);
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+  padding:.45rem .35rem;
+  box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:border-color .18s ease,box-shadow .18s ease;
 }
-.rw-canvas{width:100%;height:100%;display:block;border-radius:50%;box-shadow:0 0 28px rgba(139,92,246,.35),0 0 0 4px rgba(167,139,250,.45)}
-.rw-center-cap{
-  position:absolute;width:44px;height:44px;border-radius:50%;z-index:4;
-  background:radial-gradient(circle,#1e1b4b,#090717);
-  border:2px solid #fde047;box-shadow:0 0 14px rgba(250,204,21,.55);
-  display:flex;align-items:center;justify-content:center;font-size:.82rem;font-weight:900;color:#fde047;
-  pointer-events:none;
+.rw-tile.win{
+  border-color:#fde047!important;
+  box-shadow:0 0 22px rgba(250,204,21,.68),inset 0 0 16px rgba(250,204,21,.2)!important;
 }
+.rw-tile-av{
+  width:48px;height:48px;border-radius:50%;object-fit:cover;
+  border:2px solid var(--rw-c,#a78bfa);
+  box-shadow:0 0 10px rgba(0,0,0,.55);
+}
+.rw-tile-name{
+  width:100%;font-size:.73rem;font-weight:800;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+}
+.rw-tile-rank{
+  font-size:.64rem;font-weight:800;color:var(--rw-c,#c4b5fd);
+}
+
+.rw-btn-row{display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap}
 .rw-spin-btn{
-  padding:.62rem 1.8rem;border-radius:999px;border:none;cursor:pointer;
-  font-family:inherit;font-size:.9rem;font-weight:900;letter-spacing:.3px;color:#0b071a;
-  background:linear-gradient(135deg,#fde047,#f59e0b);
-  box-shadow:0 8px 22px rgba(245,158,11,.42);
-  transition:transform .16s ease,opacity .16s ease;
+  padding:.68rem 2rem;border-radius:999px;border:none;cursor:pointer;
+  font-family:inherit;font-size:.94rem;font-weight:900;letter-spacing:.35px;color:#0b071a;
+  background:linear-gradient(135deg,#fef08a,#f59e0b);
+  box-shadow:0 8px 24px rgba(245,158,11,.48),inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .16s ease,opacity .16s ease,box-shadow .16s ease;
 }
-.rw-spin-btn:hover:not(:disabled){transform:translateY(-2px)}
+.rw-spin-btn:hover:not(:disabled){transform:translateY(-2px);box-shadow:0 12px 28px rgba(245,158,11,.6)}
 .rw-spin-btn:disabled{opacity:.55;cursor:not-allowed}
 
 .rw-winner-box{
-  margin-top:.9rem;padding:.85rem .95rem;border-radius:14px;
-  background:linear-gradient(135deg,rgba(16,185,129,.16),rgba(139,92,246,.22));
-  border:1.5px solid rgba(52,211,153,.55);
-  box-shadow:0 0 22px rgba(16,185,129,.22);
-  animation:rwWinnerPop .42s cubic-bezier(.22,1,.36,1) both;
+  margin-top:.95rem;padding:.9rem 1rem;border-radius:16px;
+  background:linear-gradient(135deg,rgba(16,185,129,.18),rgba(139,92,246,.26));
+  border:1.5px solid rgba(52,211,153,.62);
+  box-shadow:0 0 26px rgba(16,185,129,.26);
+  animation:rwWinnerPop .44s cubic-bezier(.22,1,.36,1) both;
 }
-.rw-winner-label{font-size:.68rem;font-weight:900;letter-spacing:1px;text-transform:uppercase;color:#6ee7b7}
-.rw-winner-row{display:flex;align-items:center;justify-content:center;gap:.65rem;margin:.45rem 0 .35rem}
-.rw-winner-av{width:44px;height:44px;border-radius:50%;object-fit:cover;border:2px solid #fde047;box-shadow:0 0 12px rgba(250,204,21,.45)}
-.rw-winner-name{font-size:1.12rem;font-weight:900;color:#fff}
-.rw-winner-meta{font-size:.75rem;color:#cbd5e1}
+.rw-winner-label{font-size:.7rem;font-weight:900;letter-spacing:1.1px;text-transform:uppercase;color:#6ee7b7}
+.rw-winner-row{display:flex;align-items:center;justify-content:center;gap:.75rem;margin:.5rem 0 .4rem}
+.rw-winner-av{width:50px;height:50px;border-radius:50%;object-fit:cover;border:2.5px solid #fde047;box-shadow:0 0 14px rgba(250,204,21,.55)}
+.rw-winner-name{font-size:1.18rem;font-weight:900;color:#fff}
+.rw-winner-meta{font-size:.77rem;color:#cbd5e1}
 .rw-winner-go{
-  margin-top:.5rem;padding:.38rem .95rem;border-radius:999px;border:1px solid rgba(167,139,250,.55);
-  background:rgba(139,92,246,.24);color:#f5f3ff;font-family:inherit;font-size:.76rem;font-weight:800;cursor:pointer;
+  margin-top:.5rem;padding:.42rem 1.1rem;border-radius:999px;border:1px solid rgba(167,139,250,.6);
+  background:rgba(139,92,246,.28);color:#f5f3ff;font-family:inherit;font-size:.78rem;font-weight:800;cursor:pointer;
 }
-.rw-winner-go:hover{background:rgba(139,92,246,.42)}
+.rw-winner-go:hover{background:rgba(139,92,246,.46)}
 
 @media (max-width:640px){
   .roulette-fab{left:12px;bottom:68px;padding:.32rem .62rem .32rem .36rem;font-size:.71rem;gap:.38rem}
   .rw-mini-wheel{width:20px;height:20px}
   .rw-mini-wheel::after{inset:6px}
-  .rw-modal{padding:.95rem .85rem 1.05rem;border-radius:16px}
-  .rw-stage{width:min(260px,74vw);height:min(260px,74vw)}
+  .rw-modal{padding:.95rem .8rem 1.05rem;border-radius:16px}
+  .rw-strip-wrap{height:118px}
+  .rw-tile{width:92px;height:94px;flex:0 0 92px}
+  .rw-tile-av{width:42px;height:42px}
+  .rw-strip-wrap::before,.rw-strip-wrap::after{width:28px}
 }
-
 </style>
 </head>
 <body>
@@ -2092,7 +2136,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
               </div>
             </div>
           </div>
-          <div class="admin-field">
+          <div class="admin-field" id="admVerifierField">
             <label for="admVerifier">Verificador</label>
             <div class="hal-picker" id="verifierPickerWrap">
               <div style="display:flex;gap:.38rem">
@@ -2541,18 +2585,21 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   <span>Ruleta</span>
 </button>
 <div class="rw-backdrop hidden" id="rouletteBackdrop" role="dialog" aria-modal="true" aria-label="Ruleta de Jugadores">
+  <canvas class="rw-confetti-canvas" id="rwConfettiCanvas" aria-hidden="true"></canvas>
   <div class="rw-modal">
     <div class="rw-head">
       <h3>🎡 Ruleta de Jugadores</h3>
       <button type="button" class="mp-close" id="rouletteCloseBtn" aria-label="Cerrar">×</button>
     </div>
     <div class="rw-sub" id="rouletteSub">0 jugadores incluidos · se actualiza automáticamente</div>
-    <div class="rw-stage">
-      <div class="rw-pointer" aria-hidden="true"></div>
-      <canvas class="rw-canvas" id="rouletteCanvas" width="640" height="640"></canvas>
-      <div class="rw-center-cap" aria-hidden="true">HAL</div>
+    <div class="rw-strip-wrap" id="rwStripWrap">
+      <div class="rw-center-line" aria-hidden="true"></div>
+      <div class="rw-track" id="rwTrack"></div>
     </div>
-    <button type="button" class="rw-spin-btn" id="rouletteSpinBtn">Girar Ruleta</button>
+    <div class="rw-pointer-up" aria-hidden="true"></div>
+    <div class="rw-btn-row">
+      <button type="button" class="rw-spin-btn" id="rouletteSpinBtn">Girar Ruleta</button>
+    </div>
     <div id="rouletteWinnerBox" class="hidden"></div>
   </div>
 </div>
@@ -2939,7 +2986,7 @@ function sortedPlayers(){
   const sL = sortItems(levelsData), sC = sortItems(challengesData), sI = sortItems(impossibleData);
   const map = new Map();
   playersData.forEach(p => map.set(normName(p.name), { name:p.name, flag:p.flag || "🌐", avatar:p.avatar || "", joinDate:p.joinDate || "" }));
-  [...levelsData, ...challengesData, ...impossibleData].forEach(item => {
+  [...levelsData, ...challengesData].forEach(item => {
     if (AUTO_INCLUDE_VERIFIER && item.verifier && normName(item.verifier) !== "por verificar"){
       const k = normName(item.verifier);
       if (!map.has(k)) map.set(k, { name:item.verifier.trim(), flag:"🌐", avatar:"", joinDate:"" });
@@ -2962,7 +3009,7 @@ function sortedPlayers(){
   return Array.from(map.entries()).map(([pNorm, base]) => {
     const lvls = sL.filter(x => didPlayerClear(x, pNorm, AUTO_INCLUDE_VERIFIER));
     const chals = sC.filter(x => didPlayerClear(x, pNorm, AUTO_INCLUDE_VERIFIER));
-    const imps = sI.filter(x => didPlayerClear(x, pNorm, AUTO_INCLUDE_VERIFIER));
+    const imps = IMPOSSIBLE_GIVES_POINTS ? sI.filter(x => didPlayerClear(x, pNorm, false)) : [];
     const wDone = weeklyMissionsData.filter(m => didPlayerClear(m, pNorm, false));
     const mDone = monthlyMissionsData.filter(m => didPlayerClear(m, pNorm, false));
     const listPoints = lvls.reduce((a, x) => a + (Number(x.points) || 0), 0);
@@ -3274,11 +3321,11 @@ function renderDetail(l, pos, origin){
     <div class="diff-detail">${diffChip(l, 26)}</div>
     ${missionTimerRow}
     <div class="detail-row"><span class="k">Creador</span><span class="v creator">${escapeHtml(l.creator)}</span></div>
-    <div class="detail-row"><span class="k">Verificador</span><span class="v">${escapeHtml(l.verifier)}</span></div>
+    ${isImpossible ? "" : `<div class="detail-row"><span class="k">Verificador</span><span class="v">${escapeHtml(l.verifier)}</span></div>`}
     <div class="detail-row"><span class="k">${isChallenge ? "ID del reto" : "ID del nivel"}</span><span class="v">${escapeHtml(l.levelId)} <button class="copy-btn" data-id="${escapeHtml(l.levelId)}">Copiar</button></span></div>
     <div class="detail-row"><span class="k">Duración</span><span class="v">${escapeHtml(l.duration)}</span></div>
     ${objectsRow}
-    <div class="detail-row"><span class="k">Puntos que otorga</span><span class="v pts">${Number(l.points || 0).toFixed(2)}</span></div>
+    <div class="detail-row"><span class="k">${isImpossible ? "Puntos (referencia · no otorga puntos)" : "Puntos que otorga"}</span><span class="v pts">${Number(l.points || 0).toFixed(2)}</span></div>
     <div class="records"><h4>${isMission ? "Récords de la misión" : isChallenge ? "Récords del reto" : "Récords del nivel"}</h4>${recordsHtml}</div>`;
 
   detail.querySelectorAll(".copy-btn").forEach(btn => {
@@ -3544,6 +3591,8 @@ function applyAdminRoleUI(){
   if (itemTabBtn) itemTabBtn.textContent = limited ? "+ Misión" : "+ Nivel / Misión";
   const admTypeSel = document.getElementById("admType");
   if (admTypeSel){
+    const vf = document.getElementById("admVerifierField");
+    if (vf) vf.classList.toggle("hidden", admTypeSel.value === "impossible");
     Array.from(admTypeSel.options).forEach(opt => {
       const isMissionOpt = (opt.value === "weekly" || opt.value === "monthly");
       opt.hidden = limited && !isMissionOpt;
@@ -3773,7 +3822,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
   const payload = {
     list_type, name,
     creator: document.getElementById("admCreator").value.trim(),
-    verifier: document.getElementById("admVerifier").value.trim(),
+    verifier: list_type === "impossible" ? "" : document.getElementById("admVerifier").value.trim(),
     diff: document.getElementById("admDiff").value,
     level_id: document.getElementById("admLevelId").value.trim(),
     points: Number(document.getElementById("admPoints").value || 0),
@@ -6722,65 +6771,158 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 });
 
-/* ================= RULETA DE JUGADORES (AUTOMÁTICA, PC + MÓVIL) ================= */
+/* ================= RULETA HORIZONTAL DINÁMICA + CONFETI (PC + MÓVIL) ================= */
 var _rwPlayers = [];
-var _rwAngle = 0;
 var _rwSpinning = false;
+var _rwIdleRaf = null;
+var _rwIdleOffset = 0;
+var _rwShuffleBag = [];
+var _rwLastWinnerName = "";
 var _rwPalette = [
-  "#7c3aed","#e11d48","#0284c7","#059669","#d97706",
-  "#db2777","#4f46e5","#0891b2","#65a30d","#dc2626",
-  "#9333ea","#ea580c","#2563eb","#0d9488","#c026d3"
+  "#8b5cf6","#f43f5e","#06b6d4","#10b981","#f59e0b",
+  "#ec4899","#6366f1","#22d3ee","#84cc16","#ef4444",
+  "#a855f7","#fb923c","#3b82f6","#14b8a6","#d946ef"
 ];
 
-function drawRouletteWheel(angle){
-  const canvas = document.getElementById("rouletteCanvas");
-  if (!canvas) return;
-  const ctx = canvas.getContext("2d");
-  const W = canvas.width, H = canvas.height;
-  const cx = W / 2, cy = H / 2, R = W / 2 - 6;
-  ctx.clearRect(0, 0, W, H);
+function rwSecureRandInt(max){
+  if (max <= 1) return 0;
+  if (window.crypto && window.crypto.getRandomValues){
+    const arr = new Uint32Array(1);
+    const limit = Math.floor(0x100000000 / max) * max;
+    let x;
+    do {
+      window.crypto.getRandomValues(arr);
+      x = arr[0];
+    } while (x >= limit);
+    return x % max;
+  }
+  return Math.floor(Math.random() * max);
+}
 
-  const list = _rwPlayers;
-  if (!list.length){
-    ctx.fillStyle = "#1e1b4b";
-    ctx.beginPath(); ctx.arc(cx, cy, R, 0, Math.PI * 2); ctx.fill();
-    ctx.fillStyle = "#cbd5e1"; ctx.font = "bold 28px sans-serif"; ctx.textAlign = "center";
-    ctx.fillText("Sin jugadores", cx, cy + 8);
+function rwShuffleArray(arr){
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--){
+    const j = rwSecureRandInt(i + 1);
+    const tmp = a[i]; a[i] = a[j]; a[j] = tmp;
+  }
+  return a;
+}
+
+function rwPickNextWinnerIdx(players){
+  const n = players.length;
+  if (n <= 1) return 0;
+  const validKeys = players.map(p => normName(p.name));
+  // Refill & reshuffle the bag whenever empty or roster changes
+  _rwShuffleBag = _rwShuffleBag.filter(k => validKeys.includes(k));
+  if (_rwShuffleBag.length === 0){
+    _rwShuffleBag = rwShuffleArray(validKeys);
+    // Avoid immediate back-to-back repeat across bag boundary
+    if (_rwShuffleBag.length > 1 && _rwShuffleBag[0] === _rwLastWinnerName){
+      const swapIdx = 1 + rwSecureRandInt(_rwShuffleBag.length - 1);
+      const t = _rwShuffleBag[0]; _rwShuffleBag[0] = _rwShuffleBag[swapIdx]; _rwShuffleBag[swapIdx] = t;
+    }
+  }
+  const pickedKey = _rwShuffleBag.shift();
+  _rwLastWinnerName = pickedKey;
+  const idx = validKeys.indexOf(pickedKey);
+  return idx >= 0 ? idx : rwSecureRandInt(n);
+}
+
+function rwBuildTileHtml(p, rankIdx, isWin){
+  const col = _rwPalette[rankIdx % _rwPalette.length];
+  const avSrc = escapeHtml(p.avatar || DEFAULT_AVATAR);
+  return `<div class="rw-tile${isWin ? " win" : ""}" data-rw-idx="${rankIdx}" style="--rw-c:${col}">
+    <img class="rw-tile-av" src="${avSrc}" alt="${escapeHtml(p.name)}" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+    <div class="rw-tile-name">${p.flag || "🌐"} ${escapeHtml(p.name)}</div>
+    <div class="rw-tile-rank">#${rankIdx + 1}</div>
+  </div>`;
+}
+
+function rwStartIdleMarquee(){
+  rwStopIdleMarquee();
+  const track = document.getElementById("rwTrack");
+  if (!track || !_rwPlayers.length || _rwSpinning) return;
+  let last = performance.now();
+  function tick(now){
+    if (_rwSpinning) return;
+    const dt = Math.min(0.05, (now - last) / 1000);
+    last = now;
+    _rwIdleOffset += 38 * dt; // steady gentle glide like the demon faces
+    const half = track.scrollWidth / 2;
+    if (half > 0 && _rwIdleOffset >= half) _rwIdleOffset -= half;
+    track.style.transform = `translate3d(${-_rwIdleOffset}px, 0, 0)`;
+    _rwIdleRaf = requestAnimationFrame(tick);
+  }
+  _rwIdleRaf = requestAnimationFrame(tick);
+}
+
+function rwStopIdleMarquee(){
+  if (_rwIdleRaf){ cancelAnimationFrame(_rwIdleRaf); _rwIdleRaf = null; }
+}
+
+function rwPopulateTrack(repeats){
+  const track = document.getElementById("rwTrack");
+  if (!track) return;
+  if (!_rwPlayers.length){
+    track.innerHTML = `<div style="margin:auto;color:#94a3b8;font-size:.86rem">Aún no hay jugadores registrados.</div>`;
     return;
   }
-
-  const n = list.length;
-  const slice = (Math.PI * 2) / n;
-
-  for (let i = 0; i < n; i++){
-    const a0 = angle + i * slice;
-    const a1 = a0 + slice;
-    ctx.beginPath();
-    ctx.moveTo(cx, cy);
-    ctx.arc(cx, cy, R, a0, a1);
-    ctx.closePath();
-    ctx.fillStyle = _rwPalette[i % _rwPalette.length];
-    ctx.fill();
-    ctx.strokeStyle = "rgba(8,6,20,.65)";
-    ctx.lineWidth = n > 35 ? 1.2 : 2;
-    ctx.stroke();
-
-    // Draw player name neatly fitted to slice count
-    const label = String(list[i].name || "?");
-    const short = n > 40 ? label.slice(0, 9) : n > 20 ? label.slice(0, 12) : label.slice(0, 15);
-    const fontSize = n > 45 ? 11 : n > 30 ? 14 : n > 18 ? 17 : n > 10 ? 21 : 25;
-    ctx.save();
-    ctx.translate(cx, cy);
-    ctx.rotate(a0 + slice / 2);
-    ctx.textAlign = "right";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#ffffff";
-    ctx.font = `800 ${fontSize}px system-ui, -apple-system, sans-serif`;
-    ctx.shadowColor = "rgba(0,0,0,.75)";
-    ctx.shadowBlur = 4;
-    ctx.fillText(short, R - 18, 0);
-    ctx.restore();
+  let html = "";
+  for (let r = 0; r < repeats; r++){
+    for (let i = 0; i < _rwPlayers.length; i++){
+      html += rwBuildTileHtml(_rwPlayers[i], i, false);
+    }
   }
+  track.innerHTML = html;
+}
+
+function rwFireConfetti(){
+  const canvas = document.getElementById("rwConfettiCanvas");
+  if (!canvas) return;
+  const ctx = canvas.getContext("2d");
+  const W = canvas.width = window.innerWidth;
+  const H = canvas.height = window.innerHeight;
+  const colors = ["#fde047","#f43f5e","#8b5cf6","#06b6d4","#10b981","#fb923c","#f472b6","#ffffff"];
+  const pieces = [];
+  for (let i = 0; i < 120; i++){
+    const fromLeft = i % 2 === 0;
+    pieces.push({
+      x: fromLeft ? W * 0.25 + Math.random() * W * 0.2 : W * 0.55 + Math.random() * W * 0.2,
+      y: H * 0.48 + (Math.random() - 0.5) * 40,
+      vx: (Math.random() - 0.5) * 14,
+      vy: -(Math.random() * 14 + 5),
+      size: Math.random() * 8 + 4,
+      color: colors[Math.floor(Math.random() * colors.length)],
+      rot: Math.random() * Math.PI * 2,
+      vr: (Math.random() - 0.5) * 0.28,
+      life: 1
+    });
+  }
+  function step(){
+    ctx.clearRect(0, 0, W, H);
+    let alive = 0;
+    for (const p of pieces){
+      p.x += p.vx;
+      p.y += p.vy;
+      p.vy += 0.34;
+      p.vx *= 0.99;
+      p.rot += p.vr;
+      p.life -= 0.012;
+      if (p.life > 0 && p.y < H + 30){
+        alive++;
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.life);
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.rot);
+        ctx.fillStyle = p.color;
+        ctx.fillRect(-p.size / 2, -p.size / 3, p.size, p.size * 0.66);
+        ctx.restore();
+      }
+    }
+    if (alive > 0) requestAnimationFrame(step);
+    else ctx.clearRect(0, 0, W, H);
+  }
+  requestAnimationFrame(step);
 }
 
 function openRouletteModal(){
@@ -6796,12 +6938,15 @@ function openRouletteModal(){
   if (spinBtn) spinBtn.disabled = _rwPlayers.length === 0;
 
   bd.classList.remove("hidden");
-  drawRouletteWheel(_rwAngle);
+  _rwIdleOffset = 0;
+  rwPopulateTrack(Math.max(4, Math.ceil(28 / Math.max(1, _rwPlayers.length))));
+  rwStartIdleMarquee();
   if (typeof SFX !== "undefined" && SFX.open) SFX.open();
 }
 
 function closeRouletteModal(){
   if (_rwSpinning) return;
+  rwStopIdleMarquee();
   const bd = document.getElementById("rouletteBackdrop");
   if (bd) bd.classList.add("hidden");
 }
@@ -6811,76 +6956,107 @@ function spinRouletteWheel(){
   _rwPlayers = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
   if (!_rwPlayers.length) return;
 
+  rwStopIdleMarquee();
+  const wrap = document.getElementById("rwStripWrap");
+  const track = document.getElementById("rwTrack");
   const spinBtn = document.getElementById("rouletteSpinBtn");
   const wBox = document.getElementById("rouletteWinnerBox");
+  if (!wrap || !track) return;
+
   if (wBox){ wBox.classList.add("hidden"); wBox.innerHTML = ""; }
   if (spinBtn) spinBtn.disabled = true;
   _rwSpinning = true;
 
   const n = _rwPlayers.length;
-  const slice = (Math.PI * 2) / n;
-  const winIdx = Math.floor(Math.random() * n);
-  // Top pointer sits at -PI/2 (270 deg)
-  const targetMid = -Math.PI / 2;
-  const jitter = (Math.random() - 0.5) * slice * 0.65;
-  const desiredMod = targetMid - (winIdx + 0.5) * slice + jitter;
-  const currentMod = _rwAngle % (Math.PI * 2);
-  let delta = desiredMod - currentMod;
-  while (delta < 0) delta += Math.PI * 2;
-  const extraTurns = (6 + Math.floor(Math.random() * 3)) * Math.PI * 2;
-  const startAngle = _rwAngle;
-  const totalDelta = extraTurns + delta;
-  const duration = 4600;
+  const winIdx = rwPickNextWinnerIdx(_rwPlayers);
+  const totalTiles = Math.max(66, n * 4);
+  const targetTileIdx = Math.floor(totalTiles * 0.78);
+
+  // Build a freshly shuffled conveyor strip so neighbors are completely random every spin
+  let seq = [];
+  while (seq.length < totalTiles){
+    const order = rwShuffleArray(Array.from({ length: n }, (_, k) => k));
+    seq = seq.concat(order);
+  }
+  seq = seq.slice(0, totalTiles);
+  // Guarantee our fair crypto-picked winner sits exactly at the target landing slot
+  seq[targetTileIdx] = winIdx;
+  track.innerHTML = seq.map(idx => rwBuildTileHtml(_rwPlayers[idx], idx, false)).join("");
+  const tiles = track.querySelectorAll(".rw-tile");
+  const winTile = tiles[targetTileIdx];
+
+  const centerOffset = wrap.clientWidth / 2;
+  const finalX = (winTile.offsetLeft + winTile.offsetWidth / 2) - centerOffset;
+  // Dramatic tiny overshoot past center then smooth bounce-back onto winner!
+  const overshootX = finalX + Math.min(34, winTile.offsetWidth * 0.34);
+
+  const durationMain = 4700;
+  const durationBack = 650;
   const t0 = performance.now();
+  let lastTickIdx = -1;
 
-  let lastSliceTick = -1;
-  function step(now){
+  track.style.transform = `translate3d(0px, 0, 0)`;
+
+  function stepMain(now){
     const elapsed = now - t0;
-    const t = Math.min(1, elapsed / duration);
-    // Smooth cubic ease-out
-    const eased = 1 - Math.pow(1 - t, 3);
-    _rwAngle = startAngle + totalDelta * eased;
-    drawRouletteWheel(_rwAngle);
+    const t = Math.min(1, elapsed / durationMain);
+    // Super-fast start, suspenseful long slow crawl to overshootX
+    const eased = 1 - Math.pow(1 - t, 4.2);
+    const curX = overshootX * eased;
+    track.style.transform = `translate3d(${-curX}px, 0, 0)`;
 
-    // Gentle tick sound when crossing slice boundary
-    const normA = (((-Math.PI / 2 - _rwAngle) % (Math.PI * 2)) + Math.PI * 2) % (Math.PI * 2);
-    const curSlice = Math.floor(normA / slice);
-    if (curSlice !== lastSliceTick){
-      lastSliceTick = curSlice;
-      if (t < 0.98 && typeof SFX !== "undefined" && SFX.hover) SFX.hover();
+    const approxIdx = Math.floor((curX + centerOffset) / tileSize);
+    if (approxIdx !== lastTickIdx){
+      lastTickIdx = approxIdx;
+      if (t < 0.96 && typeof SFX !== "undefined" && SFX.hover) SFX.hover();
     }
 
     if (t < 1){
-      requestAnimationFrame(step);
+      requestAnimationFrame(stepMain);
     } else {
-      _rwSpinning = false;
-      if (spinBtn) spinBtn.disabled = false;
-      const winner = _rwPlayers[winIdx];
-      if (typeof SFX !== "undefined" && SFX.success) SFX.success();
-      if (wBox && winner){
-        const avSrc = escapeHtml(winner.avatar || DEFAULT_AVATAR);
-        wBox.innerHTML = `
-          <div class="rw-winner-box">
-            <div class="rw-winner-label">🎉 ¡Jugador Seleccionado!</div>
-            <div class="rw-winner-row">
-              <img class="rw-winner-av" src="${avSrc}" alt="${escapeHtml(winner.name)}" onerror="this.onerror=null;this.src='${makeAvatar(winner.name)}'">
-              <div style="text-align:left">
-                <div class="rw-winner-name">${winner.flag || "🌐"} ${escapeHtml(winner.name)}</div>
-                <div class="rw-winner-meta">Ranking #${winIdx + 1} · ${Number(winner.points || 0).toLocaleString()} pts</div>
-              </div>
-            </div>
-            <button type="button" class="rw-winner-go" id="rwGoProfileBtn">Ver perfil →</button>
-          </div>`;
-        wBox.classList.remove("hidden");
-        const goBtn = document.getElementById("rwGoProfileBtn");
-        if (goBtn) goBtn.addEventListener("click", () => {
-          document.getElementById("rouletteBackdrop").classList.add("hidden");
-          if (typeof renderPlayer === "function") renderPlayer(winIdx);
-        });
+      // Smooth little settle-back onto the winning tile!
+      const tb0 = performance.now();
+      function stepBack(now2){
+        const tb = Math.min(1, (now2 - tb0) / durationBack);
+        const eb = 1 - Math.pow(1 - tb, 3);
+        const x = overshootX + (finalX - overshootX) * eb;
+        track.style.transform = `translate3d(${-x}px, 0, 0)`;
+        if (tb < 1){
+          requestAnimationFrame(stepBack);
+        } else {
+          _rwSpinning = false;
+          if (spinBtn) spinBtn.disabled = false;
+          winTile.classList.add("win");
+          if (typeof SFX !== "undefined" && SFX.success) SFX.success();
+          rwFireConfetti();
+          const winner = _rwPlayers[winIdx];
+          if (wBox && winner){
+            const avSrc = escapeHtml(winner.avatar || DEFAULT_AVATAR);
+            wBox.innerHTML = `
+              <div class="rw-winner-box">
+                <div class="rw-winner-label">🎉 ¡Jugador Seleccionado!</div>
+                <div class="rw-winner-row">
+                  <img class="rw-winner-av" src="${avSrc}" alt="${escapeHtml(winner.name)}" onerror="this.onerror=null;this.src='${makeAvatar(winner.name)}'">
+                  <div style="text-align:left">
+                    <div class="rw-winner-name">${winner.flag || "🌐"} ${escapeHtml(winner.name)}</div>
+                    <div class="rw-winner-meta">Ranking #${winIdx + 1} · ${Number(winner.points || 0).toLocaleString()} pts</div>
+                  </div>
+                </div>
+                <button type="button" class="rw-winner-go" id="rwGoProfileBtn">Ver perfil →</button>
+              </div>`;
+            wBox.classList.remove("hidden");
+            const goBtn = document.getElementById("rwGoProfileBtn");
+            if (goBtn) goBtn.addEventListener("click", () => {
+              document.getElementById("rouletteBackdrop").classList.add("hidden");
+              if (typeof renderPlayer === "function") renderPlayer(winIdx);
+            });
+          }
+        }
       }
+      requestAnimationFrame(stepBack);
     }
   }
-  requestAnimationFrame(step);
+  requestAnimationFrame(stepMain);
 }
 
 document.addEventListener("DOMContentLoaded", () => {
@@ -6892,105 +7068,17 @@ document.addEventListener("DOMContentLoaded", () => {
   if (cls) cls.addEventListener("click", closeRouletteModal);
   if (bd) bd.addEventListener("click", e => { if (e.target === bd) closeRouletteModal(); });
   if (spin) spin.addEventListener("click", spinRouletteWheel);
-});
 
-/* ================= REGISTRO DE ACTIVIDAD DE MODERADORES (hal_mod_logs) ================= */
-var MOD_LOGS_KEY = "hal_mod_logs_v1";
-var modLogsData = [];
-var modLogsFilter = "all";
-try {
-  const _ml = localStorage.getItem(MOD_LOGS_KEY);
-  if (_ml) modLogsData = JSON.parse(_ml) || [];
-} catch(e){}
-
-function saveModLogsLocal(){
-  try { localStorage.setItem(MOD_LOGS_KEY, JSON.stringify(modLogsData.slice(0, 200))); } catch(e){}
-}
-
-async function logModAction(action, target, details){
-  const entry = {
-    mod_email: adminEmail || "moderador",
-    action: String(action || "info"),
-    target: String(target || ""),
-    details: String(details || ""),
-    created_at: new Date().toISOString()
-  };
-  modLogsData.unshift(entry);
-  saveModLogsLocal();
-  try {
-    const { url, key } = sbConfig();
-    if (!url || !key || !adminToken) return;
-    await fetch(`${url}/rest/v1/hal_mod_logs`, {
-      method:"POST",
-      headers:{ apikey:key, Authorization:"Bearer " + adminToken, "Content-Type":"application/json" },
-      body:JSON.stringify(entry)
-    });
-  } catch(e){}
-}
-
-async function loadModLogs(){
-  try {
-    const { url, key } = sbConfig();
-    if (url && key && adminToken){
-      const res = await fetch(`${url}/rest/v1/hal_mod_logs?select=*&order=created_at.desc&limit=200`, {
-        headers:{ apikey:key, Authorization:"Bearer " + adminToken }
-      });
-      if (res.ok){
-        const rows = await res.json();
-        if (Array.isArray(rows) && rows.length){
-          modLogsData = rows;
-          saveModLogsLocal();
-        }
-      }
-    }
-  } catch(e){}
-  renderModLogs();
-}
-
-function renderModLogs(){
-  const box = document.getElementById("modLogsList");
-  if (!box) return;
-  const labels = {
-    record_publish: { t:"✓ Récord Publicado", cls:"ok" },
-    level_add:      { t:"📦 Nivel Subido",     cls:"ok" },
-    player_add:     { t:"👤 Jugador Agregado", cls:"pend" },
-    record_reject:  { t:"✕ Récord Rechazado",  cls:"bad" },
-    level_reject:   { t:"✕ Nivel Rechazado",   cls:"bad" }
-  };
-  const filtered = (modLogsData || []).filter(m => {
-    if (modLogsFilter === "all") return true;
-    if (modLogsFilter === "reject") return m.action === "record_reject" || m.action === "level_reject";
-    return m.action === modLogsFilter;
-  });
-  if (!filtered.length){
-    box.innerHTML = `<div class="cleared-empty" style="text-align:center;padding:1rem">Aún no hay actividad registrada de moderadores en esta categoría.</div>`;
-    return;
+  // Sync Verificador visibility whenever admin switches level type
+  const admTypeSel = document.getElementById("admType");
+  if (admTypeSel){
+    const syncImp = () => {
+      const vf = document.getElementById("admVerifierField");
+      if (vf) vf.classList.toggle("hidden", admTypeSel.value === "impossible");
+    };
+    admTypeSel.addEventListener("change", syncImp);
+    syncImp();
   }
-  box.innerHTML = filtered.map(m => {
-    const info = labels[m.action] || { t:m.action, cls:"pend" };
-    const dt = m.created_at ? new Date(m.created_at).toLocaleString("es-ES", { day:"2-digit", month:"short", hour:"2-digit", minute:"2-digit" }) : "";
-    return `<div class="sub-card">
-      <div class="sub-top">
-        <div class="sub-title">${escapeHtml(m.target || "—")}</div>
-        <span class="sub-pill ${info.cls}">${info.t}</span>
-      </div>
-      <div class="sub-meta">
-        <span>🛡️ <strong>${escapeHtml(m.mod_email || "moderador")}</strong></span>
-        <span>🕒 ${escapeHtml(dt)}</span>
-      </div>
-      ${m.details ? `<div style="font-size:.78rem;color:#cbd5e1;margin-top:.28rem">${escapeHtml(m.details)}</div>` : ""}
-    </div>`;
-  }).join("");
-}
-
-document.addEventListener("DOMContentLoaded", () => {
-  const rb = document.getElementById("modLogsRefreshBtn");
-  if (rb) rb.addEventListener("click", loadModLogs);
-  document.querySelectorAll("[data-mlf]").forEach(b => b.addEventListener("click", () => {
-    modLogsFilter = b.dataset.mlf || "all";
-    document.querySelectorAll("[data-mlf]").forEach(x => x.classList.toggle("active", x === b));
-    renderModLogs();
-  }));
 });
 
 /* ================= ARRANQUE ================= */
