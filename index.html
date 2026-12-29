@@ -1578,7 +1578,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 .rw-sub{font-size:.76rem;color:#cbd5e1;margin-bottom:.9rem}
 
 .rw-strip-wrap{
-  position:relative;width:100%;height:132px;margin:0 auto .95rem;
+  position:relative;width:100%;height:140px;margin:0 auto .95rem;
   background:rgba(6,4,16,.92);
   border:1.5px solid rgba(167,139,250,.38);
   border-radius:16px;overflow:hidden;
@@ -1605,16 +1605,16 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 }
 
 .rw-track{
-  display:flex;align-items:center;height:100%;will-change:transform;
-  gap:10px;padding:0 8px;
+  display:flex;align-items:center;height:100%;width:max-content;will-change:transform;
+  gap:10px;padding:0 8px;box-sizing:border-box;
 }
 .rw-tile{
-  width:104px;height:106px;flex:0 0 104px;
+  width:106px;height:114px;flex:0 0 106px;box-sizing:border-box;
   border-radius:14px;
   background:linear-gradient(180deg,rgba(30,24,58,.92),rgba(13,10,28,.96));
   border:1.5px solid rgba(148,163,184,.28);
   border-bottom:4px solid var(--rw-c,#8b5cf6);
-  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.35rem;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.32rem;
   padding:.45rem .35rem;
   box-shadow:0 6px 14px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.08);
   transition:border-color .18s ease,box-shadow .18s ease;
@@ -1624,16 +1624,16 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   box-shadow:0 0 22px rgba(250,204,21,.68),inset 0 0 16px rgba(250,204,21,.2)!important;
 }
 .rw-tile-av{
-  width:48px;height:48px;border-radius:50%;object-fit:cover;
+  width:48px;height:48px;flex-shrink:0;border-radius:50%;object-fit:cover;
   border:2px solid var(--rw-c,#a78bfa);
   box-shadow:0 0 10px rgba(0,0,0,.55);
 }
 .rw-tile-name{
-  width:100%;font-size:.73rem;font-weight:800;color:#fff;
-  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;
+  width:100%;flex-shrink:0;font-size:.72rem;line-height:1.25;font-weight:800;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center;padding:0 2px;box-sizing:border-box;
 }
 .rw-tile-rank{
-  font-size:.64rem;font-weight:800;color:var(--rw-c,#c4b5fd);
+  flex-shrink:0;font-size:.64rem;line-height:1.15;font-weight:800;color:var(--rw-c,#c4b5fd);
 }
 
 .rw-btn-row{display:flex;align-items:center;justify-content:center;gap:.65rem;flex-wrap:wrap}
@@ -1670,8 +1670,8 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   .rw-mini-wheel{width:20px;height:20px}
   .rw-mini-wheel::after{inset:6px}
   .rw-modal{padding:.95rem .8rem 1.05rem;border-radius:16px}
-  .rw-strip-wrap{height:118px}
-  .rw-tile{width:92px;height:94px;flex:0 0 92px}
+  .rw-strip-wrap{height:126px}
+  .rw-tile{width:94px;height:102px;flex:0 0 94px}
   .rw-tile-av{width:42px;height:42px}
   .rw-strip-wrap::before,.rw-strip-wrap::after{width:28px}
 }
@@ -6938,7 +6938,10 @@ function openRouletteModal(){
   if (spinBtn) spinBtn.disabled = _rwPlayers.length === 0;
 
   bd.classList.remove("hidden");
+  _rwSpinning = false;
   _rwIdleOffset = 0;
+  const trk = document.getElementById("rwTrack");
+  if (trk) trk.style.transform = "translate3d(0px, 0, 0)";
   rwPopulateTrack(Math.max(4, Math.ceil(28 / Math.max(1, _rwPlayers.length))));
   rwStartIdleMarquee();
   if (typeof SFX !== "undefined" && SFX.open) SFX.open();
@@ -6985,6 +6988,12 @@ function spinRouletteWheel(){
   const tiles = track.querySelectorAll(".rw-tile");
   const winTile = tiles[targetTileIdx];
 
+  // Reset transform cleanly before measuring tile positions
+  track.style.transform = `translate3d(0px, 0, 0)`;
+  const trackStyle = window.getComputedStyle ? window.getComputedStyle(track) : null;
+  const gapPx = trackStyle ? (parseFloat(trackStyle.gap || trackStyle.columnGap) || 10) : 10;
+  const tileSize = (winTile.offsetWidth || 106) + gapPx;
+
   const centerOffset = wrap.clientWidth / 2;
   const finalX = (winTile.offsetLeft + winTile.offsetWidth / 2) - centerOffset;
   // Dramatic tiny overshoot past center then smooth bounce-back onto winner!
@@ -6994,8 +7003,6 @@ function spinRouletteWheel(){
   const durationBack = 650;
   const t0 = performance.now();
   let lastTickIdx = -1;
-
-  track.style.transform = `translate3d(0px, 0, 0)`;
 
   function stepMain(now){
     const elapsed = now - t0;
