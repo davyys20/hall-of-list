@@ -3520,8 +3520,8 @@ try { adminEmail = sessionStorage.getItem("hal_admin_email") || ""; } catch(e) {
 function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
 }
-var MOD_ALLOWED_TABS = ["subs", "lvlsubs", "player", "item", "record"];
-var OWNER_BLOCKED_FOR_MOD = ["manage","scale","ach","tags","frames","modcheck","modlogs"];
+var MOD_ALLOWED_TABS = ["item", "subs", "lvlsubs", "player"];
+var OWNER_BLOCKED_FOR_MOD = ["record","manage","scale","ach","tags","frames","modcheck","modlogs"];
 var MOD_PROTECTED_USERS = ["xnexis", "ellenjgd"];
 var activeLvlSubId = null;
 function isModProtectedName(raw){
@@ -3539,6 +3539,19 @@ function applyAdminRoleUI(){
   const active = document.querySelector(".admin-tab.active");
   if (limited && (!active || !MOD_ALLOWED_TABS.includes(active.dataset.atab))){
     switchAdminTab("subs");
+  }
+  const itemTabBtn = document.querySelector('.admin-tab[data-atab="item"]');
+  if (itemTabBtn) itemTabBtn.textContent = limited ? "+ Misión" : "+ Nivel / Misión";
+  const admTypeSel = document.getElementById("admType");
+  if (admTypeSel){
+    Array.from(admTypeSel.options).forEach(opt => {
+      const isMissionOpt = (opt.value === "weekly" || opt.value === "monthly");
+      opt.hidden = limited && !isMissionOpt;
+      opt.disabled = limited && !isMissionOpt;
+    });
+    if (limited && admTypeSel.value !== "weekly" && admTypeSel.value !== "monthly"){
+      admTypeSel.value = "weekly";
+    }
   }
   const lbl = document.getElementById("adminUserLabel");
   if (lbl && adminEmail){
@@ -3772,8 +3785,11 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
     records: keptRecords
   };
+  if (isLimitedAdmin() && list_type !== "weekly" && list_type !== "monthly"){
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores solo pueden agregar Misiones (Semanal o Mensual).", false);
+  }
   if (isLimitedAdmin() && (isModProtectedName(payload.creator) || isModProtectedName(payload.verifier))){
-    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden subir ni modificar niveles de Xnexis o EllenJGD.", false);
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden subir ni modificar misiones o niveles de Xnexis o EllenJGD.", false);
   }
   try {
     const keyChanged = editingItemState && (editingItemState.listType !== list_type || editingItemState.origName !== name);
@@ -5138,7 +5154,7 @@ function renderSubmissionsAdmin(){
       </div>
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button>
-        <button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>`}
         <button type="button" class="sub-btn bad" data-sub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
       </div>
@@ -5477,8 +5493,8 @@ function renderLevelSubmissionsAdmin(){
         ${imgHtml}
       </div>
       <div class="sub-actions">
-        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">✓ Listo</button>`}
-        <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
+        <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
+        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>`}
         <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
       </div>
