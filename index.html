@@ -3571,6 +3571,7 @@ var MOD_ALLOWED_TABS = ["item", "subs", "lvlsubs", "player"];
 var OWNER_BLOCKED_FOR_MOD = ["record","manage","scale","ach","tags","frames","modcheck","modlogs"];
 var MOD_PROTECTED_USERS = ["xnexis", "ellenjgd"];
 var activeLvlSubId = null;
+var activeLvlSubDest = null;
 function isModProtectedName(raw){
   if (!raw) return false;
   return String(raw).split(/[,/&]+/).map(x => normName(x)).some(n => n && MOD_PROTECTED_USERS.includes(n));
@@ -3595,11 +3596,12 @@ function applyAdminRoleUI(){
     if (vf) vf.classList.toggle("hidden", admTypeSel.value === "impossible");
     Array.from(admTypeSel.options).forEach(opt => {
       const isMissionOpt = (opt.value === "weekly" || opt.value === "monthly");
-      opt.hidden = limited && !isMissionOpt;
-      opt.disabled = limited && !isMissionOpt;
+      const isLoadedSubOpt = (limited && !!activeLvlSubId && activeLvlSubDest && opt.value === activeLvlSubDest);
+      opt.hidden = limited && !isMissionOpt && !isLoadedSubOpt;
+      opt.disabled = limited && !isMissionOpt && !isLoadedSubOpt;
     });
-    if (limited && admTypeSel.value !== "weekly" && admTypeSel.value !== "monthly"){
-      admTypeSel.value = "weekly";
+    if (limited && admTypeSel.value !== "weekly" && admTypeSel.value !== "monthly" && !(activeLvlSubId && admTypeSel.value === activeLvlSubDest)){
+      admTypeSel.value = activeLvlSubDest || "weekly";
     }
   }
   const lbl = document.getElementById("adminUserLabel");
@@ -3834,8 +3836,9 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
     records: keptRecords
   };
-  if (isLimitedAdmin() && list_type !== "weekly" && list_type !== "monthly"){
-    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores solo pueden agregar Misiones (Semanal o Mensual).", false);
+  const _modCanSaveLoadedSub = !!activeLvlSubId && (list_type === "levels" || list_type === "challenges" || list_type === "impossible");
+  if (isLimitedAdmin() && list_type !== "weekly" && list_type !== "monthly" && !_modCanSaveLoadedSub){
+    return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores solo pueden agregar Misiones manualmente o publicar niveles cargados desde Envíos Niveles.", false);
   }
   if (isLimitedAdmin() && (isModProtectedName(payload.creator) || isModProtectedName(payload.verifier))){
     return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden subir ni modificar misiones o niveles de Xnexis o EllenJGD.", false);
@@ -3860,6 +3863,8 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
         });
       } catch(_){}
       activeLvlSubId = null;
+      activeLvlSubDest = null;
+      if (typeof applyAdminRoleUI === "function") applyAdminRoleUI();
       if (typeof loadLevelSubmissions === "function") loadLevelSubmissions();
     }
     if (isLimitedAdmin() && typeof logModAction === "function"){
@@ -5563,7 +5568,7 @@ function renderLevelSubmissionsAdmin(){
       </div>
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
-        ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>`}
+        <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
         <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
       </div>
@@ -5589,19 +5594,26 @@ function renderLevelSubmissionsAdmin(){
     if (isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
       return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden cargar niveles de Xnexis o EllenJGD.", false);
     }
+    const mappedDest = (it.dest_list && it.dest_list !== "famous") ? it.dest_list : "challenges";
     activeLvlSubId = it.id;
+    activeLvlSubDest = mappedDest;
     switchAdminTab("item");
-    if (it.dest_list !== "famous") document.getElementById("admType").value = it.dest_list;
-    else document.getElementById("admType").value = "challenges";
+    applyAdminRoleUI();
+    const admTypeEl = document.getElementById("admType");
+    if (admTypeEl){
+      admTypeEl.value = mappedDest;
+      const vf = document.getElementById("admVerifierField");
+      if (vf) vf.classList.toggle("hidden", mappedDest === "impossible");
+    }
     document.getElementById("admName").value = it.level_name || "";
     document.getElementById("admCreator").value = it.creator_name || "";
-    document.getElementById("admVerifier").value = it.verifier_name || "";
+    document.getElementById("admVerifier").value = mappedDest === "impossible" ? "" : (it.verifier_name || "");
     document.getElementById("admDiff").value = it.diff || "hard";
     document.getElementById("admLevelId").value = it.level_id || "";
     document.getElementById("admDuration").value = it.duration || "00:00";
     document.getElementById("admThumb").value = it.thumb_url || "";
     document.getElementById("admVideo").value = it.video_url || "";
-    setAdminMsg("adminPanelMsg", `Cargado nivel "${it.level_name}" (${LVL_DEST_LABELS[it.dest_list] || it.dest_list}). Asigna sus puntos y dale Guardar.`, true);
+    setAdminMsg("adminPanelMsg", `Cargado nivel "${it.level_name}" (${LVL_DEST_LABELS[it.dest_list] || it.dest_list}). Verifica la dificultad, asigna sus puntos y dale Guardar.`, true);
   }));
 }
 
