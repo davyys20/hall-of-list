@@ -5334,9 +5334,21 @@ document.addEventListener("DOMContentLoaded", () => {
       }
 
       sendBtn.disabled = true;
-      setSubMsg("Enviando récord...", true);
+      setSubMsg("Verificando y enviando récord...", true);
       try {
         const { url, key } = sbConfig();
+        try {
+          const chk = await fetch(`${url}/rest/v1/hal_submissions?select=id,player_name,level_name&category=eq.${encodeURIComponent(category)}&status=eq.pending`, {
+            headers: { apikey: key, Authorization: "Bearer " + key }
+          });
+          if (chk.ok){
+            const pendRows = await chk.json();
+            if (Array.isArray(pendRows) && pendRows.some(r => normName(r.player_name) === normName(player) && normName(r.level_name) === normName(level_name))){
+              sendBtn.disabled = false;
+              return setSubMsg("Este récord ya está pendiente de revisión. Espera a que el Admin lo revise.", false);
+            }
+          }
+        } catch(_){}
         const res = await fetch(`${url}/rest/v1/hal_submissions`, {
           method: "POST",
           headers: { apikey: key, Authorization: "Bearer " + key, "Content-Type": "application/json" },
@@ -5406,7 +5418,7 @@ document.addEventListener("DOMContentLoaded", () => {
 /* ================= SISTEMA ENVIAR NIVEL / FAMOUS + BANDEJA ADMIN ================= */
 var LVL_SUB_COOLDOWN_KEY = "hal_last_lvlsub_ts";
 var LVL_SUB_SENT_KEY = "hal_sent_lvlsubs_v1";
-var LVL_SUB_RESEND_MS = 10 * 60 * 1000; // 10 min para reenviar un nivel rechazado/eliminado
+var LVL_SUB_RESEND_MS = 5 * 60 * 1000; // 5 min para reenviar un nivel o récord con el mismo usuario
 
 function readSentTimeMap(storageKey){
   try {
