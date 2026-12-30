@@ -2124,6 +2124,35 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
     font-size:.84rem!important;
   }
 }
+
+/* === ANILLO CIRCULAR DE PERFIL EN EL PODIO DEL RANKING === */
+.rk-p-av-wrap{
+  position:relative!important;
+  overflow:visible!important;
+  border-radius:50%!important;
+  border:none!important;
+  background:transparent!important;
+  box-shadow:none!important;
+}
+.rk-p-av-wrap.has-profile-ring{
+  padding:3px!important;
+  margin-bottom:.52rem!important;
+}
+.rk-p-av-wrap .hf-avatar-svg{
+  position:absolute!important;
+  inset:-15px!important;
+  width:calc(100% + 30px)!important;
+  height:calc(100% + 30px)!important;
+  pointer-events:none!important;
+  z-index:3!important;
+}
+@media (max-width: 720px){
+  .rk-p-av-wrap .hf-avatar-svg{
+    inset:-11px!important;
+    width:calc(100% + 22px)!important;
+    height:calc(100% + 22px)!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -3975,6 +4004,7 @@ function renderPlayers(){
       col.innerHTML = `
         ${i === 0 ? '<div class="rk-p-crown">' + CROWN_SVG.replace(/class="crown"/g, '') + '</div>' : '<div style="height:24px"></div>'}
         <div class="rk-p-av-wrap">
+          ${typeof getPlayerAvatarFrameHtml === "function" ? getPlayerAvatarFrameHtml(p.name) : ""}
           <img class="rk-p-av" src="${avSrc}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
         </div>
         <div class="rk-p-pill">${posLabel}</div>
@@ -3982,7 +4012,21 @@ function renderPlayers(){
         <div class="rk-p-pts">${p.points.toLocaleString()} pts</div>
         <div class="rk-pedestal">${i + 1}</div>
       `;
-      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(col.querySelector(".rk-p-av-wrap"), p.name);
+      const _avWrap = col.querySelector(".rk-p-av-wrap");
+      if (_avWrap && typeof getPlayerFrameEntry === "function"){
+        const _fe = getPlayerFrameEntry(p.name);
+        if (_fe && _fe.id && !_fe.customUrl && typeof HAL_FRAME_BY_ID !== "undefined"){
+          const _ff = HAL_FRAME_BY_ID.get(_fe.id);
+          if (_ff){
+            _avWrap.classList.add("has-profile-ring");
+            _avWrap.style.setProperty("--f-core", _ff.core);
+            _avWrap.style.setProperty("--f-hi", _ff.hi);
+            _avWrap.style.setProperty("--f-mid", _ff.mid);
+            _avWrap.style.setProperty("--f-deep", _ff.deep);
+            _avWrap.style.setProperty("--f-glow", _ff.core + "b3");
+          }
+        }
+      }
       col.addEventListener("mouseenter", () => SFX.hover());
       col.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
       grid.appendChild(col);
