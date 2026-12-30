@@ -2214,6 +2214,76 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   .disc-user-chip{padding:.18rem .46rem .18rem .2rem!important;max-width:110px!important;font-size:.7rem!important}
   .disc-user-chip img{width:22px!important;height:22px!important}
 }
+
+/* === MI PERFIL PREMIUM (BANNER, MEDALLA, SUBIR ARCHIVO, PICKER BANDERAS) === */
+.dp-hero-card{
+  position:relative;text-align:center;
+  background:radial-gradient(ellipse at 50% 0%,rgba(139,92,246,.3),rgba(17,12,38,.95) 68%);
+  border:1.5px solid rgba(167,139,250,.45);border-radius:18px;
+  padding:1.1rem .9rem .95rem;margin-bottom:.85rem;
+  box-shadow:0 12px 30px rgba(0,0,0,.45);overflow:hidden;
+}
+.dp-av-wrap{
+  position:relative;width:86px;height:86px;margin:0 auto .55rem;
+  display:flex;align-items:center;justify-content:center;
+}
+.dp-av-wrap img.dp-av-img{
+  width:80px;height:80px;border-radius:50%;object-fit:cover;
+  border:3px solid #a78bfa;box-shadow:0 0 20px rgba(139,92,246,.55);
+  position:relative;z-index:2;background:#0f0922;
+}
+.dp-av-wrap .hf-avatar-svg{
+  position:absolute!important;inset:-14px!important;
+  width:calc(100% + 28px)!important;height:calc(100% + 28px)!important;
+  pointer-events:none!important;z-index:3!important;
+}
+.dp-hero-name{font-size:1.08rem;font-weight:900;color:#fff;margin-bottom:.25rem}
+.dp-hero-disc{font-size:.72rem;color:#a5b4fc;margin-bottom:.55rem}
+.dp-stat-pills{
+  display:flex;align-items:center;justify-content:center;gap:.4rem;flex-wrap:wrap;
+}
+.dp-pill{
+  font-size:.72rem;font-weight:800;padding:.24rem .62rem;border-radius:999px;
+  background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.16);color:#f1f5f9;
+}
+.dp-pill.gold{background:rgba(250,204,21,.18);border-color:rgba(253,224,71,.5);color:#fef08a}
+.dp-pill.pts{background:rgba(16,185,129,.16);border-color:rgba(52,211,153,.45);color:#6ee7b7}
+.dp-photo-btns{
+  display:flex;gap:.45rem;justify-content:center;flex-wrap:wrap;margin-top:.72rem;
+}
+.dp-btn-file{
+  padding:.42rem .82rem;border-radius:10px;border:1px solid rgba(99,102,241,.55);
+  background:rgba(99,102,241,.22);color:#e0e7ff;font-family:inherit;font-size:.75rem;font-weight:800;cursor:pointer;
+}
+.dp-btn-file:hover{background:rgba(99,102,241,.36)}
+.dp-btn-gray{
+  padding:.42rem .82rem;border-radius:10px;border:1px solid rgba(148,163,184,.42);
+  background:rgba(71,85,105,.45);color:#e2e8f0;font-family:inherit;font-size:.75rem;font-weight:800;cursor:pointer;
+}
+.dp-btn-gray:hover{background:rgba(100,116,139,.6)}
+.dp-flag-trigger{
+  width:100%;display:flex;align-items:center;justify-content:space-between;
+  background:rgba(10,7,22,.88);border:1px solid rgba(167,139,250,.35);
+  border-radius:10px;padding:.55rem .78rem;color:#fff;font-family:inherit;font-size:.86rem;font-weight:700;cursor:pointer;
+}
+.dp-flag-popover{
+  margin-top:.4rem;background:rgba(12,9,28,.98);border:1.5px solid rgba(167,139,250,.4);
+  border-radius:12px;padding:.55rem;box-shadow:0 12px 28px rgba(0,0,0,.6);
+}
+.dp-flag-grid{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:.32rem;
+  max-height:150px;overflow-y:auto;margin-top:.45rem;
+}
+.dp-flag-opt{
+  display:flex;align-items:center;gap:.3rem;padding:.34rem .42rem;
+  border-radius:8px;border:1px solid rgba(148,163,184,.22);
+  background:rgba(255,255,255,.04);color:#e2e8f0;font-family:inherit;font-size:.72rem;font-weight:700;cursor:pointer;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.dp-flag-opt:hover,.dp-flag-opt.active{border-color:#fde047;background:rgba(250,204,21,.16);color:#fff}
+@media (max-width:480px){
+  .dp-flag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
 </style>
 </head>
 <body>
@@ -2240,9 +2310,9 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
     <div class="nav-right">
       <button class="nav-cta alt" data-page="submitLevel">Enviar Nivel</button>
       <button class="nav-cta" data-page="submit">Enviar Récord</button>
-      <button class="disc-auth-btn" id="discLoginBtn" type="button" title="Obtener tu Discord ID / Mi Perfil" aria-label="Discord ID">
+      <button class="disc-auth-btn" id="discLoginBtn" type="button" title="Login Discord / Obtener tu Discord ID" aria-label="Login o Discord ID">
         <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.317 4.37a19.79 19.79 0 0 0-4.885-1.515.074.074 0 0 0-.079.037c-.21.375-.444.864-.608 1.25a18.27 18.27 0 0 0-5.487 0 12.64 12.64 0 0 0-.617-1.25.077.077 0 0 0-.079-.037A19.74 19.74 0 0 0 3.677 4.37a.07.07 0 0 0-.032.027C.533 9.046-.32 13.58.099 18.057a.082.082 0 0 0 .031.057 19.9 19.9 0 0 0 5.993 3.03.078.078 0 0 0 .084-.028c.462-.63.874-1.295 1.226-1.994a.076.076 0 0 0-.041-.106 13.1 13.1 0 0 1-1.872-.892.077.077 0 0 1-.008-.128c.126-.094.252-.192.372-.292a.074.074 0 0 1 .077-.01c3.928 1.793 8.18 1.793 12.062 0a.074.074 0 0 1 .078.01c.12.1.246.198.373.292a.077.077 0 0 1-.006.127 12.3 12.3 0 0 1-1.873.892.077.077 0 0 0-.041.107c.36.698.772 1.362 1.225 1.993a.076.076 0 0 0 .084.028 19.84 19.84 0 0 0 6.002-3.03.077.077 0 0 0 .032-.054c.5-5.177-.838-9.674-3.549-13.66a.061.061 0 0 0-.031-.028ZM8.02 15.33c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.956-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.956 2.418-2.157 2.418Zm7.975 0c-1.183 0-2.157-1.085-2.157-2.419 0-1.333.955-2.419 2.157-2.419 1.21 0 2.176 1.096 2.157 2.42 0 1.333-.946 2.418-2.157 2.418Z"/></svg>
-        <span class="da-txt">Discord ID</span>
+        <span class="da-txt">Login / ID</span>
       </button>
       <button class="disc-user-chip hidden" id="discUserBtn" type="button" title="Mi perfil de Discord">
         <img id="discUserBtnAv" src="" alt="">
@@ -7736,44 +7806,179 @@ async function openDiscProfileModal(){
   const canRename = remMs === 0;
 
   if (lp){
+    const _flags = [
+      ["EC","Ecuador"],["MX","México"],["AR","Argentina"],["CO","Colombia"],["CL","Chile"],["PE","Perú"],
+      ["ES","España"],["US","USA"],["BR","Brasil"],["VE","Venezuela"],["UY","Uruguay"],["PY","Paraguay"],
+      ["BO","Bolivia"],["CR","Costa Rica"],["PA","Panamá"],["GT","Guatemala"],["SV","El Salvador"],["HN","Honduras"],
+      ["NI","Nicaragua"],["DO","Rep. Dom."],["CU","Cuba"],["PR","Puerto Rico"],["CA","Canadá"],["FR","Francia"],
+      ["DE","Alemania"],["IT","Italia"],["GB","Reino Unido"],["JP","Japón"],["KR","Corea"],["🌐","Global"]
+    ];
+    const _flagEmoji = (code) => {
+      if (!code || code === "🌐") return "🌐";
+      if (code.length === 2 && /^[A-Z]{2}$/i.test(code)){
+        return String.fromCodePoint(...code.toUpperCase().split("").map(c => 127397 + c.charCodeAt(0)));
+      }
+      return code;
+    };
+    const _allRanked = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+    const _rIdx = _allRanked.findIndex(p => normName(p.name) === normName(lp.name));
+    const _stats = _rIdx >= 0 ? _allRanked[_rIdx] : { points: 0, levelsCleared: [], challengesCleared: [] };
+    const _rankNum = _rIdx >= 0 ? (_rIdx + 1) : null;
+    const _medal = _rankNum === 1 ? "🥇 Oro" : _rankNum === 2 ? "🥈 Plata" : _rankNum === 3 ? "🥉 Bronce" : (_rankNum ? `🏅 Top #${_rankNum}` : "Sin ranking");
+    let _curFlag = String(lp.flag || "🌐").trim();
+    let _curAv = String(lp.avatar || dm.avatar || "").trim();
+    const _ringHtml = (typeof getPlayerAvatarFrameHtml === "function") ? getPlayerAvatarFrameHtml(lp.name) : "";
+    const _frameEntry = (typeof getPlayerFrameEntry === "function") ? getPlayerFrameEntry(lp.name) : null;
+    const _frameObj = (_frameEntry && _frameEntry.id && !_frameEntry.customUrl && typeof HAL_FRAME_BY_ID !== "undefined") ? HAL_FRAME_BY_ID.get(_frameEntry.id) : null;
+
+    const _flagLabel = (f) => {
+      const hit = _flags.find(x => x[0].toLowerCase() === String(f).toLowerCase() || _flagEmoji(x[0]) === f);
+      return hit ? `${_flagEmoji(hit[0])} ${hit[1]}` : `${escapeHtml(f)}`;
+    };
+
     body.innerHTML = `
-      <div class="dp-user-card">
-        <img src="${escapeHtml(lp.avatar || dm.avatar || makeAvatar(lp.name))}" alt="">
-        <div style="min-width:0">
-          <div style="font-size:.96rem;font-weight:900;color:#fff">${escapeHtml(lp.flag || "🌐")} ${escapeHtml(lp.name)}</div>
-          <div style="font-size:.74rem;color:#a5b4fc">Discord vinculado: ${escapeHtml(dm.name)}</div>
+      <div class="dp-hero-card">
+        <div class="dp-av-wrap" id="dpAvWrap">
+          ${_ringHtml}
+          <img class="dp-av-img" id="dpHeroAvImg" src="${escapeHtml(_curAv || makeAvatar(lp.name))}" alt="">
+        </div>
+        <div class="dp-hero-name" id="dpHeroName">${_flagLabel(_curFlag)} · ${escapeHtml(lp.name)}</div>
+        <div class="dp-hero-disc">Discord vinculado: ${escapeHtml(dm.name)}</div>
+        <div class="dp-stat-pills">
+          <span class="dp-pill gold">${_medal}</span>
+          <span class="dp-pill pts">${Number(_stats.points || 0).toLocaleString()} pts</span>
+          <span class="dp-pill">Niveles: ${(_stats.levelsCleared || []).length} · Chal: ${(_stats.challengesCleared || []).length}</span>
+        </div>
+        <div class="dp-photo-btns">
+          <input type="file" id="dpFileInput" accept="image/*" style="display:none">
+          <button type="button" class="dp-btn-file" id="dpUploadFileBtn">📁 Subir foto de mis archivos</button>
+          <button type="button" class="dp-btn-gray" id="dpUseDiscAvBtn">Usar foto de Discord</button>
+        </div>
+        <div id="dpUploadStatus" style="font-size:.71rem;color:#93c5fd;margin-top:.32rem"></div>
+      </div>
+
+      <div class="admin-field" style="margin-bottom:.65rem">
+        <label for="dpEditName">Nombre de jugador ${canRename ? "(sin símbolos raros · 1 cambio cada 30 días)" : `(próximo cambio en ${remDays} día${remDays === 1 ? "" : "s"})`}</label>
+        <input type="text" id="dpEditName" value="${escapeHtml(lp.name || "")}" maxlength="20" ${canRename ? "" : "disabled"}>
+      </div>
+
+      <div class="admin-field" style="margin-bottom:.8rem">
+        <label>Bandera / País</label>
+        <button type="button" class="dp-flag-trigger" id="dpFlagTrigger">
+          <span id="dpFlagCurrentTxt">${_flagLabel(_curFlag)}</span>
+          <span style="font-size:.75rem;color:#a5b4fc">Cambiar ▾</span>
+        </button>
+        <div class="dp-flag-popover hidden" id="dpFlagPopover">
+          <input type="text" id="dpFlagSearch" placeholder="🔍 Buscar país..." style="width:100%;font-size:.78rem;padding:.38rem .58rem;border-radius:8px;background:rgba(255,255,255,.06);border:1px solid rgba(167,139,250,.32);color:#fff">
+          <div class="dp-flag-grid" id="dpFlagGrid"></div>
         </div>
       </div>
-      <div class="admin-field" style="margin-bottom:.65rem">
-        <label for="dpEditName">Nombre de jugador ${canRename ? "(1 cambio cada 30 días)" : `(próximo cambio en ${remDays} día${remDays === 1 ? "" : "s"})`}</label>
-        <input type="text" id="dpEditName" value="${escapeHtml(lp.name || "")}" ${canRename ? "" : "disabled"}>
-      </div>
-      <div class="admin-field" style="margin-bottom:.65rem">
-        <label for="dpEditFlag">Bandera / País (emoji o código, ej: EC, MX, ES)</label>
-        <input type="text" id="dpEditFlag" value="${escapeHtml(lp.flag || "🌐")}" maxlength="8">
-      </div>
-      <div class="admin-field" style="margin-bottom:.75rem">
-        <label for="dpEditAvatar">URL de tu foto de perfil (o deja vacío para usar la de Discord)</label>
-        <input type="url" id="dpEditAvatar" value="${escapeHtml(lp.avatar || dm.avatar || "")}" placeholder="https://...">
-      </div>
+
       <div class="admin-actions" style="display:flex;gap:.5rem;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" id="dpSaveBtn" style="flex:1;padding:.56rem 1rem;font-size:.84rem">Guardar cambios</button>
-        <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.56rem .9rem;font-size:.82rem">Cerrar sesión</button>
+        <button type="button" class="btn btn-primary" id="dpSaveBtn" style="flex:1;padding:.58rem 1rem;font-size:.86rem">Guardar perfil</button>
+        <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.58rem .95rem;font-size:.82rem">Cerrar sesión</button>
       </div>
       <div id="dpMsgBox"></div>
     `;
+
+    if (_frameObj){
+      const w = document.getElementById("dpAvWrap");
+      if (w){
+        w.style.setProperty("--f-core", _frameObj.core);
+        w.style.setProperty("--f-hi", _frameObj.hi);
+        w.style.setProperty("--f-mid", _frameObj.mid);
+        w.style.setProperty("--f-deep", _frameObj.deep);
+        w.style.setProperty("--f-glow", _frameObj.core + "b3");
+      }
+    }
+
+    // Flag picker logic
+    const flagTrig = document.getElementById("dpFlagTrigger");
+    const flagPop = document.getElementById("dpFlagPopover");
+    const flagSearch = document.getElementById("dpFlagSearch");
+    const flagGrid = document.getElementById("dpFlagGrid");
+    const flagTxt = document.getElementById("dpFlagCurrentTxt");
+    const renderFlagGrid = () => {
+      const q = String(flagSearch.value || "").trim().toLowerCase();
+      const filtered = _flags.filter(([code, label]) => !q || label.toLowerCase().includes(q) || code.toLowerCase().includes(q));
+      flagGrid.innerHTML = filtered.map(([code, label]) => `<button type="button" class="dp-flag-opt${_curFlag === code ? " active" : ""}" data-fcode="${escapeHtml(code)}">${_flagEmoji(code)} ${escapeHtml(label)}</button>`).join("");
+      flagGrid.querySelectorAll("[data-fcode]").forEach(btn => {
+        btn.addEventListener("click", () => {
+          _curFlag = btn.dataset.fcode;
+          flagTxt.textContent = _flagLabel(_curFlag);
+          flagPop.classList.add("hidden");
+        });
+      });
+    };
+    flagTrig.addEventListener("click", () => {
+      flagPop.classList.toggle("hidden");
+      if (!flagPop.classList.contains("hidden")) renderFlagGrid();
+    });
+    flagSearch.addEventListener("input", renderFlagGrid);
+
+    // Upload photo directly from device files (Supabase Storage hal-images with WebP compress fallback)
+    const fileBtn = document.getElementById("dpUploadFileBtn");
+    const fileInp = document.getElementById("dpFileInput");
+    const upStat = document.getElementById("dpUploadStatus");
+    const heroImg = document.getElementById("dpHeroAvImg");
+    fileBtn.addEventListener("click", () => fileInp.click());
+    fileInp.addEventListener("change", async () => {
+      const file = fileInp.files && fileInp.files[0];
+      if (!file) return;
+      upStat.textContent = "Subiendo foto...";
+      try {
+        // Compress to crisp 256px WebP/JPEG data URL first for preview + upload
+        const blobUrl = URL.createObjectURL(file);
+        heroImg.src = blobUrl;
+        const img = new Image();
+        await new Promise((res, rej) => { img.onload = res; img.onerror = rej; img.src = blobUrl; });
+        const canvas = document.createElement("canvas");
+        const size = Math.min(320, Math.max(img.width, img.height));
+        canvas.width = size; canvas.height = size;
+        const ctx = canvas.getContext("2d");
+        const s = Math.min(img.width, img.height);
+        ctx.drawImage(img, (img.width - s) / 2, (img.height - s) / 2, s, s, 0, 0, size, size);
+        const blob = await new Promise(r => canvas.toBlob(r, "image/webp", 0.86));
+        const { url, key } = sbConfig();
+        const fname = `avatars/${uid}_${Date.now()}.webp`;
+        const upRes = await fetch(`${url}/storage/v1/object/hal-images/${fname}`, {
+          method: "POST",
+          headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token, "Content-Type": "image/webp", "x-upsert": "true" },
+          body: blob
+        });
+        if (upRes.ok){
+          _curAv = `${url}/storage/v1/object/public/hal-images/${fname}`;
+          heroImg.src = _curAv;
+          upStat.textContent = "Foto cargada. Pulsa Guardar perfil para confirmar.";
+        } else {
+          upStat.textContent = "No se pudo subir a la nube (HTTP " + upRes.status + ").";
+        }
+      } catch(e){
+        upStat.textContent = "No se pudo procesar esa imagen.";
+      }
+    });
+
+    // Gray button: use Discord avatar
+    document.getElementById("dpUseDiscAvBtn").addEventListener("click", () => {
+      if (!dm.avatar) return setDpMsg("Tu cuenta de Discord no tiene foto disponible.", false);
+      _curAv = dm.avatar;
+      heroImg.src = _curAv;
+      upStat.textContent = "Foto de Discord seleccionada. Pulsa Guardar perfil.";
+    });
+
+    // Save profile
     document.getElementById("dpSaveBtn").addEventListener("click", async () => {
       const newName = (document.getElementById("dpEditName").value || "").trim();
-      const newFlag = (document.getElementById("dpEditFlag").value || "").trim() || "🌐";
-      const newAv = (document.getElementById("dpEditAvatar").value || "").trim() || dm.avatar || "";
       if (!newName) return setDpMsg("El nombre no puede estar vacío.", false);
-
+      if (!/^[a-zA-Z0-9 _-]{3,20}$/.test(newName)){
+        return setDpMsg("Usa un nombre simple (3 a 20 caracteres: solo letras, números, espacios, _ o -).", false);
+      }
       const nameChanged = normName(newName) !== normName(lp.name);
       if (nameChanged && !canRename){
         return setDpMsg(`Solo puedes cambiar tu nombre cada 30 días. Te faltan ${remDays} día${remDays === 1 ? "" : "s"}.`, false);
       }
       if (nameChanged){
-        const taken = (playersData || []).some(p => normName(p.name) === normName(newName));
+        const taken = (typeof sortedPlayers === "function" ? sortedPlayers() : (playersData || [])).some(p => normName(p.name) === normName(newName));
         if (taken) return setDpMsg("Ese nombre ya está en uso por otro jugador.", false);
       }
       try {
@@ -7781,7 +7986,7 @@ async function openDiscProfileModal(){
         const res = await fetch(`${url}/rest/v1/hal_players?owner_id=eq.${encodeURIComponent(uid)}`, {
           method: "PATCH",
           headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + _discSession.access_token, Prefer: "return=representation" },
-          body: JSON.stringify({ name: newName, flag: newFlag, avatar: newAv })
+          body: JSON.stringify({ name: newName, flag: _curFlag, avatar: _curAv })
         });
         if (!res.ok){
           const txt = await res.text().catch(() => "");
@@ -7792,35 +7997,106 @@ async function openDiscProfileModal(){
         if (nameChanged) setLocalNameChangeTs(uid, Date.now());
         updateDiscAuthUI();
         if (typeof loadFromSupabase === "function") loadFromSupabase();
-        setDpMsg("¡Perfil actualizado correctamente!", true);
+        setDpMsg("¡Perfil guardado correctamente!", true);
       } catch(e){ setDpMsg("Error de conexión con Supabase.", false); }
     });
   } else {
-    body.innerHTML = `
-      <div class="dp-user-card">
-        <img src="${escapeHtml(dm.avatar || makeAvatar(dm.name))}" alt="">
-        <div style="min-width:0">
-          <div style="font-size:.94rem;font-weight:900;color:#fff">${escapeHtml(dm.name)}</div>
-          <div style="font-size:.73rem;color:#fcd34d">Pendiente de vinculación por el Admin</div>
+    const _intent = (function(){ try { return localStorage.getItem("hal_disc_intent") || "id"; } catch(e){ return "id"; } })();
+    if (_intent === "new"){
+      body.innerHTML = `
+        <div class="dp-user-card">
+          <img src="${escapeHtml(dm.avatar || makeAvatar(dm.name))}" alt="">
+          <div style="min-width:0">
+            <div style="font-size:.94rem;font-weight:900;color:#fff">${escapeHtml(dm.name)}</div>
+            <div style="font-size:.73rem;color:#a5b4fc">Registro de jugador nuevo</div>
+          </div>
         </div>
-      </div>
-      <div class="dp-uid-box" style="margin-top:0">
-        <strong style="color:#fde68a;font-size:.86rem">Tu ID de vinculación</strong>
-        <div style="margin-top:.3rem;font-size:.78rem;line-height:1.45">Copia este ID y mándaselo al Admin por Discord para que lo vincule a tu perfil oficial en el ranking. Una vez vinculado, aquí mismo podrás editar tu foto, bandera y nombre.</div>
-        <div class="dp-uid-row" style="margin-top:.65rem">
-          <code id="dpUidCode">${escapeHtml(uid)}</code>
-          <button type="button" class="sub-btn load" id="dpCopyUidBtn">Copiar ID</button>
+        <div style="font-size:.75rem;color:#fde68a;background:rgba(245,158,11,.12);border:1px solid rgba(251,191,36,.35);border-radius:10px;padding:.5rem .7rem;margin-bottom:.65rem">
+          ⚠ Solo para quienes <strong>NO</strong> están en la lista. Si ya tienes perfil en el ranking, usa <strong>Ver mi Discord ID</strong> para no duplicarte ni perder tu progreso.
         </div>
-      </div>
-      <div style="display:flex;justify-content:flex-end;margin-top:.85rem">
-        <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.48rem .95rem;font-size:.8rem">Cerrar sesión</button>
-      </div>
-      <div id="dpMsgBox"></div>
-    `;
-    document.getElementById("dpCopyUidBtn").addEventListener("click", () => {
-      try { navigator.clipboard.writeText(uid); } catch(e){}
-      setDpMsg("ID copiado. Envíalo al Admin por Discord para vincular tu perfil.", true);
-    });
+        <div class="admin-field" style="margin-bottom:.55rem">
+          <label for="dpNewName">Tu nombre de jugador</label>
+          <input type="text" id="dpNewName" value="${escapeHtml(dm.name)}">
+        </div>
+        <div class="admin-field" style="margin-bottom:.65rem">
+          <label for="dpNewFlag">Bandera / País (ej: EC, MX, ES)</label>
+          <input type="text" id="dpNewFlag" value="🌐" maxlength="8">
+        </div>
+        <button type="button" class="btn btn-primary" id="dpCreateNewBtn" style="width:100%;padding:.56rem 1rem;font-size:.84rem">Crear mi cuenta nueva</button>
+        <div style="display:flex;justify-content:space-between;gap:.45rem;margin-top:.75rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" id="dpSwitchToIdBtn" style="padding:.46rem .85rem;font-size:.78rem">Sí estoy en la lista · Ver mi ID</button>
+          <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.46rem .85rem;font-size:.78rem">Cerrar sesión</button>
+        </div>
+        <div id="dpMsgBox"></div>
+      `;
+      document.getElementById("dpSwitchToIdBtn").addEventListener("click", () => {
+        try { localStorage.setItem("hal_disc_intent", "id"); } catch(e){}
+        openDiscProfileModal();
+      });
+      document.getElementById("dpCreateNewBtn").addEventListener("click", async () => {
+        const name = (document.getElementById("dpNewName").value || "").trim();
+        const flag = (document.getElementById("dpNewFlag").value || "").trim() || "🌐";
+        if (!name) return setDpMsg("Escribe tu nombre de jugador.", false);
+        const dup = (sortedPlayers ? sortedPlayers() : (playersData || [])).some(p => normName(p.name) === normName(name));
+        if (dup){
+          return setDpMsg("Ese nombre ya existe en la lista. No se permiten duplicados: pulsa 'Sí estoy en la lista · Ver mi ID' y mándalo al canal ID Discord.", false);
+        }
+        try {
+          const { url, key } = sbConfig();
+          const res = await fetch(`${url}/rest/v1/hal_players`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + _discSession.access_token, Prefer: "return=representation" },
+            body: JSON.stringify({
+              name, flag, avatar: dm.avatar || "", owner_id: uid,
+              join_date: new Date().toLocaleDateString("es-ES", { day:"2-digit", month:"short", year:"numeric" })
+            })
+          });
+          if (!res.ok){
+            const txt = await res.text().catch(() => "");
+            return setDpMsg(`No se pudo crear (HTTP ${res.status}). ${txt.slice(0,90)}`, false);
+          }
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows[0]) _discLinkedPlayer = rows[0];
+          updateDiscAuthUI();
+          if (typeof loadFromSupabase === "function") loadFromSupabase();
+          openDiscProfileModal();
+        } catch(e){ setDpMsg("Error de conexión con Supabase.", false); }
+      });
+    } else {
+      body.innerHTML = `
+        <div class="dp-user-card">
+          <img src="${escapeHtml(dm.avatar || makeAvatar(dm.name))}" alt="">
+          <div style="min-width:0">
+            <div style="font-size:.94rem;font-weight:900;color:#fff">${escapeHtml(dm.name)}</div>
+            <div style="font-size:.73rem;color:#fcd34d">Pendiente de vinculación por el Admin</div>
+          </div>
+        </div>
+        <div class="dp-uid-box" style="margin-top:0">
+          <strong style="color:#fde68a;font-size:.86rem">🆔 Tu Discord ID</strong>
+          <div style="margin-top:.32rem;font-size:.78rem;line-height:1.48">
+            Copia este ID y ve al canal fijado <strong style="color:#fff">ID Discord</strong> en el servidor. Manda <strong>solo tu ID y tu nombre de usuario en la lista</strong>.<br>
+            <span style="color:#fca5a5">No hagas spam ni escribas nada más aparte.</span>
+          </div>
+          <div class="dp-uid-row" style="margin-top:.65rem">
+            <code id="dpUidCode">${escapeHtml(uid)}</code>
+            <button type="button" class="sub-btn load" id="dpCopyUidBtn">Copiar ID</button>
+          </div>
+        </div>
+        <div style="display:flex;justify-content:space-between;gap:.45rem;margin-top:.85rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-ghost" id="dpSwitchToNewBtn" style="padding:.46rem .85rem;font-size:.78rem">Soy nuevo (crear cuenta)</button>
+          <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.46rem .85rem;font-size:.78rem">Cerrar sesión</button>
+        </div>
+        <div id="dpMsgBox"></div>
+      `;
+      document.getElementById("dpCopyUidBtn").addEventListener("click", () => {
+        try { navigator.clipboard.writeText(uid); } catch(e){}
+        setDpMsg("ID copiado. Mándalo con tu nombre en el canal fijado 'ID Discord' (sin spam).", true);
+      });
+      document.getElementById("dpSwitchToNewBtn").addEventListener("click", () => {
+        try { localStorage.setItem("hal_disc_intent", "new"); } catch(e){}
+        openDiscProfileModal();
+      });
+    }
   }
 
   const outBtn = document.getElementById("dpLogoutBtn");
@@ -7837,7 +8113,32 @@ document.addEventListener("DOMContentLoaded", () => {
   const userBtn = document.getElementById("discUserBtn");
   const closeBtn = document.getElementById("discProfileCloseBtn");
   const bd = document.getElementById("discProfileBackdrop");
-  if (loginBtn) loginBtn.addEventListener("click", startDiscordLogin);
+  if (loginBtn) loginBtn.addEventListener("click", () => {
+    const cbd = document.getElementById("discChoiceBackdrop");
+    const cMain = document.getElementById("discChoiceMain");
+    const cTip = document.getElementById("discChoiceAlreadyTip");
+    if (cMain) cMain.classList.remove("hidden");
+    if (cTip) cTip.classList.add("hidden");
+    if (cbd) cbd.classList.remove("hidden");
+  });
+  const cbd = document.getElementById("discChoiceBackdrop");
+  const cClose = document.getElementById("discChoiceCloseBtn");
+  const cMain = document.getElementById("discChoiceMain");
+  const cTip = document.getElementById("discChoiceAlreadyTip");
+  if (cClose) cClose.addEventListener("click", () => cbd && cbd.classList.add("hidden"));
+  if (cbd) cbd.addEventListener("click", (e) => { if (e.target === cbd) cbd.classList.add("hidden"); });
+  const goIdFn = () => { try { localStorage.setItem("hal_disc_intent", "id"); } catch(e){} startDiscordLogin(); };
+  const goNewFn = () => { try { localStorage.setItem("hal_disc_intent", "new"); } catch(e){} startDiscordLogin(); };
+  const dcGoIdBtn = document.getElementById("dcGoIdBtn");
+  const dcTipGoIdBtn = document.getElementById("dcTipGoIdBtn");
+  const dcGoNewBtn = document.getElementById("dcGoNewBtn");
+  const dcAlreadyBtn = document.getElementById("dcAlreadyBtn");
+  const dcTipBackBtn = document.getElementById("dcTipBackBtn");
+  if (dcGoIdBtn) dcGoIdBtn.addEventListener("click", goIdFn);
+  if (dcTipGoIdBtn) dcTipGoIdBtn.addEventListener("click", goIdFn);
+  if (dcGoNewBtn) dcGoNewBtn.addEventListener("click", goNewFn);
+  if (dcAlreadyBtn) dcAlreadyBtn.addEventListener("click", () => { if (cMain) cMain.classList.add("hidden"); if (cTip) cTip.classList.remove("hidden"); });
+  if (dcTipBackBtn) dcTipBackBtn.addEventListener("click", () => { if (cTip) cTip.classList.add("hidden"); if (cMain) cMain.classList.remove("hidden"); });
   if (userBtn) userBtn.addEventListener("click", openDiscProfileModal);
   if (closeBtn) closeBtn.addEventListener("click", () => bd.classList.add("hidden"));
   if (bd) bd.addEventListener("click", (e) => { if (e.target === bd) bd.classList.add("hidden"); });
@@ -7925,11 +8226,23 @@ document.addEventListener("DOMContentLoaded", () => {
     }
     try {
       const { url, key } = sbConfig();
+      // Safety lock 1: block if this Discord ID is already linked to another player
+      const uidChk = await fetch(`${url}/rest/v1/hal_players?select=name,owner_id&owner_id=eq.${encodeURIComponent(uid)}&limit=1`, {
+        headers: { apikey: key, Authorization: "Bearer " + adminToken }
+      });
+      const uidRows = uidChk.ok ? await uidChk.json() : [];
+      if (Array.isArray(uidRows) && uidRows.length > 0){
+        return setAdminMsg("adminPanelMsg", `Este Discord ID ya está vinculado al jugador "${uidRows[0].name}". Desvincula primero si quieres moverlo.`, false);
+      }
+
       // Check if player row already exists in hal_players
-      const chk = await fetch(`${url}/rest/v1/hal_players?select=name&name=eq.${encodeURIComponent(pname)}&limit=1`, {
+      const chk = await fetch(`${url}/rest/v1/hal_players?select=name,owner_id&name=eq.${encodeURIComponent(pname)}&limit=1`, {
         headers: { apikey: key, Authorization: "Bearer " + adminToken }
       });
       const existing = chk.ok ? await chk.json() : [];
+      if (Array.isArray(existing) && existing.length > 0 && existing[0].owner_id){
+        return setAdminMsg("adminPanelMsg", `Este jugador ("${pname}") ya está vinculado a otra cuenta. Desvincula primero si quieres cambiarlo.`, false);
+      }
       let res;
       if (Array.isArray(existing) && existing.length > 0){
         res = await fetch(`${url}/rest/v1/hal_players?name=eq.${encodeURIComponent(pname)}`, {
@@ -8870,6 +9183,55 @@ if (typeof loadPlayerFramesFromSupabase === "function") loadPlayerFramesFromSupa
       <button type="button" class="mp-close" id="discProfileCloseBtn" aria-label="Cerrar">×</button>
     </div>
     <div id="discProfileBody"></div>
+  </div>
+</div>
+
+<div class="dp-backdrop hidden" id="discChoiceBackdrop" role="dialog" aria-modal="true" aria-label="Discord ID o Login Discord">
+  <div class="dp-modal">
+    <div class="dp-head">
+      <h3>Acceso con Discord</h3>
+      <button type="button" class="mp-close" id="discChoiceCloseBtn" aria-label="Cerrar">×</button>
+    </div>
+
+    <div id="discChoiceMain">
+      <div style="background:rgba(24,18,52,.86);border:1.5px solid rgba(251,191,36,.42);border-radius:14px;padding:.85rem;margin-bottom:.75rem">
+        <div style="font-size:.9rem;font-weight:900;color:#fde68a;margin-bottom:.3rem">🆔 Discord ID — Ya estoy en la lista</div>
+        <div style="font-size:.77rem;color:#cbd5e1;line-height:1.45;margin-bottom:.65rem">
+          Si ya apareces registrado en la lista y quieres tener tu cuenta propia para personalizarla, entra aquí, copia tu ID y ve al canal fijado <strong style="color:#fff">ID Discord</strong> en el servidor. Manda <strong>solo tu ID y tu nombre de la lista</strong>. <em>No hagas spam ni escribas nada más aparte.</em>
+        </div>
+        <button type="button" class="btn btn-primary" id="dcGoIdBtn" style="width:100%;padding:.55rem 1rem;font-size:.82rem">Obtener mi Discord ID</button>
+      </div>
+
+      <div style="background:rgba(18,22,52,.86);border:1.5px solid rgba(99,102,241,.48);border-radius:14px;padding:.85rem">
+        <div style="font-size:.9rem;font-weight:900;color:#a5b4fc;margin-bottom:.3rem">🔑 Login Discord — Es mi primera vez</div>
+        <div style="font-size:.77rem;color:#cbd5e1;line-height:1.45;margin-bottom:.65rem">
+          Usa esta opción <strong>solo si NO estás en la lista</strong>. Si ya tienes un perfil registrado y te creas otro nuevo, se duplicará o podrías perder tu progreso anterior.
+        </div>
+        <div style="display:flex;gap:.45rem;flex-wrap:wrap">
+          <button type="button" class="btn btn-primary" id="dcGoNewBtn" style="flex:1;min-width:150px;padding:.55rem .85rem;font-size:.8rem;background:linear-gradient(135deg,#5865f2,#4752c4)">Login Discord (Soy nuevo)</button>
+          <button type="button" class="btn btn-ghost" id="dcAlreadyBtn" style="padding:.55rem .8rem;font-size:.78rem">Sí estoy en la lista</button>
+        </div>
+      </div>
+    </div>
+
+    <div id="discChoiceAlreadyTip" class="hidden">
+      <div style="background:rgba(24,18,52,.9);border:1.5px solid rgba(251,191,36,.48);border-radius:14px;padding:.95rem;margin-bottom:.75rem">
+        <div style="font-size:.92rem;font-weight:900;color:#fde68a;margin-bottom:.4rem">⚠ No crees una cuenta nueva</div>
+        <div style="font-size:.8rem;color:#e2e8f0;line-height:1.5">
+          Como ya estás registrado en la lista, necesitas <strong>vincular tu perfil existente</strong> para no perder tu progreso ni duplicarte:
+          <ol style="margin:.45rem 0 .2rem;padding-left:1.2rem;color:#cbd5e1">
+            <li>Pulsa <strong>Obtener mi Discord ID</strong> abajo.</li>
+            <li>Copia el ID que te salga.</li>
+            <li>Ve al canal fijado <strong style="color:#fff">ID Discord</strong> en nuestro Discord.</li>
+            <li>Manda <strong>solo tu ID y tu nombre de usuario en la lista</strong> (sin spam ni mensajes extra).</li>
+          </ol>
+        </div>
+      </div>
+      <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="dcTipGoIdBtn" style="flex:1;padding:.56rem 1rem;font-size:.83rem">Obtener mi Discord ID</button>
+        <button type="button" class="btn btn-ghost" id="dcTipBackBtn" style="padding:.56rem .9rem;font-size:.8rem">Volver</button>
+      </div>
+    </div>
   </div>
 </div>
 </body>
