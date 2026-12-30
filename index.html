@@ -1739,6 +1739,391 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
     white-space:nowrap!important;
   }
 }
+
+/* === HOME CLEAN LAYOUT + QUICK BAR + TORNEOS & PODIOS === */
+.stats-ribbon{
+  display:grid!important;
+  grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  gap:.55rem!important;
+  padding:.65rem!important;
+  border-radius:16px!important;
+  background:rgba(14,9,30,.78)!important;
+  border:1px solid rgba(167,139,250,.26)!important;
+  box-shadow:0 10px 30px rgba(0,0,0,.35)!important;
+}
+.stats-ribbon .sr-item{
+  background:rgba(28,19,56,.72);
+  border:1px solid rgba(167,139,250,.18);
+  border-radius:12px;
+  padding:.58rem .72rem;
+  display:flex;align-items:center;justify-content:center;gap:.4rem;
+  font-size:.82rem;color:#e2e8f0;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+}
+.stats-ribbon .sr-item .num{
+  color:#fde047;font-weight:900;font-size:.98rem;
+}
+
+.home-quick-bar{
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.55rem;
+  margin:1rem auto 1.25rem;
+  width:100%;
+  max-width:1100px;
+}
+.hq-btn{
+  display:flex;align-items:center;justify-content:center;gap:.48rem;
+  padding:.72rem .85rem;border-radius:13px;cursor:pointer;
+  font-family:inherit;font-size:.84rem;font-weight:800;color:#f8fafc;
+  background:linear-gradient(180deg,rgba(28,20,56,.92),rgba(14,10,30,.96));
+  border:1.5px solid rgba(167,139,250,.32);
+  box-shadow:0 8px 22px rgba(0,0,0,.38),inset 0 1px 0 rgba(255,255,255,.08);
+  transition:transform .16s ease,border-color .16s ease,box-shadow .16s ease;
+  white-space:nowrap;
+}
+.hq-btn:hover{transform:translateY(-2px);border-color:rgba(216,180,254,.68);box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 18px rgba(139,92,246,.32)}
+.hq-btn.imp{
+  background:linear-gradient(180deg,rgba(76,10,28,.9),rgba(32,5,14,.95));
+  border-color:rgba(244,63,94,.52);color:#ffe4e6;
+}
+.hq-btn.imp:hover{border-color:#fb7185;box-shadow:0 12px 26px rgba(0,0,0,.5),0 0 20px rgba(244,63,94,.4)}
+.hq-btn.mis{
+  border-color:rgba(52,211,153,.45);
+}
+.hq-btn.tag{
+  border-color:rgba(251,191,36,.44);
+}
+.hq-btn.rul{
+  border-color:rgba(167,139,250,.5);
+}
+.hq-ico{width:20px;height:20px;border-radius:6px;object-fit:cover;flex-shrink:0}
+.hq-dot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 10px #10b981;flex-shrink:0}
+.hq-badge{
+  min-width:20px;height:20px;padding:0 6px;border-radius:999px;
+  background:#f59e0b;color:#0b0616;font-size:.7rem;font-weight:900;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.hq-wheel{
+  width:18px;height:18px;border-radius:50%;flex-shrink:0;
+  background:conic-gradient(#ff3b6b 0deg 60deg,#f59e0b 60deg 120deg,#10b981 120deg 180deg,#06b6d4 180deg 240deg,#8b5cf6 240deg 300deg,#ec4899 300deg 360deg);
+  border:1.5px solid #fff;animation:rwSlowSpin 7s linear infinite;
+}
+
+/* Tournaments Card */
+.home-tourn-card{
+  width:100%;max-width:1100px;margin:0 auto 1.4rem;
+  background:radial-gradient(ellipse at 50% 0%,rgba(245,158,11,.12),rgba(14,10,30,.94) 55%);
+  border:1.5px solid rgba(167,139,250,.32);
+  border-radius:20px;padding:1.1rem 1.15rem 1.15rem;
+  box-shadow:0 16px 40px rgba(0,0,0,.48);
+}
+.ht-head{
+  display:flex;align-items:center;justify-content:space-between;gap:.7rem;flex-wrap:wrap;
+  margin-bottom:.75rem;
+}
+.ht-title-wrap{display:flex;align-items:center;gap:.5rem}
+.ht-title-wrap h3{
+  margin:0;font-size:1.06rem;font-weight:900;letter-spacing:.5px;
+  text-transform:uppercase;color:#f8fafc;
+}
+.ht-controls{display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+.ht-select{
+  background:rgba(10,7,22,.9);color:#e2e8f0;
+  border:1px solid rgba(167,139,250,.38);border-radius:10px;
+  padding:.38rem .7rem;font-family:inherit;font-size:.78rem;font-weight:700;
+  cursor:pointer;max-width:240px;
+}
+.ht-cat-pills{display:flex;gap:.35rem;flex-wrap:wrap;margin-bottom:.7rem}
+.ht-cat-pill{
+  padding:.26rem .68rem;border-radius:999px;cursor:pointer;
+  font-family:inherit;font-size:.72rem;font-weight:800;
+  color:#cbd5e1;background:rgba(255,255,255,.05);
+  border:1px solid rgba(148,163,184,.25);transition:all .16s ease;
+}
+.ht-cat-pill.active{
+  color:#0b0616;background:linear-gradient(135deg,#fde047,#f59e0b);
+  border-color:#fde047;box-shadow:0 0 12px rgba(250,204,21,.35);
+}
+.ht-meta{
+  display:flex;align-items:center;justify-content:center;gap:.55rem;flex-wrap:wrap;
+  font-size:.78rem;color:#cbd5e1;margin-bottom:.9rem;text-align:center;
+}
+.ht-cat-badge{
+  padding:.18rem .6rem;border-radius:999px;font-size:.68rem;font-weight:900;
+  background:rgba(245,158,11,.18);border:1px solid rgba(251,191,36,.48);color:#fde68a;
+  text-transform:uppercase;letter-spacing:.4px;
+}
+
+/* Shared 3-Step Sculpted Tournament Podium */
+.ht-podium{
+  display:grid;
+  grid-template-columns:1fr 1.12fr 1fr;
+  align-items:end;
+  gap:.55rem;
+  max-width:740px;
+  margin:0 auto;
+  padding:.55rem .25rem 0;
+}
+.ht-slot{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0}
+.ht-slot.clickable{cursor:pointer}
+.ht-slot.clickable:hover .ht-av{transform:scale(1.06)}
+.ht-crown{font-size:1.3rem;line-height:1;margin-bottom:.15rem;filter:drop-shadow(0 0 8px rgba(250,204,21,.8))}
+.ht-medal{
+  width:24px;height:24px;border-radius:50%;font-size:.72rem;font-weight:900;
+  display:flex;align-items:center;justify-content:center;margin-bottom:.25rem;
+  border:1.5px solid rgba(255,255,255,.55);
+}
+.ht-slot.pos-1 .ht-medal{background:linear-gradient(135deg,#fde047,#d97706);color:#1f1100}
+.ht-slot.pos-2 .ht-medal{background:linear-gradient(135deg,#e2e8f0,#64748b);color:#0f172a}
+.ht-slot.pos-3 .ht-medal{background:linear-gradient(135deg,#fdba74,#9a3412);color:#1f0d02}
+.ht-av{
+  width:52px;height:52px;border-radius:50%;object-fit:cover;
+  margin-bottom:.3rem;transition:transform .16s ease;
+  background:#110a24;
+}
+.ht-slot.pos-1 .ht-av{width:64px;height:64px;border:3px solid #fde047;box-shadow:0 0 20px rgba(250,204,21,.55)}
+.ht-slot.pos-2 .ht-av{border:2.5px solid #cbd5e1;box-shadow:0 0 14px rgba(203,213,225,.4)}
+.ht-slot.pos-3 .ht-av{border:2.5px solid #fb923c;box-shadow:0 0 14px rgba(251,146,60,.4)}
+.ht-wname{
+  font-size:.78rem;font-weight:900;color:#fff;width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.1rem;
+}
+.ht-wsub{
+  font-size:.66rem;font-weight:700;color:#cbd5e1;width:100%;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.35rem;
+}
+.ht-slot.pos-1 .ht-wsub{color:#fde68a}
+.ht-step{
+  width:100%;border-radius:12px 12px 6px 6px;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:900;letter-spacing:.6px;font-size:.82rem;
+  box-shadow:inset 0 2px 0 rgba(255,255,255,.35),0 10px 24px rgba(0,0,0,.45);
+}
+.ht-slot.pos-1 .ht-step{
+  height:76px;color:#fff7ed;
+  background:linear-gradient(180deg,#fbbf24,#b45309 65%,#78350f);
+  border:1.5px solid #fde047;
+}
+.ht-slot.pos-2 .ht-step{
+  height:56px;color:#f8fafc;
+  background:linear-gradient(180deg,#94a3b8,#475569 70%,#334155);
+  border:1.5px solid #e2e8f0;
+}
+.ht-slot.pos-3 .ht-step{
+  height:44px;color:#ffedd5;
+  background:linear-gradient(180deg,#ea580c,#9a3412 72%,#5c1f09);
+  border:1.5px solid #fdba74;
+}
+.ht-hist-row{
+  display:flex;justify-content:center;margin-top:.85rem;
+}
+.ht-rewards{
+  margin-top:.75rem;padding:.48rem .85rem;border-radius:10px;
+  background:rgba(245,158,11,.1);border:1px solid rgba(251,191,36,.32);
+  color:#fde68a;font-size:.74rem;font-weight:700;text-align:center;
+}
+.ht-hist-list{
+  margin-top:.8rem;display:flex;flex-direction:column;gap:.45rem;
+  border-top:1px solid rgba(148,163,184,.2);padding-top:.75rem;
+}
+.ht-hist-item{
+  display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap;
+  background:rgba(20,14,42,.72);border:1px solid rgba(167,139,250,.22);
+  border-radius:11px;padding:.52rem .75rem;cursor:pointer;
+  transition:border-color .15s ease;
+}
+.ht-hist-item:hover{border-color:#fde047}
+
+/* === RANKING 3D PEDESTAL PODIUM (PC + MOBILE) === */
+.rk-podium-shell{
+  background:radial-gradient(ellipse at 50% 18%,rgba(250,204,21,.2),rgba(13,9,28,.96) 62%);
+  border:1.5px solid rgba(251,191,36,.38);
+  border-radius:22px;
+  padding:1rem .9rem 0;
+  margin-bottom:1.25rem;
+  box-shadow:0 20px 50px rgba(0,0,0,.55),0 0 36px rgba(245,158,11,.14);
+  overflow:hidden;
+}
+.rk-podium-banner{
+  text-align:center;font-size:.94rem;font-weight:900;letter-spacing:1px;
+  text-transform:uppercase;color:#fde68a;
+  text-shadow:0 0 14px rgba(250,204,21,.55);
+  margin-bottom:.9rem;
+}
+.rk-podium-grid{
+  display:grid;
+  grid-template-columns:1fr 1.14fr 1fr;
+  align-items:end;
+  gap:.55rem;
+  max-width:760px;
+  margin:0 auto;
+}
+.rk-p-col{
+  display:flex;flex-direction:column;align-items:center;text-align:center;
+  cursor:pointer;min-width:0;position:relative;
+  transition:transform .18s ease;
+}
+.rk-p-col:hover{transform:translateY(-3px)}
+.rk-p-col.p-1{order:2}
+.rk-p-col.p-2{order:1}
+.rk-p-col.p-3{order:3}
+.rk-p-crown{width:34px;height:24px;margin-bottom:.1rem;filter:drop-shadow(0 0 10px rgba(250,204,21,.9))}
+.rk-p-av-wrap{position:relative;display:inline-flex;align-items:center;justify-content:center;margin-bottom:.38rem}
+.rk-p-av{
+  width:68px;height:68px;border-radius:50%;object-fit:cover;
+  background:#0f0922;position:relative;z-index:2;
+}
+.rk-p-col.p-1 .rk-p-av{
+  width:84px;height:84px;border:3.5px solid #fde047;
+  box-shadow:0 0 26px rgba(250,204,21,.75),0 0 8px #fff;
+}
+.rk-p-col.p-2 .rk-p-av{
+  border:3px solid #e2e8f0;
+  box-shadow:0 0 20px rgba(226,232,240,.55);
+}
+.rk-p-col.p-3 .rk-p-av{
+  border:3px solid #fb923c;
+  box-shadow:0 0 20px rgba(251,146,60,.55);
+}
+.rk-p-pill{
+  font-size:.63rem;font-weight:900;letter-spacing:.35px;text-transform:uppercase;
+  padding:.18rem .58rem;border-radius:999px;margin-bottom:.32rem;white-space:nowrap;
+}
+.rk-p-col.p-1 .rk-p-pill{background:linear-gradient(135deg,rgba(251,191,36,.32),rgba(180,83,9,.5));border:1px solid #fde047;color:#fef08a}
+.rk-p-col.p-2 .rk-p-pill{background:linear-gradient(135deg,rgba(203,213,225,.26),rgba(71,85,105,.5));border:1px solid #e2e8f0;color:#f1f5f9}
+.rk-p-col.p-3 .rk-p-pill{background:linear-gradient(135deg,rgba(251,146,60,.26),rgba(154,52,18,.5));border:1px solid #fdba74;color:#ffedd5}
+.rk-p-name{
+  width:100%;font-size:.86rem;font-weight:900;color:#fff;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:.1rem;
+}
+.rk-p-col.p-1 .rk-p-name{font-size:.94rem}
+.rk-p-pts{
+  font-size:.8rem;font-weight:800;margin-bottom:.52rem;white-space:nowrap;
+}
+.rk-p-col.p-1 .rk-p-pts{color:#fde047;text-shadow:0 0 10px rgba(250,204,21,.45)}
+.rk-p-col.p-2 .rk-p-pts{color:#e2e8f0}
+.rk-p-col.p-3 .rk-p-pts{color:#fdba74}
+.rk-pedestal{
+  width:100%;border-radius:14px 14px 0 0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:2.2rem;font-weight:900;color:#fff;
+  text-shadow:0 4px 12px rgba(0,0,0,.55);
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.45),0 -4px 22px rgba(0,0,0,.35);
+  position:relative;
+}
+.rk-p-col.p-1 .rk-pedestal{
+  height:112px;font-size:2.7rem;color:#fef9c3;
+  background:linear-gradient(180deg,#fbbf24 0%,#d97706 42%,#7c2d12 100%);
+  border:2px solid #fde047;border-bottom:none;
+  box-shadow:inset 0 3px 0 rgba(255,255,255,.65),0 0 30px rgba(245,158,11,.55);
+}
+.rk-p-col.p-2 .rk-pedestal{
+  height:86px;color:#f8fafc;
+  background:linear-gradient(180deg,#cbd5e1 0%,#64748b 50%,#334155 100%);
+  border:1.5px solid #f1f5f9;border-bottom:none;
+}
+.rk-p-col.p-3 .rk-pedestal{
+  height:68px;color:#ffedd5;
+  background:linear-gradient(180deg,#ea580c 0%,#9a3412 52%,#5c1f09 100%);
+  border:1.5px solid #fdba74;border-bottom:none;
+}
+.rk-rest-header{
+  font-size:.86rem;font-weight:900;letter-spacing:.7px;text-transform:uppercase;
+  color:#e2e8f0;margin:0 0 .65rem;padding-left:.25rem;
+}
+
+@media (max-width: 720px){
+  .stats-ribbon{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:.45rem!important;padding:.5rem!important}
+  .stats-ribbon .sr-item{font-size:.74rem;padding:.5rem .48rem;justify-content:flex-start}
+  .home-quick-bar{grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem;margin:.8rem auto 1rem}
+  .hq-btn{padding:.62rem .55rem;font-size:.76rem;gap:.38rem}
+  .home-tourn-card{padding:.9rem .72rem 1rem;border-radius:16px}
+  .ht-title-wrap h3{font-size:.94rem}
+  .ht-select{max-width:100%;width:100%}
+  .ht-podium{gap:.35rem}
+  .ht-av{width:44px;height:44px}
+  .ht-slot.pos-1 .ht-av{width:54px;height:54px}
+  .ht-wname{font-size:.7rem}
+  .ht-wsub{font-size:.6rem}
+  .ht-slot.pos-1 .ht-step{height:64px;font-size:.74rem}
+  .ht-slot.pos-2 .ht-step{height:48px;font-size:.72rem}
+  .ht-slot.pos-3 .ht-step{height:38px;font-size:.7rem}
+  .rk-podium-shell{padding:.85rem .48rem 0;border-radius:18px}
+  .rk-podium-banner{font-size:.78rem;letter-spacing:.6px;margin-bottom:.75rem}
+  .rk-podium-grid{gap:.32rem}
+  .rk-p-av{width:54px;height:54px}
+  .rk-p-col.p-1 .rk-p-av{width:68px;height:68px}
+  .rk-p-pill{font-size:.54rem;padding:.14rem .38rem}
+  .rk-p-name{font-size:.74rem}
+  .rk-p-col.p-1 .rk-p-name{font-size:.82rem}
+  .rk-p-pts{font-size:.7rem;margin-bottom:.38rem}
+  .rk-p-col.p-1 .rk-pedestal{height:88px;font-size:2.1rem}
+  .rk-p-col.p-2 .rk-pedestal{height:68px;font-size:1.7rem}
+  .rk-p-col.p-3 .rk-pedestal{height:52px;font-size:1.55rem}
+}
+
+/* === COLORED NAV PILLS (SIN INICIO NI ESTRELLA) === */
+.nav-link.nl-levels{background:rgba(99,102,241,.14);border-color:rgba(129,140,248,.42);color:#e0e7ff}
+.nav-link.nl-levels.active,.nav-link.nl-levels:hover{background:linear-gradient(135deg,rgba(99,102,241,.42),rgba(139,92,246,.38));border-color:#a5b4fc;color:#fff;box-shadow:0 0 16px rgba(99,102,241,.38)}
+
+.nav-link.nl-layouts{background:rgba(6,182,212,.14);border-color:rgba(34,211,238,.42);color:#cffafe}
+.nav-link.nl-layouts.active,.nav-link.nl-layouts:hover{background:linear-gradient(135deg,rgba(6,182,212,.4),rgba(14,165,233,.36));border-color:#67e8f9;color:#fff;box-shadow:0 0 16px rgba(6,182,212,.38)}
+
+.nav-link.nl-challenges{background:rgba(16,185,129,.14);border-color:rgba(52,211,153,.42);color:#d1fae5}
+.nav-link.nl-challenges.active,.nav-link.nl-challenges:hover{background:linear-gradient(135deg,rgba(16,185,129,.42),rgba(5,150,105,.38));border-color:#6ee7b7;color:#fff;box-shadow:0 0 16px rgba(16,185,129,.36)}
+
+.nav-link.nl-famous{background:rgba(245,158,11,.14);border-color:rgba(251,191,36,.44);color:#fef3c7}
+.nav-link.nl-famous.active,.nav-link.nl-famous:hover{background:linear-gradient(135deg,rgba(245,158,11,.4),rgba(217,119,6,.36));border-color:#fde047;color:#fff;box-shadow:0 0 16px rgba(245,158,11,.36)}
+
+.nav-link.nl-ranking{background:rgba(250,204,21,.16);border-color:rgba(253,224,71,.48);color:#fef9c3}
+.nav-link.nl-ranking.active,.nav-link.nl-ranking:hover{background:linear-gradient(135deg,rgba(250,204,21,.4),rgba(234,88,12,.36));border-color:#fef08a;color:#fff;box-shadow:0 0 16px rgba(250,204,21,.38)}
+
+.nav-link.nl-ach{background:rgba(217,70,239,.14);border-color:rgba(232,121,249,.42);color:#fae8ff}
+.nav-link.nl-ach.active,.nav-link.nl-ach:hover{background:linear-gradient(135deg,rgba(217,70,239,.4),rgba(147,51,234,.36));border-color:#f0abfc;color:#fff;box-shadow:0 0 16px rgba(217,70,239,.38)}
+
+.layouts-head h2{color:#67e8f9}
+
+/* === PANEL ADMIN & MOD HORIZONTAL Y CÓMODO EN MÓVIL === */
+@media (max-width: 768px){
+  .admin-tabs{
+    display:flex!important;
+    flex-wrap:nowrap!important;
+    overflow-x:auto!important;
+    -webkit-overflow-scrolling:touch!important;
+    scrollbar-width:none!important;
+    gap:.42rem!important;
+    padding:.25rem 0 .6rem!important;
+    margin-bottom:.75rem!important;
+  }
+  .admin-tabs::-webkit-scrollbar{display:none!important}
+  .admin-tab{
+    flex:0 0 auto!important;
+    white-space:nowrap!important;
+    font-size:.82rem!important;
+    padding:.52rem .88rem!important;
+    border-radius:999px!important;
+  }
+  .admin-field label{font-size:.84rem!important}
+  .admin-field input,.admin-field select,.admin-field textarea{
+    font-size:15px!important;
+    padding:.62rem .75rem!important;
+    border-radius:11px!important;
+  }
+  .sub-btn{
+    font-size:.8rem!important;
+    padding:.52rem .82rem!important;
+  }
+  .submit-card{
+    padding:1rem .9rem!important;
+    border-radius:16px!important;
+  }
+  .submit-rules{
+    padding:.9rem .95rem!important;
+    border-radius:14px!important;
+    font-size:.84rem!important;
+  }
+}
 </style>
 </head>
 <body>
@@ -1754,13 +2139,13 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       Hall of <span>List</span>
     </button>
     <div class="nav-links">
-      <button class="nav-link nl-home active" data-page="home">Inicio</button>
       <button class="nav-link nl-levels" data-page="levels">Lista</button>
+      <button class="nav-link nl-layouts" data-page="layouts">Layouts</button>
       <button class="nav-link nl-challenges" data-page="challenges">Challenge</button>
-      <button class="nav-link nl-famous" data-page="famous">★ Famous</button>
+      <button class="nav-link nl-famous" data-page="famous">Famous</button>
       <span class="nav-divider" aria-hidden="true"></span>
       <button class="nav-link nl-ranking" data-page="ranking">🏆 Ranking</button>
-      <button class="nav-link nl-ach" data-page="achievements">✨ Logros</button>
+      <button class="nav-link nl-ach" data-page="achievements">Logros</button>
     </div>
     <div class="nav-right">
       <button class="icon-pill" data-discord="1" title="Unirse a Discord" aria-label="Discord">
@@ -1797,6 +2182,40 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <div class="sr-item"><span class="num" id="stChallenges">0</span> Retos Challenge</div>
       <div class="sr-item"><span class="num" id="stMissions">0</span> Misiones Activas</div>
       <div class="sr-item"><span class="num" id="stPlayers">0</span> Jugadores en Ranking</div>
+    </div>
+
+    <div class="home-quick-bar" aria-label="Accesos rápidos de Inicio">
+      <button type="button" class="hq-btn imp" data-page="impossible">
+        <img class="hq-ico" src="assets/imposible.png" alt="" onerror="this.style.display='none'">
+        <span>Niveles Imposibles</span>
+      </button>
+      <button type="button" class="hq-btn mis" id="hqMissionsBtn">
+        <span class="hq-dot" aria-hidden="true"></span>
+        <span>Misiones</span>
+        <span class="hq-badge" id="hqMissionsCount">0</span>
+      </button>
+      <button type="button" class="hq-btn tag" id="hqTagsBtn">
+        <img class="hq-ico" src="assets/etiqueta.png" alt="" onerror="this.style.display='none'">
+        <span>Etiquetas</span>
+      </button>
+      <button type="button" class="hq-btn rul" id="hqRouletteBtn">
+        <span class="hq-wheel" aria-hidden="true"></span>
+        <span>Ruleta</span>
+      </button>
+    </div>
+
+    <div class="home-tourn-card" id="homeTournSection">
+      <div class="ht-head">
+        <div class="ht-title-wrap">
+          <span style="font-size:1.15rem">🏆</span>
+          <h3 id="homeTournTitle">Torneos y Podios</h3>
+        </div>
+        <div class="ht-controls">
+          <select class="ht-select" id="homeTournSelect" aria-label="Seleccionar torneo"></select>
+        </div>
+      </div>
+      <div class="ht-cat-pills" id="homeTournCatBar"></div>
+      <div id="homeTournBody"></div>
     </div>
 
     <div class="home-panels">
@@ -1842,6 +2261,19 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
   </section>
 
   <!-- ===== CHALLENGE ===== -->
+  <section id="sec-layouts" class="hidden">
+    <div class="section-head layouts-head">
+      <h2>Layouts</h2>
+      <p>Niveles enfocados en gameplay tipo layout (sin decoración completa), ordenados por dificultad y puntos.</p>
+    </div>
+    <div class="counter" id="counterLayouts"></div>
+    <div class="search-bar">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input type="text" id="searchLayoutsInput" placeholder="Buscar layout por nombre, creador o verificador...">
+    </div>
+    <div class="cards" id="layoutsContainer"></div>
+  </section>
+
   <section id="sec-challenges" class="hidden">
     <div class="section-head challenge-head">
       <h2>Retos Challenge</h2>
@@ -1969,7 +2401,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <ul>
           <li><strong>Cheat Indicator obligatorio</strong> visible durante toda la run.</li>
           <li>Video completo <strong>sin cortes ni ediciones</strong> (desde antes del intento hasta el final).</li>
-          <li>Pega el <strong>enlace directo</strong> de YouTube, Google Drive o plataforma de video.</li>
+          <li>Pega el <strong>enlace directo</strong> de YouTube.</li>
           <li>Solo <strong>1 envío cada 5 minutos</strong> y sin repetir el mismo nivel.</li>
         </ul>
         <div class="submit-discord-row">
@@ -1988,6 +2420,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <label for="subCategory">Categoría del nivel</label>
           <select id="subCategory">
             <option value="levels">Lista Principal</option>
+            <option value="layouts">Layouts</option>
             <option value="challenges">Challenge</option>
             <option value="missions">Misión (Semanal / Mensual)</option>
             <option value="impossible">Impossible</option>
@@ -2002,7 +2435,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <input type="number" id="subPct" min="1" max="100" value="100">
         </div>
         <div class="admin-field full">
-          <label for="subVideoUrl">Link del video (YouTube, Drive, etc.)</label>
+          <label for="subVideoUrl">Link del video (YouTube)</label>
           <input type="url" id="subVideoUrl" placeholder="https://www.youtube.com/watch?v=...">
         </div>
         <div class="admin-field full">
@@ -2108,7 +2541,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
           <input type="url" id="lvlSubVideo" placeholder="https://www.youtube.com/watch?v=...">
         </div>
         <div class="admin-field full">
-          <label for="lvlSubThumb">Imagen / miniatura del nivel (sube desde dispositivo o pega link)</label>
+          <label for="lvlSubThumb">Fondo de portada (obligatorio — sube imagen o pega link)</label>
           <div class="submit-upload-row">
             <input type="file" id="lvlSubFileInput" accept="image/*" style="display:none">
             <button type="button" class="submit-upload-btn" id="lvlSubUploadBtn">📤 Subir desde dispositivo</button>
@@ -2166,6 +2599,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
         <button class="admin-tab" data-atab="tags" type="button">🏷 Etiquetas</button>
         <button class="admin-tab" data-atab="frames" type="button">🖼️ Marcos</button>
         <button class="admin-tab" data-atab="modlogs" type="button">📋 Actividad Mods</button>
+        <button class="admin-tab" data-atab="tournaments" type="button">🏆 Torneos</button>
       </div>
 
       <div id="atab-item">
@@ -2174,6 +2608,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
             <label for="admType">Apartado</label>
             <select id="admType">
               <option value="levels">Lista</option>
+              <option value="layouts">Layouts</option>
               <option value="challenges">Challenge</option>
               <option value="impossible">Impossible List</option>
               <option value="weekly">Misión Semanal (7 días)</option>
@@ -2436,6 +2871,82 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 
         <h4 style="color:var(--orange);margin:1rem 0 .45rem">Marcos asignados actualmente</h4>
         <div id="frameActiveList"></div>
+      </div>
+
+      <div id="atab-tournaments" class="hidden">
+        <div style="font-size:.82rem;color:#cbd5e1;margin-bottom:.75rem">Administra los torneos que aparecen en <strong>Inicio</strong> (solo visible para el Owner).</div>
+
+        <div style="background:rgba(16,11,34,.82);border:1px solid rgba(251,191,36,.35);border-radius:14px;padding:.85rem;margin-bottom:.9rem">
+          <div style="font-size:.82rem;font-weight:800;color:#fde68a;margin-bottom:.45rem">Título del apartado en Inicio</div>
+          <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+            <input type="text" id="admTournSectionTitleInput" placeholder="Ej: Torneos y Podios" style="flex:1;min-width:200px">
+            <button type="button" class="btn btn-primary" id="admTournSaveTitleBtn" style="padding:.48rem .95rem;font-size:.82rem">Guardar título</button>
+          </div>
+        </div>
+
+        <div style="background:rgba(16,11,34,.82);border:1px solid rgba(167,139,250,.3);border-radius:14px;padding:.9rem;margin-bottom:.95rem">
+          <div style="font-size:.88rem;font-weight:900;color:#f8fafc;margin-bottom:.6rem" id="admTournFormTitle">Crear nuevo torneo</div>
+          <div class="admin-grid">
+            <div class="admin-field">
+              <label for="admTournName">Nombre del torneo</label>
+              <input type="text" id="admTournName" placeholder="Ej: Torneo de la Jump #1">
+            </div>
+            <div class="admin-field">
+              <label for="admTournCat">Categoría</label>
+              <select id="admTournCat">
+                <option value="Jump">Jump</option>
+                <option value="Layouts">Layouts</option>
+                <option value="Challenge">Challenge</option>
+                <option value="Demon">Demon</option>
+                <option value="Verificación">Verificación</option>
+                <option value="Otro">Otro</option>
+              </select>
+            </div>
+            <div class="admin-field">
+              <label for="admTournDate">Fecha</label>
+              <input type="date" id="admTournDate">
+            </div>
+            <div class="admin-field">
+              <label for="admTournRewards">Recompensas (pie de tarjeta)</label>
+              <input type="text" id="admTournRewards" placeholder="Ej: Tag Brillante · Rol Honorífico">
+            </div>
+            <div class="admin-field" style="grid-column:1/-1">
+              <label for="admTournDesc">¿De qué trataba el torneo?</label>
+              <input type="text" id="admTournDesc" placeholder="Ej: Competencia de saltos y timing con premios para el Top 3.">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop1">🥇 Top #1 (Nombre del jugador)</label>
+              <input type="text" id="admTournTop1" list="admTournPlayersDatalist" placeholder="Ej: Xnexis">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop1Note">Detalle / Premio Top #1 (opcional)</label>
+              <input type="text" id="admTournTop1Note" placeholder="Ej: Campeón · Tag de Oro">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop2">🥈 Top #2 (Nombre del jugador)</label>
+              <input type="text" id="admTournTop2" list="admTournPlayersDatalist" placeholder="Ej: Xess20">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop2Note">Detalle / Premio Top #2 (opcional)</label>
+              <input type="text" id="admTournTop2Note" placeholder="Ej: Subcampeón · Tag Plata">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop3">🥉 Top #3 (Nombre del jugador)</label>
+              <input type="text" id="admTournTop3" list="admTournPlayersDatalist" placeholder="Ej: Player3">
+            </div>
+            <div class="admin-field">
+              <label for="admTournTop3Note">Detalle / Premio Top #3 (opcional)</label>
+              <input type="text" id="admTournTop3Note" placeholder="Ej: Tercer Lugar · Tag Bronce">
+            </div>
+          </div>
+          <datalist id="admTournPlayersDatalist"></datalist>
+          <div class="admin-actions" style="margin-top:.7rem">
+            <button type="button" class="btn btn-primary" id="admTournSaveBtn" style="padding:.52rem 1.05rem;font-size:.84rem">Guardar Torneo</button>
+            <button type="button" class="btn btn-ghost hidden" id="admTournCancelBtn" style="padding:.52rem .95rem;font-size:.84rem">Cancelar edición</button>
+          </div>
+        </div>
+
+        <div id="admTournList"></div>
       </div>
 
       <div id="atab-modlogs" class="hidden">
@@ -2944,6 +3455,7 @@ let playersData = [
 const sections = {
   home: document.getElementById("sec-home"),
   levels: document.getElementById("sec-levels"),
+  layouts: document.getElementById("sec-layouts"),
   challenges: document.getElementById("sec-challenges"),
   impossible: document.getElementById("sec-impossible"),
   famous: document.getElementById("sec-famous"),
@@ -3092,6 +3604,7 @@ function updateHomeStats(){
   document.getElementById("stMissions").textContent = activeM;
   document.getElementById("stPlayers").textContent = list.length;
   document.getElementById("missionsFabCount").textContent = activeM;
+  const _hqMc = document.getElementById("hqMissionsCount"); if (_hqMc) _hqMc.textContent = activeM;
 
   const topWrap = document.getElementById("homeTopPlayers");
   if (topWrap){
@@ -3171,10 +3684,11 @@ function showPage(name){
   sec.classList.add("page-anim");
   document.querySelectorAll(".nav-link").forEach(b => b.classList.toggle("active", b.dataset.page === name));
   const isHome = (name === "home");
-  ["tagsSideBtn", "rouletteFab", "impossibleCornerBtn"].forEach(id => {
+  ["tagsSideBtn", "rouletteFab", "impossibleCornerBtn", "missionsFab"].forEach(id => {
     const el = document.getElementById(id);
-    if (el) el.classList.toggle("hidden", !isHome);
+    if (el) el.classList.add("hidden");
   });
+  if (name === "layouts" && typeof renderLayouts === "function") renderLayouts();
   if (!isHome){
     const td = document.getElementById("tagsDrawer");
     const tdb = document.getElementById("tagsDrawerBackdrop");
@@ -3448,22 +3962,37 @@ function renderPlayers(){
   }
   const top3 = list.slice(0, 3);
   if (top3.length){
-    const podium = document.createElement("div");
-    podium.className = "podium-wrap";
+    const shell = document.createElement("div");
+    shell.className = "rk-podium-shell";
+    shell.innerHTML = `<div class="rk-podium-banner">👑 PODIO DE HONOR · LOS MEJORES</div>`;
+    const grid = document.createElement("div");
+    grid.className = "rk-podium-grid";
     top3.forEach((p, i) => {
-      const card = document.createElement("div");
-      card.className = `podium-card p-${i + 1}`;
-      card.innerHTML = `${i === 0 ? CROWN_SVG : ""}<div class="podium-pos">${i === 0 ? "Top #1 · Oro" : i === 1 ? "Top #2 · Plata" : "Top #3 · Bronce"}</div><img class="podium-avatar" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="podium-name">${p.flag} ${escapeHtml(p.name)}</div><div class="podium-pts">${p.points.toLocaleString()} pts</div><div class="podium-hardest-pair"><div class="ph-row"><span class="ph-tag l">Lista</span><span class="ph-val">${escapeHtml(p.hardest || "—")}</span></div><div class="ph-row"><span class="ph-tag c">Challenge</span><span class="ph-val">${escapeHtml(p.hardestChallenge || "—")}</span></div></div>${typeof renderPlayerFlairsHtml === "function" ? renderPlayerFlairsHtml(p, i, 4, true) : ""}<div class="podium-badges"><span class="m-badge w">Sem: ${p.weeklyCleared.length}</span><span class="m-badge m">Men: ${p.monthlyCleared.length}</span></div>`;
-      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(card, p.name);
-      card.addEventListener("mouseenter", () => SFX.hover());
-      card.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
-      podium.appendChild(card);
+      const col = document.createElement("div");
+      col.className = `rk-p-col p-${i + 1}`;
+      const posLabel = i === 0 ? "🥇 TOP #1 · ORO" : i === 1 ? "🥈 TOP #2 · PLATA" : "🥉 TOP #3 · BRONCE";
+      const avSrc = escapeHtml(p.avatar || DEFAULT_AVATAR);
+      col.innerHTML = `
+        ${i === 0 ? '<div class="rk-p-crown">' + CROWN_SVG.replace(/class="crown"/g, '') + '</div>' : '<div style="height:24px"></div>'}
+        <div class="rk-p-av-wrap">
+          <img class="rk-p-av" src="${avSrc}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'">
+        </div>
+        <div class="rk-p-pill">${posLabel}</div>
+        <div class="rk-p-name">${p.flag} ${escapeHtml(p.name)}</div>
+        <div class="rk-p-pts">${p.points.toLocaleString()} pts</div>
+        <div class="rk-pedestal">${i + 1}</div>
+      `;
+      if (typeof applyPlayerFrameEl === "function") applyPlayerFrameEl(col.querySelector(".rk-p-av-wrap"), p.name);
+      col.addEventListener("mouseenter", () => SFX.hover());
+      col.addEventListener("click", () => { SFX.open(); renderPlayer(i); });
+      grid.appendChild(col);
     });
-    box.appendChild(podium);
+    shell.appendChild(grid);
+    box.appendChild(shell);
   }
   const rest = list.slice(3);
   if (rest.length){
-    const t = document.createElement("div"); t.className = "rank-rest-title"; t.textContent = "Clasificación general"; box.appendChild(t);
+    const t = document.createElement("div"); t.className = "rk-rest-header"; t.textContent = "📊 Clasificación general"; box.appendChild(t);
     const wrap = document.createElement("div"); wrap.className = "cards";
     rest.forEach((p, idx) => {
       const i = idx + 3;
@@ -3583,6 +4112,7 @@ async function loadFromSupabase(){
         days: Number(row.days || 7), records: Array.isArray(row.records) ? row.records : []
       });
       levelsData = items.filter(r => r.list_type === "levels").map(mapItem);
+      layoutsData = items.filter(r => r.list_type === "layouts").map(mapItem);
       challengesData = items.filter(r => r.list_type === "challenges").map(mapItem);
       impossibleData = items.filter(r => r.list_type === "impossible").map(mapItem);
       weeklyMissionsData = items.filter(r => r.list_type === "weekly").map(mapItem);
@@ -3632,7 +4162,7 @@ function isLimitedAdmin(){
   return !!adminEmail && LIMITED_ADMIN_EMAILS.map(e => e.toLowerCase()).includes(adminEmail.toLowerCase());
 }
 var MOD_ALLOWED_TABS = ["item", "subs", "lvlsubs", "player"];
-var OWNER_BLOCKED_FOR_MOD = ["record","manage","scale","ach","tags","frames","modcheck","modlogs"];
+var OWNER_BLOCKED_FOR_MOD = ["record","manage","scale","ach","tags","frames","modcheck","modlogs","tournaments"];
 var MOD_PROTECTED_USERS = ["xnexis", "ellenjgd"];
 var activeLvlSubId = null;
 var activeLvlSubDest = null;
@@ -3677,7 +4207,7 @@ function sbConfig(){ return { url: String(SUPABASE_URL || "").trim().replace(/\/
 function switchAdminTab(t){
   if (isLimitedAdmin() && !MOD_ALLOWED_TABS.includes(t)) t = "subs";
   document.querySelectorAll(".admin-tab").forEach(b => b.classList.toggle("active", b.dataset.atab === t));
-  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags","frames","modlogs"].forEach(k => {
+  ["item","record","player","subs","lvlsubs","modcheck","manage","scale","ach","tags","frames","modlogs","tournaments"].forEach(k => {
     const el = document.getElementById("atab-" + k);
     if (el) el.classList.toggle("hidden", t !== k);
   });
@@ -3689,6 +4219,7 @@ function switchAdminTab(t){
   if (t === "lvlsubs") loadLevelSubmissions();
   if (t === "modcheck") loadModCheckAll();
   if (t === "modlogs") loadModLogs();
+  if (t === "tournaments") loadTournamentsAdmin();
 }
 function updateAdminUI(){
   const a = document.getElementById("adminAuthBox"), p = document.getElementById("adminPanelBox");
@@ -3900,7 +4431,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
     days: Number(document.getElementById("admDays").value || (list_type === "monthly" ? 30 : 7)),
     records: keptRecords
   };
-  const _modCanSaveLoadedSub = !!activeLvlSubId && (list_type === "levels" || list_type === "challenges" || list_type === "impossible");
+  const _modCanSaveLoadedSub = !!activeLvlSubId && (list_type === "levels" || list_type === "layouts" || list_type === "challenges" || list_type === "impossible");
   if (isLimitedAdmin() && list_type !== "weekly" && list_type !== "monthly" && !_modCanSaveLoadedSub){
     return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores solo pueden agregar Misiones manualmente o publicar niveles cargados desde Envíos Niveles.", false);
   }
@@ -5518,6 +6049,7 @@ var currentLvlSubmitKind = "standard";
 
 var LVL_DEST_LABELS = {
   levels: "Lista Principal",
+  layouts: "Layouts",
   challenges: "Challenge List",
   impossible: "Impossible List",
   famous: "★ Famous Challenge"
@@ -5775,6 +6307,7 @@ document.addEventListener("DOMContentLoaded", () => {
       if (!verifier_name) return setLvlSubMsg("Escribe el nombre del verificador.", false);
       if (!level_id) return setLvlSubMsg("Escribe el ID del nivel.", false);
       if (!duration) return setLvlSubMsg("Escribe la duración del nivel.", false);
+      if (!thumb_url) return setLvlSubMsg("Debes agregar un fondo de portada (sube una imagen o pega el enlace) para enviar el nivel.", false);
       if (!video_url || !/^https?:\/\//i.test(video_url)) return setLvlSubMsg("Pega un enlace de verificación de YouTube válido.", false);
 
       const dupKey = `${dest_list}||${normName(level_name)}`;
@@ -6918,6 +7451,387 @@ document.addEventListener("DOMContentLoaded", () => {
         : `Guardado localmente, pero falló Supabase (${r.error}). Verifica el SQL de hal_player_frames.`, r.ok);
     });
   });
+});
+
+
+/* ================= SECCIÓN LAYOUTS ================= */
+if (typeof layoutsData === "undefined") var layoutsData = [];
+function renderLayouts(){
+  const box = document.getElementById("layoutsContainer");
+  const cnt = document.getElementById("counterLayouts");
+  const qEl = document.getElementById("searchLayoutsInput");
+  if (!box) return;
+  const q = qEl ? String(qEl.value || "").trim().toLowerCase() : "";
+  const list = (layoutsData || [])
+    .slice()
+    .sort((a, b) => Number(b.points || b.difficulty || 0) - Number(a.points || a.difficulty || 0))
+    .filter(it => !q || String(it.name || "").toLowerCase().includes(q) || String(it.creator || "").toLowerCase().includes(q) || String(it.verifier || "").toLowerCase().includes(q));
+  if (cnt) cnt.textContent = `${list.length} layout${list.length === 1 ? "" : "s"}`;
+  if (!list.length){
+    box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin layouts aún</div><div class="card-meta">Agrega o envía un nivel para la categoría Layouts.</div></div></div>`;
+    return;
+  }
+  box.innerHTML = "";
+  list.forEach((it, idx) => {
+    const card = document.createElement("div");
+    card.className = "card";
+    const thumb = escapeHtml(it.thumbnail || DEFAULT_THUMB || "");
+    card.innerHTML = `<div class="rank-plain">#${idx + 1}</div>${thumb ? `<img class="thumb-sm" src="${thumb}" alt="${escapeHtml(it.name)}" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:10px;flex-shrink:0">` : ""}<div class="card-body"><div class="card-title">${escapeHtml(it.name)}</div><div class="card-meta">Creador: ${escapeHtml(it.creator || "—")} · Verif: ${escapeHtml(it.verifier || "—")} · <span class="pts">${Number(it.points || 0).toLocaleString()} pts</span></div></div>`;
+    card.addEventListener("click", () => {
+      if (typeof openDetail === "function") openDetail(it, "layouts", idx + 1);
+    });
+    box.appendChild(card);
+  });
+}
+document.addEventListener("DOMContentLoaded", () => {
+  const s = document.getElementById("searchLayoutsInput");
+  if (s) s.addEventListener("input", renderLayouts);
+});
+
+/* ================= TORNEOS Y PODIOS (OWNER + INICIO) ================= */
+var TOURN_STORAGE_KEY = "hal_tournaments_v1";
+var TOURN_TITLE_KEY = "hal_tournaments_title_v1";
+var _tournaments = [];
+var _tournCatFilter = "Todos";
+var _tournSelectedId = "";
+var _tournShowHistory = false;
+var _tournEditingId = null;
+
+function readLocalTournaments(){
+  try {
+    const raw = JSON.parse(localStorage.getItem(TOURN_STORAGE_KEY) || "[]");
+    return Array.isArray(raw) ? raw : [];
+  } catch(e){ return []; }
+}
+function saveLocalTournaments(list){
+  try { localStorage.setItem(TOURN_STORAGE_KEY, JSON.stringify(list || [])); } catch(e){}
+}
+function getTournSectionTitle(){
+  try { return localStorage.getItem(TOURN_TITLE_KEY) || "Torneos y Podios"; } catch(e){ return "Torneos y Podios"; }
+}
+function findPlayerByNameForTourn(name){
+  const n = normName(name || "");
+  if (!n) return null;
+  const list = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+  const idx = list.findIndex(p => normName(p.name) === n);
+  return idx >= 0 ? { player: list[idx], idx } : null;
+}
+
+function renderHomeTournaments(){
+  const titleEl = document.getElementById("homeTournTitle");
+  const selEl = document.getElementById("homeTournSelect");
+  const catBar = document.getElementById("homeTournCatBar");
+  const bodyEl = document.getElementById("homeTournBody");
+  if (!bodyEl) return;
+
+  if (titleEl) titleEl.textContent = getTournSectionTitle();
+
+  const sorted = _tournaments.slice().sort((a, b) => String(b.event_date || "").localeCompare(String(a.event_date || "")));
+  const cats = ["Todos", ...Array.from(new Set(sorted.map(t => t.category || "Otro").filter(Boolean)))];
+  if (!cats.includes(_tournCatFilter)) _tournCatFilter = "Todos";
+
+  if (catBar){
+    catBar.innerHTML = cats.map(c => `<button type="button" class="ht-cat-pill${c === _tournCatFilter ? " active" : ""}" data-tcat="${escapeHtml(c)}">${escapeHtml(c)}</button>`).join("");
+    catBar.querySelectorAll("[data-tcat]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        _tournCatFilter = btn.dataset.tcat || "Todos";
+        _tournSelectedId = "";
+        renderHomeTournaments();
+      });
+    });
+  }
+
+  const filtered = sorted.filter(t => _tournCatFilter === "Todos" || (t.category || "Otro") === _tournCatFilter);
+  if (selEl){
+    if (!filtered.length){
+      selEl.innerHTML = `<option value="">Sin torneos</option>`;
+      selEl.disabled = true;
+    } else {
+      selEl.disabled = false;
+      if (!_tournSelectedId || !filtered.some(t => String(t.id) === String(_tournSelectedId))){
+        _tournSelectedId = String(filtered[0].id);
+      }
+      selEl.innerHTML = filtered.map(t => `<option value="${escapeHtml(String(t.id))}"${String(t.id) === String(_tournSelectedId) ? " selected" : ""}>${escapeHtml(t.title)}</option>`).join("");
+    }
+  }
+
+  if (!filtered.length){
+    bodyEl.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:.84rem;padding:1.35rem .8rem;background:rgba(15,10,30,.45);border:1px dashed rgba(148,163,184,.25);border-radius:14px">Aún no hay torneos publicados en esta categoría.</div>`;
+    return;
+  }
+
+  const active = filtered.find(t => String(t.id) === String(_tournSelectedId)) || filtered[0];
+  const slotHtml = (pos, name, note) => {
+    const found = findPlayerByNameForTourn(name);
+    const av = found ? (found.player.avatar || DEFAULT_AVATAR) : makeAvatar(name || ("Top " + pos));
+    const flag = found ? (found.player.flag || "") : "";
+    const clickAttr = found ? ` data-tourn-pidx="${found.idx}"` : "";
+    const cleanName = name ? escapeHtml(name) : "Por definir";
+    const sub = note ? escapeHtml(note) : (pos === 1 ? "Campeón" : pos === 2 ? "Segundo Lugar" : "Tercer Lugar");
+    return `<div class="ht-slot pos-${pos}${found ? " clickable" : ""}"${clickAttr}>
+      ${pos === 1 ? '<div class="ht-crown">👑</div>' : `<div class="ht-medal">${pos}</div>`}
+      <img class="ht-av" src="${escapeHtml(av)}" alt="${cleanName}" onerror="this.onerror=null;this.src='${makeAvatar(name || "?")}'">
+      <div class="ht-wname">${flag ? flag + " " : ""}${cleanName}</div>
+      <div class="ht-wsub">${sub}</div>
+      <div class="ht-step">TOP ${pos}</div>
+    </div>`;
+  };
+
+  let dateTxt = "";
+  if (active.event_date){
+    try {
+      const d = new Date(active.event_date + "T12:00:00");
+      if (!isNaN(d.getTime())) dateTxt = d.toLocaleDateString("es-ES", { day:"2-digit", month:"short", year:"numeric" });
+    } catch(e){ dateTxt = active.event_date; }
+  }
+
+  let histHtml = "";
+  if (_tournShowHistory && sorted.length){
+    histHtml = `<div class="ht-hist-list">${sorted.map(t => `
+      <div class="ht-hist-item" data-thist-id="${escapeHtml(String(t.id))}">
+        <div>
+          <strong style="color:#fff;font-size:.82rem">${escapeHtml(t.title)}</strong>
+          <div style="font-size:.71rem;color:#94a3b8">${escapeHtml(t.category || "Otro")}${t.event_date ? " · " + escapeHtml(t.event_date) : ""}</div>
+        </div>
+        <span style="font-size:.72rem;color:#fde68a;font-weight:800">🥇 ${escapeHtml(t.top1_name || "—")}</span>
+      </div>`).join("")}</div>`;
+  }
+
+  bodyEl.innerHTML = `
+    <div class="ht-meta">
+      <span class="ht-cat-badge">${escapeHtml(active.category || "Torneo")}</span>
+      ${dateTxt ? `<span>📅 ${escapeHtml(dateTxt)}</span>` : ""}
+      ${active.description ? `<span>· ${escapeHtml(active.description)}</span>` : ""}
+    </div>
+    <div class="ht-podium">
+      ${slotHtml(2, active.top2_name, active.top2_note)}
+      ${slotHtml(1, active.top1_name, active.top1_note)}
+      ${slotHtml(3, active.top3_name, active.top3_note)}
+    </div>
+    ${sorted.length > 1 ? `<div class="ht-hist-row"><button type="button" class="btn-ghost" id="htHistToggleBtn" style="padding:.36rem .88rem;font-size:.76rem;border-radius:10px;cursor:pointer;font-family:inherit;font-weight:800">📜 ${_tournShowHistory ? "Ocultar Historial" : "Ver Torneos Anteriores / Historial"}</button></div>` : ""}
+    ${histHtml}
+    ${active.rewards ? `<div class="ht-rewards">Recompensas: ${escapeHtml(active.rewards)}</div>` : ""}
+  `;
+
+  bodyEl.querySelectorAll("[data-tourn-pidx]").forEach(el => {
+    el.addEventListener("click", () => {
+      const idx = Number(el.dataset.tournPidx);
+      if (!isNaN(idx) && typeof renderPlayer === "function") renderPlayer(idx);
+    });
+  });
+  const histBtn = document.getElementById("htHistToggleBtn");
+  if (histBtn) histBtn.addEventListener("click", () => {
+    _tournShowHistory = !_tournShowHistory;
+    renderHomeTournaments();
+  });
+  bodyEl.querySelectorAll("[data-thist-id]").forEach(el => {
+    el.addEventListener("click", () => {
+      _tournCatFilter = "Todos";
+      _tournSelectedId = el.dataset.thistId || "";
+      _tournShowHistory = false;
+      renderHomeTournaments();
+    });
+  });
+}
+
+async function loadTournaments(){
+  _tournaments = readLocalTournaments();
+  try {
+    const { url, key } = sbConfig();
+    if (url && key){
+      const res = await fetch(`${url}/rest/v1/hal_tournaments?select=*&order=event_date.desc`, { headers: { apikey: key } });
+      if (res.ok){
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows.length){
+          _tournaments = rows;
+          saveLocalTournaments(rows);
+        }
+      }
+    }
+  } catch(e){}
+  renderHomeTournaments();
+}
+
+function populateTournDatalist(){
+  const dl = document.getElementById("admTournPlayersDatalist");
+  if (!dl) return;
+  const list = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+  dl.innerHTML = list.map(p => `<option value="${escapeHtml(p.name)}">`).join("");
+}
+
+function renderTournamentsAdminList(){
+  const listEl = document.getElementById("admTournList");
+  if (!listEl) return;
+  if (!_tournaments.length){
+    listEl.innerHTML = `<div style="text-align:center;color:#94a3b8;font-size:.82rem;padding:1rem;border:1px dashed rgba(148,163,184,.25);border-radius:12px">Aún no hay torneos creados.</div>`;
+    return;
+  }
+  const sorted = _tournaments.slice().sort((a, b) => String(b.event_date || "").localeCompare(String(a.event_date || "")));
+  listEl.innerHTML = sorted.map(t => `
+    <div style="background:rgba(16,11,34,.82);border:1px solid rgba(167,139,250,.28);border-radius:12px;padding:.7rem .85rem;margin-bottom:.55rem;display:flex;align-items:center;justify-content:space-between;gap:.6rem;flex-wrap:wrap">
+      <div>
+        <strong style="color:#fff;font-size:.86rem">${escapeHtml(t.title)}</strong>
+        <div style="font-size:.73rem;color:#cbd5e1">${escapeHtml(t.category || "Otro")}${t.event_date ? " · " + escapeHtml(t.event_date) : ""}</div>
+        <div style="font-size:.72rem;color:#fde68a">🥇 ${escapeHtml(t.top1_name || "—")} · 🥈 ${escapeHtml(t.top2_name || "—")} · 🥉 ${escapeHtml(t.top3_name || "—")}</div>
+      </div>
+      <div style="display:flex;gap:.4rem">
+        <button type="button" class="sub-btn load" data-tedit="${escapeHtml(String(t.id))}">Editar</button>
+        <button type="button" class="sub-btn bad" data-tdel="${escapeHtml(String(t.id))}">Eliminar</button>
+      </div>
+    </div>`).join("");
+
+  listEl.querySelectorAll("[data-tedit]").forEach(b => {
+    b.addEventListener("click", () => {
+      const it = _tournaments.find(x => String(x.id) === String(b.dataset.tedit));
+      if (!it) return;
+      _tournEditingId = it.id;
+      document.getElementById("admTournFormTitle").textContent = "Editando: " + it.title;
+      document.getElementById("admTournName").value = it.title || "";
+      document.getElementById("admTournCat").value = it.category || "Jump";
+      document.getElementById("admTournDate").value = it.event_date || "";
+      document.getElementById("admTournRewards").value = it.rewards || "";
+      document.getElementById("admTournDesc").value = it.description || "";
+      document.getElementById("admTournTop1").value = it.top1_name || "";
+      document.getElementById("admTournTop1Note").value = it.top1_note || "";
+      document.getElementById("admTournTop2").value = it.top2_name || "";
+      document.getElementById("admTournTop2Note").value = it.top2_note || "";
+      document.getElementById("admTournTop3").value = it.top3_name || "";
+      document.getElementById("admTournTop3Note").value = it.top3_note || "";
+      document.getElementById("admTournCancelBtn").classList.remove("hidden");
+    });
+  });
+
+  listEl.querySelectorAll("[data-tdel]").forEach(b => {
+    b.addEventListener("click", async () => {
+      if (isLimitedAdmin()) return;
+      if (!confirm("¿Eliminar este torneo?")) return;
+      const tid = String(b.dataset.tdel);
+      _tournaments = _tournaments.filter(x => String(x.id) !== tid);
+      saveLocalTournaments(_tournaments);
+      try {
+        const { url, key } = sbConfig();
+        if (url && key && adminToken && !tid.startsWith("local_")){
+          await fetch(`${url}/rest/v1/hal_tournaments?id=eq.${encodeURIComponent(tid)}`, {
+            method: "DELETE", headers: { apikey: key, Authorization: "Bearer " + adminToken }
+          });
+        }
+      } catch(e){}
+      renderTournamentsAdminList();
+      renderHomeTournaments();
+      setAdminMsg("adminPanelMsg", "Torneo eliminado.", true);
+    });
+  });
+}
+
+function resetTournForm(){
+  _tournEditingId = null;
+  document.getElementById("admTournFormTitle").textContent = "Crear nuevo torneo";
+  ["admTournName","admTournDate","admTournRewards","admTournDesc","admTournTop1","admTournTop1Note","admTournTop2","admTournTop2Note","admTournTop3","admTournTop3Note"].forEach(id => {
+    const el = document.getElementById(id); if (el) el.value = "";
+  });
+  document.getElementById("admTournCancelBtn").classList.add("hidden");
+}
+
+function loadTournamentsAdmin(){
+  populateTournDatalist();
+  const titleInp = document.getElementById("admTournSectionTitleInput");
+  if (titleInp) titleInp.value = getTournSectionTitle();
+  renderTournamentsAdminList();
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  // Wire Home inline quick-bar buttons
+  const hqMis = document.getElementById("hqMissionsBtn");
+  if (hqMis) hqMis.addEventListener("click", () => {
+    const fab = document.getElementById("missionsFab");
+    if (fab) fab.click();
+  });
+  const hqTag = document.getElementById("hqTagsBtn");
+  if (hqTag) hqTag.addEventListener("click", () => {
+    const tb = document.getElementById("tagsSideBtn");
+    if (tb) tb.click();
+  });
+  const hqRul = document.getElementById("hqRouletteBtn");
+  if (hqRul) hqRul.addEventListener("click", () => {
+    if (typeof openRouletteModal === "function") openRouletteModal();
+  });
+
+  const sel = document.getElementById("homeTournSelect");
+  if (sel) sel.addEventListener("change", () => {
+    _tournSelectedId = sel.value || "";
+    renderHomeTournaments();
+  });
+
+  const saveTitleBtn = document.getElementById("admTournSaveTitleBtn");
+  if (saveTitleBtn) saveTitleBtn.addEventListener("click", () => {
+    if (isLimitedAdmin()) return;
+    const val = (document.getElementById("admTournSectionTitleInput").value || "").trim() || "Torneos y Podios";
+    try { localStorage.setItem(TOURN_TITLE_KEY, val); } catch(e){}
+    renderHomeTournaments();
+    setAdminMsg("adminPanelMsg", `Título actualizado a "${val}".`, true);
+  });
+
+  const cancelBtn = document.getElementById("admTournCancelBtn");
+  if (cancelBtn) cancelBtn.addEventListener("click", resetTournForm);
+
+  const saveBtn = document.getElementById("admTournSaveBtn");
+  if (saveBtn) saveBtn.addEventListener("click", async () => {
+    if (isLimitedAdmin()) return setAdminMsg("adminPanelMsg", "Solo el Owner puede gestionar torneos.", false);
+    const title = (document.getElementById("admTournName").value || "").trim();
+    if (!title) return setAdminMsg("adminPanelMsg", "Escribe el nombre del torneo.", false);
+    const payload = {
+      title,
+      category: document.getElementById("admTournCat").value || "Otro",
+      event_date: document.getElementById("admTournDate").value || new Date().toISOString().slice(0, 10),
+      description: (document.getElementById("admTournDesc").value || "").trim(),
+      rewards: (document.getElementById("admTournRewards").value || "").trim(),
+      top1_name: (document.getElementById("admTournTop1").value || "").trim(),
+      top1_note: (document.getElementById("admTournTop1Note").value || "").trim(),
+      top2_name: (document.getElementById("admTournTop2").value || "").trim(),
+      top2_note: (document.getElementById("admTournTop2Note").value || "").trim(),
+      top3_name: (document.getElementById("admTournTop3").value || "").trim(),
+      top3_note: (document.getElementById("admTournTop3Note").value || "").trim()
+    };
+
+    const existingId = _tournEditingId;
+    let savedRow = { id: existingId || ("local_" + Date.now()), ...payload };
+    let synced = false;
+    try {
+      const { url, key } = sbConfig();
+      if (url && key && adminToken){
+        const isUpdate = !!existingId && !String(existingId).startsWith("local_");
+        const res = await fetch(
+          isUpdate ? `${url}/rest/v1/hal_tournaments?id=eq.${encodeURIComponent(existingId)}` : `${url}/rest/v1/hal_tournaments`,
+          {
+            method: isUpdate ? "PATCH" : "POST",
+            headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + adminToken, Prefer: "return=representation" },
+            body: JSON.stringify(payload)
+          }
+        );
+        if (res.ok){
+          const rows = await res.json();
+          if (Array.isArray(rows) && rows[0]) savedRow = rows[0];
+          synced = true;
+        }
+      }
+    } catch(e){}
+
+    if (existingId){
+      const idx = _tournaments.findIndex(x => String(x.id) === String(existingId));
+      if (idx >= 0) _tournaments[idx] = savedRow;
+      else _tournaments.unshift(savedRow);
+    } else {
+      _tournaments.unshift(savedRow);
+    }
+    saveLocalTournaments(_tournaments);
+    _tournSelectedId = String(savedRow.id);
+    resetTournForm();
+    renderTournamentsAdminList();
+    renderHomeTournaments();
+    setAdminMsg("adminPanelMsg", synced ? "Torneo guardado y sincronizado en Supabase." : "Torneo guardado localmente (crea la tabla hal_tournaments para sincronizar entre dispositivos).", true);
+  });
+
+  loadTournaments();
 });
 
 /* ================= HISTORIAL DE ACTIVIDAD DE MODERADORES (hal_mod_logs) ================= */
