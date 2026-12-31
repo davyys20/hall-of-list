@@ -2284,6 +2284,115 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
 @media (max-width:480px){
   .dp-flag-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
+
+/* ===== Buzón de Notificaciones + Badge NEW (3 días) ===== */
+.disc-user-chip{ position:relative; }
+.disc-notif-dot{
+  position:absolute; top:-4px; right:-4px;
+  width:11px; height:11px; border-radius:50%;
+  background:#ef4444; border:2px solid #090d1a;
+  box-shadow:0 0 8px rgba(239,68,68,.9);
+  animation:halPulseDot 1.6s ease-in-out infinite;
+  pointer-events:none; z-index:4;
+}
+.disc-notif-dot.hidden{ display:none !important; }
+@keyframes halPulseDot{
+  0%,100%{ transform:scale(1); box-shadow:0 0 6px rgba(239,68,68,.75); }
+  50%{ transform:scale(1.18); box-shadow:0 0 12px rgba(239,68,68,1); }
+}
+.dp-tabs{
+  display:flex; gap:.45rem; margin-bottom:.75rem;
+  background:rgba(255,255,255,.04); padding:.25rem;
+  border-radius:11px; border:1px solid rgba(167,139,250,.22);
+}
+.dp-tab{
+  flex:1; border:none; background:transparent; color:#cbd5e1;
+  font-size:.8rem; font-weight:800; padding:.46rem .6rem;
+  border-radius:9px; cursor:pointer; transition:.18s ease;
+  display:flex; align-items:center; justify-content:center; gap:.35rem;
+}
+.dp-tab.active{
+  background:linear-gradient(135deg,rgba(99,102,241,.42),rgba(0,229,255,.26));
+  color:#fff; box-shadow:0 2px 10px rgba(99,102,241,.28);
+}
+.dp-tab-badge{
+  background:#ef4444; color:#fff; font-size:.66rem; font-weight:900;
+  padding:.08rem .42rem; border-radius:999px; line-height:1.25;
+}
+.dp-inbox-note{
+  font-size:.73rem; color:#94a3b8; margin-bottom:.6rem;
+  padding:.42rem .62rem; border-radius:9px;
+  background:rgba(255,255,255,.04); border:1px solid rgba(148,163,184,.18);
+}
+.dp-inbox-list{
+  display:flex; flex-direction:column; gap:.52rem;
+  max-height:310px; overflow-y:auto; padding-right:.15rem;
+}
+.dp-notif-item{
+  background:rgba(15,23,42,.85); border:1px solid rgba(148,163,184,.2);
+  border-left:3.5px solid #6366f1; border-radius:12px; padding:.68rem .78rem;
+}
+.dp-notif-item.unread{
+  border-color:rgba(248,113,113,.45); border-left-color:#ef4444;
+  background:rgba(40,16,28,.55);
+}
+.dp-notif-item.kind-level{ border-left-color:#fbbf24; }
+.dp-notif-item.kind-info{ border-left-color:#22d3ee; }
+.dp-notif-top{
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem;
+  margin-bottom:.25rem; flex-wrap:wrap;
+}
+.dp-notif-kind{
+  font-size:.66rem; font-weight:900; text-transform:uppercase; letter-spacing:.4px;
+  padding:.12rem .48rem; border-radius:999px;
+  background:rgba(239,68,68,.2); color:#fca5a5;
+}
+.dp-notif-item.kind-level .dp-notif-kind{ background:rgba(251,191,36,.18); color:#fde68a; }
+.dp-notif-item.kind-info .dp-notif-kind{ background:rgba(34,211,238,.18); color:#67e8f9; }
+.dp-notif-date{ font-size:.66rem; color:#94a3b8; }
+.dp-notif-title{ font-size:.82rem; font-weight:800; color:#f1f5f9; margin-bottom:.18rem; }
+.dp-notif-reason{
+  font-size:.76rem; color:#cbd5e1; line-height:1.4;
+  background:rgba(255,255,255,.04); border-radius:8px; padding:.38rem .52rem; margin-top:.22rem;
+}
+.sub-btn.more{
+  background:rgba(148,163,184,.16); color:#e2e8f0; border:1px solid rgba(148,163,184,.35);
+  font-weight:900; min-width:34px; padding:.36rem .56rem;
+}
+.sub-btn.more:hover{ background:rgba(99,102,241,.28); border-color:rgba(129,140,248,.6); }
+.sub-rej-more{
+  width:100%; margin-top:.45rem; padding:.62rem .72rem;
+  border-radius:11px; background:rgba(30,15,24,.72);
+  border:1px solid rgba(248,113,113,.35);
+  display:flex; flex-direction:column; gap:.45rem;
+}
+.sub-rej-more.hidden{ display:none !important; }
+.sub-rej-chk{
+  display:flex; align-items:center; gap:.45rem; font-size:.76rem;
+  font-weight:700; color:#f1f5f9; cursor:pointer;
+}
+.sub-rej-input{
+  width:100%; font-size:.78rem; padding:.42rem .58rem; border-radius:8px;
+  background:rgba(9,13,26,.85); border:1px solid rgba(148,163,184,.32); color:#fff;
+}
+.hal-new-badge{
+  position:absolute; top:8px; right:8px; z-index:5;
+  background:linear-gradient(135deg,#06b6d4 0%,#6366f1 55%,#ec4899 100%);
+  color:#fff; font-size:.63rem; font-weight:900; letter-spacing:.7px;
+  padding:.18rem .52rem; border-radius:999px;
+  box-shadow:0 0 12px rgba(99,102,241,.55), 0 2px 6px rgba(0,0,0,.45);
+  border:1px solid rgba(255,255,255,.32);
+  text-transform:uppercase; pointer-events:none;
+  animation:halNewGlow 2.4s ease-in-out infinite;
+}
+@keyframes halNewGlow{
+  0%,100%{ filter:brightness(1); transform:scale(1); }
+  50%{ filter:brightness(1.18); transform:scale(1.04); }
+}
+@media (max-width:720px){
+  .hal-new-badge{ top:6px; right:6px; font-size:.58rem; padding:.14rem .42rem; }
+}
+
 </style>
 </head>
 <body>
@@ -2317,6 +2426,7 @@ footer{border-top:1px solid var(--border-soft);text-align:center;padding:1.8rem 
       <button class="disc-user-chip hidden" id="discUserBtn" type="button" title="Mi perfil de Discord">
         <img id="discUserBtnAv" src="" alt="">
         <span id="discUserBtnName">Perfil</span>
+        <span class="disc-notif-dot hidden" id="discUserNotifDot" aria-label="Notificaciones sin leer"></span>
       </button>
     </div>
   </div>
@@ -3906,6 +4016,41 @@ document.querySelectorAll("[data-goto]").forEach(btn => {
 });
 
 /* ================= LISTAS ================= */
+
+/* ===== Badge NEW (3 días) ===== */
+const NEW_BADGE_MS = 3 * 24 * 60 * 60 * 1000;
+const ITEM_ADDED_KEY = "hal_item_added_at_v1";
+function readItemAddedMap(){
+  try { return JSON.parse(localStorage.getItem(ITEM_ADDED_KEY) || "{}") || {}; } catch(e){ return {}; }
+}
+function saveItemAddedAt(listType, name, ts){
+  try {
+    const m = readItemAddedMap();
+    m[`${String(listType || "levels")}:${normName(name || "")}`] = Number(ts || Date.now());
+    localStorage.setItem(ITEM_ADDED_KEY, JSON.stringify(m));
+  } catch(e){}
+}
+function getItemCreatedTs(item, fallbackType){
+  if (!item) return 0;
+  if (item.createdAt){
+    const parsed = Date.parse(item.createdAt);
+    if (!Number.isNaN(parsed) && parsed > 0) return parsed;
+  }
+  const m = readItemAddedMap();
+  const lt = item.listType || fallbackType || "levels";
+  const k = `${String(lt)}:${normName(item.name || "")}`;
+  return Number(m[k] || 0);
+}
+function isItemNew(item, fallbackType){
+  const ts = getItemCreatedTs(item, fallbackType);
+  if (!ts) return false;
+  const age = Date.now() - ts;
+  return age >= -60000 && age < NEW_BADGE_MS;
+}
+function newBadgeHtml(item, fallbackType){
+  return isItemNew(item, fallbackType) ? `<span class="hal-new-badge">NEW</span>` : "";
+}
+
 function renderLevels(filter){
   const box = document.getElementById("levelsContainer");
   const q = (filter || "").trim().toLowerCase();
@@ -3919,7 +4064,7 @@ function renderLevels(filter){
     card.className = "card";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = l.thumbnail ? escapeHtml(l.thumbnail) : makeThumb(l.name, idx);
-    card.innerHTML = `<div class="rank">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(l.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(l.name)}</div><div class="card-meta">${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> · Verificador: ${escapeHtml(l.verifier)} · <span class="pts">${Number(l.points || 0).toFixed(2)} pts</span></div></div>`;
+    card.innerHTML = `${newBadgeHtml(l, "levels")}<div class="rank">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(l.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(l.name)}</div><div class="card-meta">${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> · Verificador: ${escapeHtml(l.verifier)} · <span class="pts">${Number(l.points || 0).toFixed(2)} pts</span></div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(l, pos, "levels"); });
     box.appendChild(card);
@@ -3941,7 +4086,7 @@ function renderChallenges(filter){
     card.className = "card card-challenge";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = c.thumbnail ? escapeHtml(c.thumbnail) : makeThumb(c.name, idx);
-    card.innerHTML = `<div class="rank rank-challenge">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(c.name)}</div><div class="card-meta">${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> · Verificador: ${escapeHtml(c.verifier)} · <span class="pts">${Number(c.points || 0).toFixed(2)} pts</span></div></div>`;
+    card.innerHTML = `${newBadgeHtml(c, "challenges")}<div class="rank rank-challenge">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(c.name)}</div><div class="card-meta">${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> · Verificador: ${escapeHtml(c.verifier)} · <span class="pts">${Number(c.points || 0).toFixed(2)} pts</span></div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(c, pos, "challenges"); });
     box.appendChild(card);
@@ -3963,7 +4108,7 @@ function renderImpossible(filter){
     card.className = "card card-impossible";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = item.thumbnail ? escapeHtml(item.thumbnail) : makeThumb(item.name, idx);
-    card.innerHTML = `<div class="rank rank-impossible">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(item.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-meta">${diffChip(item)} Creador: <span class="creator">${escapeHtml(item.creator)}</span> · Verificador: ${escapeHtml(item.verifier)}${Number(item.points) > 0 ? ` · <span class="pts">${Number(item.points).toFixed(2)} pts</span>` : ""}</div></div>`;
+    card.innerHTML = `${newBadgeHtml(item, "impossible")}<div class="rank rank-impossible">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(item.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-meta">${diffChip(item)} Creador: <span class="creator">${escapeHtml(item.creator)}</span> · Verificador: ${escapeHtml(item.verifier)}${Number(item.points) > 0 ? ` · <span class="pts">${Number(item.points).toFixed(2)} pts</span>` : ""}</div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(item, pos, "impossible"); });
     box.appendChild(card);
@@ -4315,7 +4460,7 @@ async function loadFromSupabase(){
         diff: row.diff || "hard", thumbnail: row.thumbnail || "", points: Number(row.points || 0),
         difficulty: Number(row.difficulty || 0), videoId: row.video_id || "", levelId: row.level_id || "",
         duration: row.duration || "00:00", objects: row.objects || "", startDate: row.start_date || "",
-        days: Number(row.days || 7), records: Array.isArray(row.records) ? row.records : []
+        days: Number(row.days || 7), createdAt: row.created_at || "", listType: row.list_type || "", records: Array.isArray(row.records) ? row.records : []
       });
       levelsData = items.filter(r => r.list_type === "levels").map(mapItem);
       layoutsData = items.filter(r => r.list_type === "layouts").map(mapItem);
@@ -4653,6 +4798,7 @@ document.getElementById("admSaveItemBtn").addEventListener("click", async () => 
       body:JSON.stringify(payload)
     });
     if (!res.ok) await throwSbError(res, "No se pudo guardar.");
+    if (!editingItemState) saveItemAddedAt(list_type, name, Date.now());
     if (keyChanged){
       await fetch(`${url}/rest/v1/hal_items?list_type=eq.${encodeURIComponent(editingItemState.listType)}&name=eq.${encodeURIComponent(editingItemState.origName)}`, {
         method:"DELETE", headers:{ apikey:key, Authorization:"Bearer " + adminToken }
@@ -5938,13 +6084,15 @@ async function updateSubmissionStatus(id, status){
   } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
 }
 
-async function deleteSubmission(id){
+async function deleteSubmission(id, opts){
+  const notify = !opts || opts.notify !== false;
+  const reason = (opts && opts.reason) ? String(opts.reason).trim() : "";
   const target = (submissionsData || []).find(x => String(x.id) === String(id));
   if (target && isLimitedAdmin() && isModProtectedName(target.player_name)){
     setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden eliminar envíos de Xnexis o EllenJGD.", false);
     return false;
   }
-  if (!confirm("¿Rechazar y eliminar este envío permanentemente?")) return false;
+  if (!opts && !confirm("¿Rechazar y eliminar este envío permanentemente? (Se notificará al jugador en su buzón)")) return false;
   const { url, key } = sbConfig();
   try {
     const res = await fetch(`${url}/rest/v1/hal_submissions?id=eq.${id}`, {
@@ -5956,7 +6104,15 @@ async function deleteSubmission(id){
       try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
       throw new Error(`No se pudo eliminar el envío (HTTP ${res.status})${detail ? ": " + detail : "."}`);
     }
-    setAdminMsg("adminPanelMsg", "Envío rechazado y eliminado correctamente.", true);
+    if (notify && target && target.player_name){
+      await sendPlayerNotificationByName(
+        target.player_name,
+        "record_rejected",
+        `Récord rechazado: ${target.level_name || "Nivel"}`,
+        reason || "Tu récord fue rechazado."
+      );
+    }
+    setAdminMsg("adminPanelMsg", notify ? "Envío rechazado, eliminado y jugador notificado en su buzón." : "Envío rechazado y eliminado correctamente.", true);
     await loadSubmissions();
     return true;
   } catch(err){
@@ -6024,8 +6180,14 @@ function renderSubmissionsAdmin(){
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>`}
-        <button type="button" class="sub-btn bad" data-sub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
+        <button type="button" class="sub-btn bad" data-sub-rejdel="${s.id}">✕ Rechazar y Notificar</button>
+        <button type="button" class="sub-btn more" data-sub-rejmore="${s.id}" title="Escribir razón del rechazo">＋</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
+      </div>
+      <div class="sub-rej-more hidden" id="subRejBox-${s.id}">
+        <label class="sub-rej-chk"><input type="checkbox" id="subRejNotify-${s.id}" checked> Notificar al jugador en su buzón</label>
+        <input type="text" class="sub-rej-input" id="subRejReason-${s.id}" maxlength="400" placeholder="Razón (opcional): ej. falta vídeo o clic no audible...">
+        <button type="button" class="sub-btn bad" data-sub-rejsend="${s.id}">Confirmar rechazo y enviar</button>
       </div>
     </div>`;
   }).join("");
@@ -6033,6 +6195,23 @@ function renderSubmissionsAdmin(){
   listEl.querySelectorAll("[data-sub-ok]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subOk, "approved")));
   listEl.querySelectorAll("[data-sub-pub]").forEach(b => b.addEventListener("click", () => publishAndRemoveRecordSub(b.dataset.subPub)));
   listEl.querySelectorAll("[data-sub-bad]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subBad, "rejected")));
+  listEl.querySelectorAll("[data-sub-rejmore]").forEach(b => b.addEventListener("click", () => {
+    const box = document.getElementById("subRejBox-" + b.dataset.subRejmore);
+    if (box) box.classList.toggle("hidden");
+  }));
+  listEl.querySelectorAll("[data-sub-rejsend]").forEach(b => b.addEventListener("click", async () => {
+    const sid = b.dataset.subRejsend;
+    const it = (submissionsData || []).find(x => String(x.id) === String(sid));
+    if (it && isLimitedAdmin() && isModProtectedName(it.player_name)){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar envíos de Xnexis o EllenJGD.", false);
+    }
+    const notifyEl = document.getElementById("subRejNotify-" + sid);
+    const reasonEl = document.getElementById("subRejReason-" + sid);
+    const ok = await deleteSubmission(sid, { notify: notifyEl ? notifyEl.checked : true, reason: reasonEl ? reasonEl.value : "" });
+    if (ok && it && isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("rechazo", `Rechazó récord de ${it.player_name} en ${it.level_name}`);
+    }
+  }));
   listEl.querySelectorAll("[data-sub-rejdel]").forEach(b => b.addEventListener("click", async () => {
     const it = (submissionsData || []).find(x => String(x.id) === String(b.dataset.subRejdel));
     if (it && isLimitedAdmin() && isModProtectedName(it.player_name)){
@@ -6319,13 +6498,15 @@ async function updateLevelSubStatus(id, status){
   } catch(err){ setAdminMsg("adminPanelMsg", err.message, false); }
 }
 
-async function deleteLevelSub(id){
+async function deleteLevelSub(id, opts){
+  const notify = !opts || opts.notify !== false;
+  const reason = (opts && opts.reason) ? String(opts.reason).trim() : "";
   const target = (levelSubmissionsData || []).find(x => String(x.id) === String(id));
   if (target && isLimitedAdmin() && (isModProtectedName(target.creator_name) || isModProtectedName(target.verifier_name))){
     setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden eliminar niveles de Xnexis o EllenJGD.", false);
     return false;
   }
-  if (!confirm("¿Rechazar y eliminar este envío de nivel permanentemente?")) return false;
+  if (!opts && !confirm("¿Rechazar y eliminar este envío de nivel permanentemente? (Se notificará al jugador en su buzón)")) return false;
   const { url, key } = sbConfig();
   try {
     const res = await fetch(`${url}/rest/v1/hal_level_submissions?id=eq.${id}`, {
@@ -6337,7 +6518,16 @@ async function deleteLevelSub(id){
       try { const j = await res.json(); detail = j.message || j.error || ""; } catch(e){}
       throw new Error(`No se pudo eliminar el nivel (HTTP ${res.status})${detail ? ": " + detail : "."}`);
     }
-    setAdminMsg("adminPanelMsg", "Envío de nivel rechazado y eliminado correctamente.", true);
+    const recipient = target ? (target.verifier_name || target.creator_name || "") : "";
+    if (notify && recipient){
+      await sendPlayerNotificationByName(
+        recipient,
+        "level_rejected",
+        `Nivel rechazado: ${target.level_name || "Nivel"}`,
+        reason || "Tu nivel fue rechazado."
+      );
+    }
+    setAdminMsg("adminPanelMsg", notify ? "Nivel rechazado, eliminado y jugador notificado en su buzón." : "Envío de nivel rechazado y eliminado correctamente.", true);
     await loadLevelSubmissions();
     return true;
   } catch(err){
@@ -6410,14 +6600,37 @@ function renderLevelSubmissionsAdmin(){
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
         <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
-        <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar y Eliminar</button>
+        <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar nivel y Notificar</button>
+        <button type="button" class="sub-btn more" data-lsub-rejmore="${s.id}" title="Escribir razón del rechazo">＋</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
+      </div>
+      <div class="sub-rej-more hidden" id="lsubRejBox-${s.id}">
+        <label class="sub-rej-chk"><input type="checkbox" id="lsubRejNotify-${s.id}" checked> Notificar al jugador en su buzón</label>
+        <input type="text" class="sub-rej-input" id="lsubRejReason-${s.id}" maxlength="400" placeholder="Razón (opcional): ej. falta verificación o ID incorrecto...">
+        <button type="button" class="sub-btn bad" data-lsub-rejsend="${s.id}">Confirmar rechazo y enviar</button>
       </div>
     </div>`;
   }).join("");
 
   listEl.querySelectorAll("[data-lsub-ok]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubOk, "approved")));
   listEl.querySelectorAll("[data-lsub-bad]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubBad, "rejected")));
+  listEl.querySelectorAll("[data-lsub-rejmore]").forEach(b => b.addEventListener("click", () => {
+    const box = document.getElementById("lsubRejBox-" + b.dataset.lsubRejmore);
+    if (box) box.classList.toggle("hidden");
+  }));
+  listEl.querySelectorAll("[data-lsub-rejsend]").forEach(b => b.addEventListener("click", async () => {
+    const sid = b.dataset.lsubRejsend;
+    const it = (levelSubmissionsData || []).find(x => String(x.id) === String(sid));
+    if (it && isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
+      return setAdminMsg("adminPanelMsg", "Bloqueado: los moderadores no pueden gestionar niveles de Xnexis o EllenJGD.", false);
+    }
+    const notifyEl = document.getElementById("lsubRejNotify-" + sid);
+    const reasonEl = document.getElementById("lsubRejReason-" + sid);
+    const ok = await deleteLevelSub(sid, { notify: notifyEl ? notifyEl.checked : true, reason: reasonEl ? reasonEl.value : "" });
+    if (ok && it && isLimitedAdmin() && typeof logModAction === "function"){
+      logModAction("rechazo", `Rechazó nivel ${it.level_name}`);
+    }
+  }));
   listEl.querySelectorAll("[data-lsub-rejdel]").forEach(b => b.addEventListener("click", async () => {
     const it = (levelSubmissionsData || []).find(x => String(x.id) === String(b.dataset.lsubRejdel));
     if (it && isLimitedAdmin() && (isModProtectedName(it.creator_name) || isModProtectedName(it.verifier_name))){
@@ -7695,6 +7908,176 @@ function setLocalNameChangeTs(uid, ts){
   try { localStorage.setItem("hal_name_chg_" + uid, String(ts)); } catch(e){}
 }
 
+
+/* ===== Buzón de Notificaciones (public.player_notifications) ===== */
+const HAL_NOTIF_LOCAL_KEY = "hal_notifications_v1";
+let _myNotifs = [];
+let _myUnreadNotifCount = 0;
+
+function readLocalNotifs(){
+  try { const a = JSON.parse(localStorage.getItem(HAL_NOTIF_LOCAL_KEY) || "[]"); return Array.isArray(a) ? a : []; } catch(e){ return []; }
+}
+function saveLocalNotifs(arr){
+  try { localStorage.setItem(HAL_NOTIF_LOCAL_KEY, JSON.stringify((arr || []).slice(0, 120))); } catch(e){}
+}
+function updateDiscNotifDot(){
+  const dot = document.getElementById("discUserNotifDot");
+  if (!dot) return;
+  if (_discSession && _discSession.user && _myUnreadNotifCount > 0){
+    dot.classList.remove("hidden");
+  } else {
+    dot.classList.add("hidden");
+  }
+}
+async function loadMyNotifications(){
+  if (!_discSession || !_discSession.user || !_discSession.user.id){
+    _myNotifs = [];
+    _myUnreadNotifCount = 0;
+    updateDiscNotifDot();
+    return [];
+  }
+  const uid = _discSession.user.id;
+  const lpName = _discLinkedPlayer ? normName(_discLinkedPlayer.name) : "";
+  let remote = [];
+  try {
+    const { url, key } = sbConfig();
+    if (url && key){
+      const res = await fetch(`${url}/rest/v1/player_notifications?select=*&player_id=eq.${encodeURIComponent(uid)}&order=created_at.desc&limit=40`, {
+        headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token }
+      });
+      if (res.ok){
+        const rows = await res.json();
+        if (Array.isArray(rows)) remote = rows;
+      }
+    }
+  } catch(e){}
+  const local = readLocalNotifs().filter(n =>
+    (n.player_id && String(n.player_id) === String(uid)) ||
+    (lpName && n.player_name_norm && n.player_name_norm === lpName)
+  );
+  const seen = new Set();
+  const merged = [];
+  remote.concat(local).forEach(n => {
+    const k = n.id || `${n.kind}|${n.title}|${n.created_at}`;
+    if (seen.has(k)) return;
+    seen.add(k);
+    merged.push(n);
+  });
+  merged.sort((a, b) => Date.parse(b.created_at || 0) - Date.parse(a.created_at || 0));
+  _myNotifs = merged;
+  _myUnreadNotifCount = merged.filter(n => !n.is_read).length;
+  updateDiscNotifDot();
+  return merged;
+}
+async function markAllMyNotificationsRead(){
+  if (!_discSession || !_discSession.user || !_discSession.user.id) return;
+  const uid = _discSession.user.id;
+  const lpName = _discLinkedPlayer ? normName(_discLinkedPlayer.name) : "";
+  try {
+    const { url, key } = sbConfig();
+    if (url && key){
+      await fetch(`${url}/rest/v1/player_notifications?player_id=eq.${encodeURIComponent(uid)}&is_read=eq.false`, {
+        method: "PATCH",
+        headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token, "Content-Type": "application/json" },
+        body: JSON.stringify({ is_read: true })
+      });
+    }
+  } catch(e){}
+  const local = readLocalNotifs().map(n => {
+    const mine = (n.player_id && String(n.player_id) === String(uid)) || (lpName && n.player_name_norm && n.player_name_norm === lpName);
+    return mine ? Object.assign({}, n, { is_read: true }) : n;
+  });
+  saveLocalNotifs(local);
+  _myNotifs = _myNotifs.map(n => Object.assign({}, n, { is_read: true }));
+  _myUnreadNotifCount = 0;
+  updateDiscNotifDot();
+}
+async function sendPlayerNotificationByName(playerName, kind, title, reason){
+  const cleanName = String(playerName || "").trim();
+  if (!cleanName) return false;
+  const norm = normName(cleanName);
+  const cleanReason = String(reason || "").trim();
+  let ownerId = null;
+  try {
+    const hitLocal = (playersData || []).find(p => normName(p.name) === norm && p.owner_id);
+    if (hitLocal && hitLocal.owner_id) ownerId = hitLocal.owner_id;
+  } catch(e){}
+  const { url, key } = sbConfig();
+  if (!ownerId && url && key){
+    try {
+      const pr = await fetch(`${url}/rest/v1/hal_players?select=owner_id,name&limit=200`, {
+        headers: adminToken ? { apikey: key, Authorization: "Bearer " + adminToken } : { apikey: key }
+      });
+      if (pr.ok){
+        const rows = await pr.json();
+        const hit = (rows || []).find(r => normName(r.name) === norm && r.owner_id);
+        if (hit) ownerId = hit.owner_id;
+      }
+    } catch(e){}
+  }
+  const nowIso = new Date().toISOString();
+  let sentRemote = false;
+  if (ownerId && url && key && adminToken){
+    try {
+      const r = await fetch(`${url}/rest/v1/player_notifications`, {
+        method: "POST",
+        headers: { apikey: key, Authorization: "Bearer " + adminToken, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify({
+          player_id: ownerId,
+          kind: kind || "info",
+          title: String(title || "Notificación").slice(0, 140),
+          reason: cleanReason ? cleanReason.slice(0, 500) : null,
+          is_read: false
+        })
+      });
+      if (r.ok) sentRemote = true;
+    } catch(e){}
+  }
+  if (!sentRemote){
+    const arr = readLocalNotifs();
+    arr.unshift({
+      id: "loc_" + Date.now() + "_" + Math.random().toString(36).slice(2, 7),
+      player_id: ownerId || null,
+      player_name_norm: norm,
+      kind: kind || "info",
+      title: String(title || "Notificación").slice(0, 140),
+      reason: cleanReason || null,
+      is_read: false,
+      created_at: nowIso
+    });
+    saveLocalNotifs(arr);
+  }
+  return sentRemote;
+}
+function formatNotifDate(iso){
+  try {
+    const d = new Date(iso);
+    if (Number.isNaN(d.getTime())) return "";
+    return d.toLocaleDateString("es-ES", { day:"2-digit", month:"short" }) + " · " + d.toLocaleTimeString("es-ES", { hour:"2-digit", minute:"2-digit" });
+  } catch(e){ return ""; }
+}
+function renderInboxHtml(notifs){
+  const arr = Array.isArray(notifs) ? notifs : [];
+  if (!arr.length){
+    return `<div class="dp-inbox-note">Solo lectura — no se puede responder a estos mensajes.</div><div style="text-align:center;color:#94a3b8;font-size:.82rem;padding:1.2rem .5rem">📭 Tu buzón está vacío.</div>`;
+  }
+  const items = arr.map(n => {
+    const k = String(n.kind || "info");
+    const kCls = k === "level_rejected" ? "kind-level" : (k === "info" ? "kind-info" : "");
+    const kLbl = k === "level_rejected" ? "Nivel rechazado" : (k === "record_rejected" ? "Récord rechazado" : "Aviso");
+    const reasonTxt = n.reason && String(n.reason).trim() ? escapeHtml(n.reason) : "Simplemente fue rechazado.";
+    return `<div class="dp-notif-item ${kCls} ${n.is_read ? "" : "unread"}">
+      <div class="dp-notif-top">
+        <span class="dp-notif-kind">${kLbl}</span>
+        <span class="dp-notif-date">${escapeHtml(formatNotifDate(n.created_at))}</span>
+      </div>
+      <div class="dp-notif-title">${escapeHtml(n.title || "Notificación")}</div>
+      <div class="dp-notif-reason">${reasonTxt}</div>
+    </div>`;
+  }).join("");
+  return `<div class="dp-inbox-note">Solo lectura — no se puede responder a estos mensajes.</div><div class="dp-inbox-list">${items}</div>`;
+}
+
 function updateDiscAuthUI(){
   const loginBtn = document.getElementById("discLoginBtn");
   const userBtn = document.getElementById("discUserBtn");
@@ -7714,6 +8097,7 @@ function updateDiscAuthUI(){
     loginBtn.classList.remove("hidden");
     userBtn.classList.add("hidden");
   }
+  updateDiscNotifDot();
 }
 
 async function fetchLinkedPlayerRow(){
@@ -7730,6 +8114,7 @@ async function fetchLinkedPlayerRow(){
       if (Array.isArray(rows) && rows[0]) _discLinkedPlayer = rows[0];
     }
   } catch(e){}
+  await loadMyNotifications();
   updateDiscAuthUI();
   return _discLinkedPlayer;
 }
@@ -7836,7 +8221,14 @@ async function openDiscProfileModal(){
       return hit ? `${_flagEmoji(hit[0])} ${hit[1]}` : `${escapeHtml(f)}`;
     };
 
+    const _unreadBadge = _myUnreadNotifCount > 0 ? `<span class="dp-tab-badge" id="dpTabInboxBadge">${_myUnreadNotifCount}</span>` : "";
     body.innerHTML = `
+      <div class="dp-tabs">
+        <button type="button" class="dp-tab active" id="dpTabProfileBtn">👤 Perfil</button>
+        <button type="button" class="dp-tab" id="dpTabInboxBtn">📬 Buzón ${_unreadBadge}</button>
+      </div>
+      <div id="dpPaneInbox" class="hidden">${renderInboxHtml(_myNotifs)}</div>
+      <div id="dpPaneProfile">
       <div class="dp-hero-card">
         <div class="dp-av-wrap" id="dpAvWrap">
           ${_ringHtml}
@@ -7879,7 +8271,28 @@ async function openDiscProfileModal(){
         <button type="button" class="btn btn-ghost" id="dpLogoutBtn" style="padding:.58rem .95rem;font-size:.82rem">Cerrar sesión</button>
       </div>
       <div id="dpMsgBox"></div>
+      </div>
     `;
+    const _tpBtn = document.getElementById("dpTabProfileBtn");
+    const _tiBtn = document.getElementById("dpTabInboxBtn");
+    const _pProf = document.getElementById("dpPaneProfile");
+    const _pInbox = document.getElementById("dpPaneInbox");
+    if (_tpBtn && _tiBtn && _pProf && _pInbox){
+      _tpBtn.addEventListener("click", () => {
+        _tpBtn.classList.add("active"); _tiBtn.classList.remove("active");
+        _pProf.classList.remove("hidden"); _pInbox.classList.add("hidden");
+      });
+      _tiBtn.addEventListener("click", async () => {
+        _tiBtn.classList.add("active"); _tpBtn.classList.remove("active");
+        _pInbox.classList.remove("hidden"); _pProf.classList.add("hidden");
+        _pInbox.innerHTML = renderInboxHtml(_myNotifs);
+        if (_myUnreadNotifCount > 0){
+          await markAllMyNotificationsRead();
+          const bdg = document.getElementById("dpTabInboxBadge");
+          if (bdg) bdg.remove();
+        }
+      });
+    }
 
     if (_frameObj){
       const w = document.getElementById("dpAvWrap");
@@ -8292,7 +8705,7 @@ function renderLayouts(){
     const card = document.createElement("div");
     card.className = "card";
     const thumb = escapeHtml(it.thumbnail || DEFAULT_THUMB || "");
-    card.innerHTML = `<div class="rank-plain">#${idx + 1}</div>${thumb ? `<img class="thumb-sm" src="${thumb}" alt="${escapeHtml(it.name)}" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:10px;flex-shrink:0">` : ""}<div class="card-body"><div class="card-title">${escapeHtml(it.name)}</div><div class="card-meta">Creador: ${escapeHtml(it.creator || "—")} · Verif: ${escapeHtml(it.verifier || "—")} · <span class="pts">${Number(it.points || 0).toLocaleString()} pts</span></div></div>`;
+    card.innerHTML = `${newBadgeHtml(it, "layouts")}<div class="rank-plain">#${idx + 1}</div>${thumb ? `<img class="thumb-sm" src="${thumb}" alt="${escapeHtml(it.name)}" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:10px;flex-shrink:0">` : ""}<div class="card-body"><div class="card-title">${escapeHtml(it.name)}</div><div class="card-meta">Creador: ${escapeHtml(it.creator || "—")} · Verif: ${escapeHtml(it.verifier || "—")} · <span class="pts">${Number(it.points || 0).toLocaleString()} pts</span></div></div>`;
     card.addEventListener("click", () => {
       if (typeof openDetail === "function") openDetail(it, "layouts", idx + 1);
     });
