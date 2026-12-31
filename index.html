@@ -8980,8 +8980,39 @@ async function openDiscProfileModal(){
           <input type="text" id="dpNewName" value="${escapeHtml(dm.name)}">
         </div>
         <div class="admin-field" style="margin-bottom:.65rem">
-          <label for="dpNewFlag">Bandera / País (ej: EC, MX, ES)</label>
-          <input type="text" id="dpNewFlag" value="🌐" maxlength="8">
+          <label for="dpNewFlag">País / Bandera</label>
+          <select id="dpNewFlag" style="width:100%;padding:.52rem .68rem;border-radius:10px;background:#121028;border:1px solid rgba(167,139,250,.38);color:#fff;font-size:.86rem">
+            <option value="🌐">🌐 Global</option>
+            <option value="EC">🇪🇨 Ecuador</option>
+            <option value="MX">🇲🇽 México</option>
+            <option value="AR">🇦🇷 Argentina</option>
+            <option value="CO">🇨🇴 Colombia</option>
+            <option value="CL">🇨🇱 Chile</option>
+            <option value="PE">🇵🇪 Perú</option>
+            <option value="ES">🇪🇸 España</option>
+            <option value="US">🇺🇸 Estados Unidos</option>
+            <option value="BR">🇧🇷 Brasil</option>
+            <option value="VE">🇻🇪 Venezuela</option>
+            <option value="UY">🇺🇾 Uruguay</option>
+            <option value="PY">🇵🇾 Paraguay</option>
+            <option value="BO">🇧🇴 Bolivia</option>
+            <option value="CR">🇨🇷 Costa Rica</option>
+            <option value="PA">🇵🇦 Panamá</option>
+            <option value="GT">🇬🇹 Guatemala</option>
+            <option value="SV">🇸🇻 El Salvador</option>
+            <option value="HN">🇭🇳 Honduras</option>
+            <option value="NI">🇳🇮 Nicaragua</option>
+            <option value="DO">🇩🇴 Rep. Dominicana</option>
+            <option value="CU">🇨🇺 Cuba</option>
+            <option value="PR">🇵🇷 Puerto Rico</option>
+            <option value="CA">🇨🇦 Canadá</option>
+            <option value="FR">🇫🇷 Francia</option>
+            <option value="DE">🇩🇪 Alemania</option>
+            <option value="IT">🇮🇹 Italia</option>
+            <option value="GB">🇬🇧 Reino Unido</option>
+            <option value="JP">🇯🇵 Japón</option>
+            <option value="KR">🇰🇷 Corea del Sur</option>
+          </select>
         </div>
         <button type="button" class="btn btn-primary" id="dpCreateNewBtn" style="width:100%;padding:.56rem 1rem;font-size:.84rem">Crear mi cuenta nueva</button>
         <div style="display:flex;justify-content:space-between;gap:.45rem;margin-top:.75rem;flex-wrap:wrap">
@@ -8996,7 +9027,8 @@ async function openDiscProfileModal(){
       });
       document.getElementById("dpCreateNewBtn").addEventListener("click", async () => {
         const name = (document.getElementById("dpNewName").value || "").trim();
-        const flag = (document.getElementById("dpNewFlag").value || "").trim() || "🌐";
+        const rawFlag = (document.getElementById("dpNewFlag").value || "").trim();
+        const flag = rawFlag ? (rawFlag.length === 2 ? rawFlag.toUpperCase() : rawFlag) : "🌐";
         if (!name) return setDpMsg("Escribe tu nombre de jugador.", false);
         const dup = await isUsernameTakenLive(name, null);
         if (dup){
@@ -9009,7 +9041,7 @@ async function openDiscProfileModal(){
             headers: { "Content-Type": "application/json", apikey: key, Authorization: "Bearer " + _discSession.access_token, Prefer: "return=representation" },
             body: JSON.stringify({
               name, flag, avatar: dm.avatar || "", owner_id: uid,
-              join_date: new Date().toLocaleDateString("es-ES", { day:"2-digit", month:"short", year:"numeric" })
+              join_date: (() => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; })()
             })
           });
           if (!res.ok){
