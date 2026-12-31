@@ -8100,20 +8100,64 @@ function updateDiscAuthUI(){
   updateDiscNotifDot();
 }
 
+async function refreshDiscSession(){
+  if (!_discSession || !_discSession.refresh_token) return false;
+  try {
+    const { url, key } = sbConfig();
+    if (!url || !key) return false;
+    const r = await fetch(`${url}/auth/v1/token?grant_type=refresh_token`, {
+      method: "POST",
+      headers: { apikey: key, "Content-Type": "application/json" },
+      body: JSON.stringify({ refresh_token: _discSession.refresh_token })
+    });
+    if (!r.ok) return false;
+    const j = await r.json();
+    if (j && j.access_token){
+      saveDiscSession({
+        access_token: j.access_token,
+        refresh_token: j.refresh_token || _discSession.refresh_token,
+        user: j.user || _discSession.user
+      });
+      return true;
+    }
+  } catch(e){}
+  return false;
+}
+
 async function fetchLinkedPlayerRow(){
   _discLinkedPlayer = null;
   if (!_discSession || !_discSession.user || !_discSession.user.id) return null;
+  const uid = String(_discSession.user.id);
   try {
     const { url, key } = sbConfig();
-    if (!url || !key) return null;
-    const res = await fetch(`${url}/rest/v1/hal_players?select=*&owner_id=eq.${encodeURIComponent(_discSession.user.id)}&limit=1`, {
-      headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token }
-    });
-    if (res.ok){
-      const rows = await res.json();
-      if (Array.isArray(rows) && rows[0]) _discLinkedPlayer = rows[0];
+    if (url && key){
+      let res = await fetch(`${url}/rest/v1/hal_players?select=*&owner_id=eq.${encodeURIComponent(uid)}&limit=1`, {
+        headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token }
+      });
+      if (res.status === 401 && await refreshDiscSession()){
+        res = await fetch(`${url}/rest/v1/hal_players?select=*&owner_id=eq.${encodeURIComponent(uid)}&limit=1`, {
+          headers: { apikey: key, Authorization: "Bearer " + _discSession.access_token }
+        });
+      }
+      if (res.ok){
+        const rows = await res.json();
+        if (Array.isArray(rows) && rows[0]) _discLinkedPlayer = rows[0];
+      }
+      if (!_discLinkedPlayer){
+        const pubRes = await fetch(`${url}/rest/v1/hal_players?select=*&owner_id=eq.${encodeURIComponent(uid)}&limit=1`, {
+          headers: { apikey: key }
+        });
+        if (pubRes.ok){
+          const pubRows = await pubRes.json();
+          if (Array.isArray(pubRows) && pubRows[0]) _discLinkedPlayer = pubRows[0];
+        }
+      }
     }
   } catch(e){}
+  if (!_discLinkedPlayer && Array.isArray(playersData)){
+    const memHit = playersData.find(p => p && p.owner_id && String(p.owner_id) === uid);
+    if (memHit) _discLinkedPlayer = memHit;
+  }
   await loadMyNotifications();
   updateDiscAuthUI();
   return _discLinkedPlayer;
@@ -8131,6 +8175,7 @@ async function handleDiscordRedirect(){
   if (hash.includes("access_token=")){
     const params = new URLSearchParams(hash.replace(/^#/, ""));
     const access_token = params.get("access_token");
+    const refresh_token = params.get("refresh_token") || "";
     if (access_token){
       try {
         const { url, key } = sbConfig();
@@ -8139,7 +8184,7 @@ async function handleDiscordRedirect(){
         });
         if (uRes.ok){
           const user = await uRes.json();
-          saveDiscSession({ access_token, user });
+          saveDiscSession({ access_token, refresh_token, user });
         }
       } catch(e){}
       try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch(e){}
@@ -8155,9 +8200,10 @@ async function handleDiscordRedirect(){
         });
         if (uRes.ok){
           const user = await uRes.json();
-          saveDiscSession({ access_token: saved.access_token, user });
+          saveDiscSession({ access_token: saved.access_token, refresh_token: saved.refresh_token || "", user });
         } else if (uRes.status === 401){
-          saveDiscSession(null);
+          const refreshed = await refreshDiscSession();
+          if (!refreshed) saveDiscSession(null);
         }
       } catch(e){}
     }
