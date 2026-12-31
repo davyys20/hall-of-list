@@ -2524,6 +2524,88 @@ main, section, .hero-gsv, .faces-carousel{
   }
 }
 
+
+/* ===== Sección separada: Jugadores nuevos (0 pts) ===== */
+.rk-new-header{
+  margin:1.35rem 0 .65rem; padding:.58rem .9rem;
+  border-radius:12px;
+  background:linear-gradient(135deg,rgba(34,211,238,.12),rgba(99,102,241,.1));
+  border:1px dashed rgba(56,189,248,.4);
+  color:#bae6fd; font-size:.86rem; font-weight:800;
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap;
+}
+.rk-new-sub{ font-size:.72rem; font-weight:600; color:#94a3b8; }
+.rk-days-pill{
+  font-size:.66rem; font-weight:800; padding:.14rem .48rem;
+  border-radius:999px; background:rgba(251,191,36,.16);
+  color:#fde68a; border:1px solid rgba(251,191,36,.35);
+  margin-left:.35rem; white-space:nowrap;
+}
+.card.card-zero-pts{ opacity:.86; border-left-color:#38bdf8; }
+
+
+/* ===== Disfrute (1-10) + Opiniones + Mensaje de aceptación ===== */
+.hal-card-corner{
+  position:absolute; top:8px; right:8px; z-index:5;
+  display:flex; flex-direction:column; align-items:flex-end; gap:4px;
+  pointer-events:none;
+}
+.hal-card-corner .hal-new-badge{ position:static!important; }
+.hal-enj-pill{
+  font-size:.61rem; font-weight:900; letter-spacing:.2px;
+  padding:.14rem .46rem; border-radius:999px;
+  background:rgba(15,23,42,.88); color:#fde68a;
+  border:1px solid rgba(251,191,36,.42);
+  box-shadow:0 2px 6px rgba(0,0,0,.45);
+  white-space:nowrap;
+}
+.hal-enj-pill.high{ color:#86efac; border-color:rgba(74,222,128,.45); }
+.hal-enj-pill.low{ color:#fca5a5; border-color:rgba(248,113,113,.45); }
+.enj-slider-box{
+  display:flex; align-items:center; gap:.65rem;
+  background:rgba(15,23,42,.72); border:1px solid rgba(148,163,184,.28);
+  border-radius:12px; padding:.5rem .72rem;
+}
+.enj-slider-box input[type="range"]{
+  flex:1; accent-color:#fbbf24; cursor:pointer; height:6px;
+}
+.enj-val-badge{
+  min-width:52px; text-align:center; font-size:.82rem; font-weight:900;
+  padding:.22rem .5rem; border-radius:999px;
+  background:rgba(251,191,36,.18); color:#fde68a;
+  border:1px solid rgba(251,191,36,.45);
+}
+.enj-detail-card{
+  margin-top:.95rem; padding:.85rem .95rem; border-radius:14px;
+  background:rgba(15,23,42,.76); border:1px solid rgba(251,191,36,.3);
+}
+.enj-detail-head{
+  display:flex; align-items:center; justify-content:space-between; gap:.5rem; flex-wrap:wrap;
+  margin-bottom:.55rem;
+}
+.enj-detail-title{ font-size:.9rem; font-weight:900; color:#fde68a; }
+.enj-op-list{ display:flex; flex-direction:column; gap:.38rem; margin-top:.6rem; max-height:190px; overflow-y:auto; }
+.enj-op-item{
+  font-size:.76rem; color:#cbd5e1; background:rgba(255,255,255,.04);
+  border-left:2.5px solid #fbbf24; border-radius:7px; padding:.36rem .56rem;
+}
+.sub-btn.acc-msg{
+  background:rgba(34,211,238,.16); color:#67e8f9; border:1px solid rgba(34,211,238,.4);
+  font-weight:800; padding:.36rem .56rem;
+}
+.sub-btn.acc-msg:hover{ background:rgba(34,211,238,.28); }
+.sub-acc-box{
+  width:100%; margin-top:.42rem; padding:.56rem .68rem;
+  border-radius:11px; background:rgba(12,30,42,.78);
+  border:1px solid rgba(34,211,238,.36);
+  display:flex; flex-direction:column; gap:.42rem;
+}
+.sub-acc-box.hidden{ display:none !important; }
+@media (max-width:720px){
+  .hal-card-corner{ top:6px; right:6px; gap:3px; }
+  .hal-enj-pill{ font-size:.55rem; padding:.11rem .38rem; }
+}
+
 </style>
 </head>
 <body>
@@ -2854,6 +2936,17 @@ main, section, .hero-gsv, .faces-carousel{
           <div id="subUploadStatus" style="font-size:.76rem;color:#94a3b8;margin-top:.25rem"></div>
           <img id="subShotPreview" class="submit-preview-img hidden" alt="Vista previa captura">
         </div>
+        <div class="full">
+          <label for="subEnjoyRange">¿Qué tan disfrutable es el nivel? (1 a 10 · opcional)</label>
+          <div class="enj-slider-box">
+            <input type="range" id="subEnjoyRange" min="1" max="10" step="0.5" value="8">
+            <span class="enj-val-badge" id="subEnjoyVal">8/10</span>
+          </div>
+        </div>
+        <div class="full">
+          <label for="subOpinion">Tu opinión del nivel (opcional)</label>
+          <input type="text" id="subOpinion" maxlength="220" placeholder="Ej: Muy buen sync, súper divertido...">
+        </div>
         <div class="full" style="display:flex;align-items:center;gap:.75rem;flex-wrap:wrap">
           <button type="button" class="btn-send-fancy" id="subSendBtn">🚀 Enviar récord a revisión</button>
         </div>
@@ -2957,6 +3050,10 @@ main, section, .hero-gsv, .faces-carousel{
           <img id="lvlSubThumbPreview" class="submit-preview-img hidden" alt="Vista previa miniatura">
         </div>
         <div class="full" style="display:flex;justify-content:center;padding-top:.25rem">
+          <div style="width:100%;margin-bottom:.65rem;text-align:left">
+            <label for="lvlSubOpinion" style="display:block;font-size:.82rem;font-weight:700;color:#cbd5e1;margin-bottom:.3rem">¿Cómo la pasaste con el nivel? (opcional)</label>
+            <input type="text" id="lvlSubOpinion" maxlength="240" placeholder="Ej: Me costó la parte del wave pero muy divertido..." style="width:100%">
+          </div>
           <button type="button" class="btn-send-fancy" id="lvlSubSendBtn">🚀 Enviar nivel a revisión</button>
         </div>
         <div class="full" id="lvlSubMsg"></div>
@@ -4178,6 +4275,84 @@ function isItemNew(item, fallbackType){
   const age = Date.now() - ts;
   return age >= -60000 && age < NEW_BADGE_MS;
 }
+
+/* ===== Disfrute (1-10) + Opiniones + Anti-duplicados estricto ===== */
+const HAL_ENJ_KEY = "hal_enjoyment_v1";
+function readEnjMap(){
+  try { return JSON.parse(localStorage.getItem(HAL_ENJ_KEY) || "{}") || {}; } catch(e){ return {}; }
+}
+function saveEnjMap(m){
+  try { localStorage.setItem(HAL_ENJ_KEY, JSON.stringify(m || {})); } catch(e){}
+}
+function enjKey(listType, name){
+  return `${String(listType || "levels")}:${normName(name || "")}`;
+}
+function addEnjoymentEntry(listType, name, score, player, opinion){
+  const sc = Math.max(1, Math.min(10, Number(score || 0)));
+  if (!sc || !name) return null;
+  const m = readEnjMap();
+  const k = enjKey(listType, name);
+  const arr = Array.isArray(m[k]) ? m[k] : [];
+  const pNorm = normName(player || "Anónimo");
+  const idx = arr.findIndex(x => x.pNorm === pNorm && pNorm !== "anonimo");
+  const entry = {
+    score: sc,
+    player: String(player || "Jugador").slice(0, 28),
+    pNorm,
+    opinion: String(opinion || "").trim().slice(0, 240),
+    ts: Date.now()
+  };
+  if (idx >= 0) arr[idx] = entry;
+  else arr.unshift(entry);
+  m[k] = arr.slice(0, 60);
+  saveEnjMap(m);
+  return getEnjoymentStats(listType, name);
+}
+function getEnjoymentStats(listType, name){
+  const m = readEnjMap();
+  const arr = Array.isArray(m[enjKey(listType, name)]) ? m[enjKey(listType, name)] : [];
+  if (!arr.length) return { avg: 0, count: 0, entries: [] };
+  const sum = arr.reduce((a, b) => a + Number(b.score || 0), 0);
+  const avgHalf = Math.round((sum / arr.length) * 2) / 2;
+  return { avg: avgHalf, count: arr.length, entries: arr };
+}
+function enjBadgeHtml(item, fallbackType){
+  const st = getEnjoymentStats(item && item.listType || fallbackType || "levels", item && item.name || "");
+  if (!st.count) return "";
+  const cls = st.avg >= 8 ? "high" : (st.avg <= 4 ? "low" : "");
+  return `<span class="hal-enj-pill ${cls}" title="Calificación de disfrute (${st.count} voto${st.count === 1 ? "" : "s"})">⭐ ${Number.isInteger(st.avg) ? st.avg : st.avg.toFixed(1)}/10</span>`;
+}
+function cornerBadgesHtml(item, fallbackType){
+  const n = newBadgeHtml(item, fallbackType);
+  const e = enjBadgeHtml(item, fallbackType);
+  if (!n && !e) return "";
+  return `<div class="hal-card-corner">${n}${e}</div>`;
+}
+async function isUsernameTakenLive(name, excludeOwnerId){
+  const target = normName(name || "").replace(/\s+/g, " ");
+  if (!target) return false;
+  const checkArr = (arr) => (arr || []).some(p => {
+    if (!p || !p.name) return false;
+    if (excludeOwnerId && p.owner_id && String(p.owner_id) === String(excludeOwnerId)) return false;
+    return normName(p.name).replace(/\s+/g, " ") === target;
+  });
+  if (checkArr(playersData)) return true;
+  if (typeof sortedPlayers === "function" && checkArr(sortedPlayers())) return true;
+  try {
+    const { url, key } = sbConfig();
+    if (url && key){
+      const r = await fetch(`${url}/rest/v1/hal_players?select=name,owner_id&limit=500`, {
+        headers: { apikey: key }
+      });
+      if (r.ok){
+        const rows = await r.json();
+        if (Array.isArray(rows) && checkArr(rows)) return true;
+      }
+    }
+  } catch(e){}
+  return false;
+}
+
 function newBadgeHtml(item, fallbackType){
   return isItemNew(item, fallbackType) ? `<span class="hal-new-badge">NEW</span>` : "";
 }
@@ -4195,7 +4370,7 @@ function renderLevels(filter){
     card.className = "card";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = l.thumbnail ? escapeHtml(l.thumbnail) : makeThumb(l.name, idx);
-    card.innerHTML = `${newBadgeHtml(l, "levels")}<div class="rank">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(l.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(l.name)}</div><div class="card-meta">${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> · Verificador: ${escapeHtml(l.verifier)} · <span class="pts">${Number(l.points || 0).toFixed(2)} pts</span></div></div>`;
+    card.innerHTML = `${cornerBadgesHtml(l, "levels")}<div class="rank">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(l.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(l.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(l.name)}</div><div class="card-meta">${diffChip(l)} Creador: <span class="creator">${escapeHtml(l.creator)}</span> · Verificador: ${escapeHtml(l.verifier)} · <span class="pts">${Number(l.points || 0).toFixed(2)} pts</span></div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(l, pos, "levels"); });
     box.appendChild(card);
@@ -4217,7 +4392,7 @@ function renderChallenges(filter){
     card.className = "card card-challenge";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = c.thumbnail ? escapeHtml(c.thumbnail) : makeThumb(c.name, idx);
-    card.innerHTML = `${newBadgeHtml(c, "challenges")}<div class="rank rank-challenge">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(c.name)}</div><div class="card-meta">${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> · Verificador: ${escapeHtml(c.verifier)} · <span class="pts">${Number(c.points || 0).toFixed(2)} pts</span></div></div>`;
+    card.innerHTML = `${cornerBadgesHtml(c, "challenges")}<div class="rank rank-challenge">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(c.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(c.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(c.name)}</div><div class="card-meta">${diffChip(c)} Creador: <span class="creator">${escapeHtml(c.creator)}</span> · Verificador: ${escapeHtml(c.verifier)} · <span class="pts">${Number(c.points || 0).toFixed(2)} pts</span></div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(c, pos, "challenges"); });
     box.appendChild(card);
@@ -4239,7 +4414,7 @@ function renderImpossible(filter){
     card.className = "card card-impossible";
     card.style.animationDelay = `${Math.min(idx * 0.04, 0.35)}s`;
     const thumbSrc = item.thumbnail ? escapeHtml(item.thumbnail) : makeThumb(item.name, idx);
-    card.innerHTML = `${newBadgeHtml(item, "impossible")}<div class="rank rank-impossible">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(item.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-meta">${diffChip(item)} Creador: <span class="creator">${escapeHtml(item.creator)}</span> · Verificador: ${escapeHtml(item.verifier)}${Number(item.points) > 0 ? ` · <span class="pts">${Number(item.points).toFixed(2)} pts</span>` : ""}</div></div>`;
+    card.innerHTML = `${cornerBadgesHtml(item, "impossible")}<div class="rank rank-impossible">#${pos}</div><div class="thumb"><img src="${thumbSrc}" alt="${escapeHtml(item.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeThumb(item.name, idx)}'"></div><div class="card-body"><div class="card-title">${escapeHtml(item.name)}</div><div class="card-meta">${diffChip(item)} Creador: <span class="creator">${escapeHtml(item.creator)}</span> · Verificador: ${escapeHtml(item.verifier)}${Number(item.points) > 0 ? ` · <span class="pts">${Number(item.points).toFixed(2)} pts</span>` : ""}</div></div>`;
     card.addEventListener("mouseenter", () => SFX.hover());
     card.addEventListener("click", () => { SFX.open(); renderDetail(item, pos, "impossible"); });
     box.appendChild(card);
@@ -4398,19 +4573,105 @@ document.getElementById("backBtn").addEventListener("click", () => {
   else if (detailOrigin === "impossible") { showPage("impossible"); renderImpossible(document.getElementById("searchImpossibleInput").value); }
   else if (detailOrigin === "weekly" || detailOrigin === "monthly") { showPage(detailOrigin); renderMissionSection(detailOrigin); }
   else { showPage("levels"); renderLevels(document.getElementById("searchInput").value); }
+
+  try {
+    const _detWrap = document.getElementById("detailContainer") || document.getElementById("sec-detail");
+    if (_detWrap && item && item.name){
+      const _oldEnj = document.getElementById("halDetailEnjBox");
+      if (_oldEnj) _oldEnj.remove();
+      const _st = getEnjoymentStats(type || "levels", item.name);
+      const _opsHtml = _st.entries.filter(x => x.opinion).slice(0, 10).map(x =>
+        `<div class="enj-op-item"><strong>${escapeHtml(x.player)}</strong> (${x.score}/10): ${escapeHtml(x.opinion)}</div>`
+      ).join("");
+      const _enjDiv = document.createElement("div");
+      _enjDiv.id = "halDetailEnjBox";
+      _enjDiv.className = "enj-detail-card";
+      _enjDiv.innerHTML = `
+        <div class="enj-detail-head">
+          <div class="enj-detail-title">⭐ Disfrute de la comunidad: ${_st.count ? `${Number.isInteger(_st.avg) ? _st.avg : _st.avg.toFixed(1)}/10 (${_st.count} voto${_st.count === 1 ? "" : "s"})` : "Sin valoraciones aún"}</div>
+        </div>
+        <div class="enj-slider-box">
+          <input type="range" id="detEnjRange" min="1" max="10" step="0.5" value="8">
+          <span class="enj-val-badge" id="detEnjVal">8/10</span>
+        </div>
+        <div style="display:flex;gap:.45rem;margin-top:.5rem;flex-wrap:wrap">
+          <input type="text" id="detEnjOpinion" maxlength="200" placeholder="Opinión opcional..." style="flex:1;min-width:160px;font-size:.78rem;padding:.42rem .58rem;border-radius:8px;background:rgba(9,13,26,.85);border:1px solid rgba(148,163,184,.3);color:#fff">
+          <button type="button" class="btn btn-primary" id="detEnjSaveBtn" style="padding:.42rem .85rem;font-size:.78rem">Guardar voto</button>
+        </div>
+        ${_opsHtml ? `<div class="enj-op-list">${_opsHtml}</div>` : ""}
+      `;
+      const _detTarget = document.getElementById("detailCard") || _detWrap;
+      _detTarget.appendChild(_enjDiv);
+      const _dr = document.getElementById("detEnjRange");
+      const _dv = document.getElementById("detEnjVal");
+      if (_dr && _dv) _dr.addEventListener("input", () => { _dv.textContent = _dr.value + "/10"; });
+      const _db = document.getElementById("detEnjSaveBtn");
+      if (_db) _db.addEventListener("click", () => {
+        const who = (_discLinkedPlayer && _discLinkedPlayer.name) || (_discSession && _discSession.user ? discMeta(_discSession.user).name : "Jugador");
+        const op = (document.getElementById("detEnjOpinion").value || "").trim();
+        addEnjoymentEntry(type || "levels", item.name, Number(_dr.value || 8), who, op);
+        if (typeof renderLevels === "function") renderLevels(document.getElementById("searchInput")?.value || "");
+        if (typeof renderLayouts === "function") renderLayouts();
+        if (typeof renderChallenges === "function") renderChallenges(document.getElementById("searchChallenges")?.value || "");
+        if (typeof renderImpossible === "function") renderImpossible(document.getElementById("searchImpossible")?.value || "");
+        renderDetail(item, pos, type);
+      });
+    }
+  } catch(e){}
 });
 
 /* ================= RANKING Y PERFIL ================= */
 const CROWN_SVG = `<svg class="podium-crown" viewBox="0 0 24 24" fill="currentColor"><path d="M3 18h18v2H3v-2Zm0-2 2-9 4.5 4L12 4l2.5 7L19 7l2 9H3Z"/></svg>`;
+
+/* ===== Separación de jugadores 0 pts + límite de 7 días ===== */
+const ZERO_PT_MAX_MS = 14 * 24 * 60 * 60 * 1000;
+const PLAYER_SEEN_KEY = "hal_player_seen_v1";
+function readPlayerSeenMap(){
+  try { return JSON.parse(localStorage.getItem(PLAYER_SEEN_KEY) || "{}") || {}; } catch(e){ return {}; }
+}
+function getPlayerAgeInfo(p){
+  const now = Date.now();
+  let ts = 0;
+  if (p && p.created_at){
+    const d = Date.parse(p.created_at);
+    if (!Number.isNaN(d) && d > 0) ts = d;
+  }
+  if (!ts && p && p.join_date){
+    const d = Date.parse(p.join_date);
+    if (!Number.isNaN(d) && d > 0) ts = d;
+  }
+  if (!ts && p && p.name){
+    const m = readPlayerSeenMap();
+    const k = normName(p.name);
+    if (m[k]){
+      ts = Number(m[k]);
+    } else if (Number(p.points || 0) === 0){
+      m[k] = now;
+      try { localStorage.setItem(PLAYER_SEEN_KEY, JSON.stringify(m)); } catch(e){}
+      ts = now;
+    }
+  }
+  if (!ts) return { ageMs: 0, daysLeft: 14, expired: false };
+  const ageMs = Math.max(0, now - ts);
+  const remMs = Math.max(0, ZERO_PT_MAX_MS - ageMs);
+  return {
+    ageMs,
+    daysLeft: Math.ceil(remMs / (24 * 60 * 60 * 1000)),
+    expired: Number(p.points || 0) === 0 && ageMs >= ZERO_PT_MAX_MS
+  };
+}
+
 function renderPlayers(){
   const box = document.getElementById("playersContainer");
   box.innerHTML = "";
-  const list = sortedPlayers();
-  if (!list.length){ box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin jugadores</div><div class="card-meta">Agrega niveles o récords para ver el ranking.</div></div></div>`; return; }
+  const _allList = sortedPlayers();
+  if (!_allList.length){ box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin jugadores</div><div class="card-meta">Agrega niveles o récords para ver el ranking.</div></div></div>`; return; }
+  const list = _allList.filter(p => Number(p.points || 0) > 0);
+  const newZeroList = _allList.filter(p => Number(p.points || 0) === 0 && !getPlayerAgeInfo(p).expired);
   const qInp = document.getElementById("rankingSearchInput");
   const q = qInp ? String(qInp.value || "").trim().toLowerCase() : "";
   if (q){
-    const matches = list.map((p, idx) => ({ p, idx })).filter(x => String(x.p.name || "").toLowerCase().includes(q));
+    const matches = _allList.filter(p => Number(p.points || 0) > 0 || !getPlayerAgeInfo(p).expired).map(p => ({ p, idx: _allList.indexOf(p) })).filter(x => String(x.p.name || "").toLowerCase().includes(q));
     if (!matches.length){
       box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin coincidencias</div><div class="card-meta">No se encontró ningún jugador con "${escapeHtml(q)}".</div></div></div>`;
       return;
@@ -4486,6 +4747,25 @@ function renderPlayers(){
       wrap.appendChild(card);
     });
     box.appendChild(wrap);
+  }
+
+  if (newZeroList.length){
+    const zh = document.createElement("div");
+    zh.className = "rk-new-header";
+    zh.innerHTML = `<span>🆕 Recién ingresados (0 pts)</span><span class="rk-new-sub">Se eliminan si siguen en 0 pts tras 14 días</span>`;
+    box.appendChild(zh);
+    const zwrap = document.createElement("div");
+    zwrap.className = "cards";
+    newZeroList.forEach(p => {
+      const info = getPlayerAgeInfo(p);
+      const realIdx = _allList.indexOf(p);
+      const card = document.createElement("div");
+      card.className = "card card-zero-pts";
+      card.innerHTML = `<div class="rank-plain">—</div><img class="avatar-sm" src="${escapeHtml(p.avatar || DEFAULT_AVATAR)}" alt="${escapeHtml(p.name)}" loading="lazy" onerror="this.onerror=null;this.src='${makeAvatar(p.name)}'"><div class="card-body"><div class="card-title">${p.flag} ${escapeHtml(p.name)} <span class="rk-days-pill">⏳ ${info.daysLeft}d</span></div><div class="card-meta"><span class="pts">0 pts</span> · Aún sin puntos en la lista</div></div>`;
+      card.addEventListener("click", () => { SFX.open(); if (realIdx >= 0) renderPlayer(realIdx); });
+      zwrap.appendChild(card);
+    });
+    box.appendChild(zwrap);
   }
 }
 
@@ -6310,10 +6590,15 @@ function renderSubmissionsAdmin(){
       </div>
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-sub-pub="${s.id}">✓ Listo y Subir</button>
+        <button type="button" class="sub-btn acc-msg" data-sub-accmsg="${s.id}" title="Enviar mensaje al jugador (solo lectura)">💬</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn load" data-sub-load="${s.id}">Editar en + Récord</button>`}
         <button type="button" class="sub-btn bad" data-sub-rejdel="${s.id}">✕ Rechazar y Notificar</button>
         <button type="button" class="sub-btn more" data-sub-rejmore="${s.id}" title="Escribir razón del rechazo">＋</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-sub-del="${s.id}">Eliminar</button>`}
+      </div>
+      <div class="sub-acc-box hidden" id="subAccBox-${s.id}">
+        <input type="text" class="sub-rej-input" id="subAccText-${s.id}" maxlength="350" placeholder="Mensaje al buzón del jugador (solo lectura): ej. ¡Aceptado, buen vídeo!">
+        <button type="button" class="sub-btn ok" data-sub-accsend="${s.id}">Enviar mensaje al Buzón</button>
       </div>
       <div class="sub-rej-more hidden" id="subRejBox-${s.id}">
         <label class="sub-rej-chk"><input type="checkbox" id="subRejNotify-${s.id}" checked> Notificar al jugador en su buzón</label>
@@ -6326,6 +6611,22 @@ function renderSubmissionsAdmin(){
   listEl.querySelectorAll("[data-sub-ok]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subOk, "approved")));
   listEl.querySelectorAll("[data-sub-pub]").forEach(b => b.addEventListener("click", () => publishAndRemoveRecordSub(b.dataset.subPub)));
   listEl.querySelectorAll("[data-sub-bad]").forEach(b => b.addEventListener("click", () => updateSubmissionStatus(b.dataset.subBad, "rejected")));
+  listEl.querySelectorAll("[data-sub-accmsg]").forEach(b => b.addEventListener("click", () => {
+    const box = document.getElementById("subAccBox-" + b.dataset.subAccmsg);
+    if (box) box.classList.toggle("hidden");
+  }));
+  listEl.querySelectorAll("[data-sub-accsend]").forEach(b => b.addEventListener("click", async () => {
+    const sid = b.dataset.subAccsend;
+    const it = (submissionsData || []).find(x => String(x.id) === String(sid));
+    const inp = document.getElementById("subAccText-" + sid);
+    const txt = (inp && inp.value || "").trim();
+    if (!it || !txt) return setAdminMsg("adminPanelMsg", "Escribe un mensaje para enviar al buzón.", false);
+    await sendPlayerNotificationByName(it.player_name, "info", `Mensaje sobre: ${it.level_name || "Récord"}`, txt);
+    if (inp) inp.value = "";
+    const box = document.getElementById("subAccBox-" + sid);
+    if (box) box.classList.add("hidden");
+    setAdminMsg("adminPanelMsg", `Mensaje enviado al buzón de ${it.player_name}.`, true);
+  }));
   listEl.querySelectorAll("[data-sub-rejmore]").forEach(b => b.addEventListener("click", () => {
     const box = document.getElementById("subRejBox-" + b.dataset.subRejmore);
     if (box) box.classList.toggle("hidden");
@@ -6427,6 +6728,12 @@ document.addEventListener("DOMContentLoaded", () => {
       const pct = Math.max(1, Math.min(100, Number(document.getElementById("subPct").value || 100)));
       const video = (document.getElementById("subVideoUrl").value || "").trim();
       const shot = (document.getElementById("subShotUrl").value || "").trim();
+      const enjoyVal = Number((document.getElementById("subEnjoyRange") && document.getElementById("subEnjoyRange").value) || 0);
+      const opVal = (document.getElementById("subOpinion") && document.getElementById("subOpinion").value || "").trim();
+      if (lvlVal && enjoyVal >= 1 && enjoyVal <= 10){
+        const _parts = lvlVal.split("||");
+        addEnjoymentEntry(_parts[0] || "levels", _parts[1] || lvlVal, enjoyVal, player, opVal);
+      }
 
       if (!player) return setSubMsg("Escribe tu nombre de usuario exacto de la lista.", false);
       const _knownPlayers = new Set([
@@ -6730,10 +7037,15 @@ function renderLevelSubmissionsAdmin(){
       </div>
       <div class="sub-actions">
         <button type="button" class="sub-btn ok" data-lsub-ok="${s.id}">${isLimitedAdmin() ? "✓ Verificado" : "✓ Listo"}</button>
+        <button type="button" class="sub-btn acc-msg" data-lsub-accmsg="${s.id}" title="Enviar mensaje al jugador (solo lectura)">💬</button>
         <button type="button" class="sub-btn load" data-lsub-load="${s.id}">Cargar en + Nivel</button>
         <button type="button" class="sub-btn bad" data-lsub-rejdel="${s.id}">✕ Rechazar nivel y Notificar</button>
         <button type="button" class="sub-btn more" data-lsub-rejmore="${s.id}" title="Escribir razón del rechazo">＋</button>
         ${isLimitedAdmin() ? "" : `<button type="button" class="sub-btn" data-lsub-del="${s.id}">Eliminar</button>`}
+      </div>
+      <div class="sub-acc-box hidden" id="lsubAccBox-${s.id}">
+        <input type="text" class="sub-rej-input" id="lsubAccText-${s.id}" maxlength="350" placeholder="Mensaje al buzón del jugador (ej. ¡Nivel aceptado, excelente gameplay!)">
+        <button type="button" class="sub-btn ok" data-lsub-accsend="${s.id}">Enviar mensaje al Buzón</button>
       </div>
       <div class="sub-rej-more hidden" id="lsubRejBox-${s.id}">
         <label class="sub-rej-chk"><input type="checkbox" id="lsubRejNotify-${s.id}" checked> Notificar al jugador en su buzón</label>
@@ -6745,6 +7057,23 @@ function renderLevelSubmissionsAdmin(){
 
   listEl.querySelectorAll("[data-lsub-ok]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubOk, "approved")));
   listEl.querySelectorAll("[data-lsub-bad]").forEach(b => b.addEventListener("click", () => updateLevelSubStatus(b.dataset.lsubBad, "rejected")));
+  listEl.querySelectorAll("[data-lsub-accmsg]").forEach(b => b.addEventListener("click", () => {
+    const box = document.getElementById("lsubAccBox-" + b.dataset.lsubAccmsg);
+    if (box) box.classList.toggle("hidden");
+  }));
+  listEl.querySelectorAll("[data-lsub-accsend]").forEach(b => b.addEventListener("click", async () => {
+    const sid = b.dataset.lsubAccsend;
+    const it = (levelSubmissionsData || []).find(x => String(x.id) === String(sid));
+    const inp = document.getElementById("lsubAccText-" + sid);
+    const txt = (inp && inp.value || "").trim();
+    const recp = it ? (it.verifier_name || it.creator_name || "") : "";
+    if (!recp || !txt) return setAdminMsg("adminPanelMsg", "Escribe un mensaje para enviar al buzón.", false);
+    await sendPlayerNotificationByName(recp, "info", `Mensaje sobre: ${it.level_name || "Nivel"}`, txt);
+    if (inp) inp.value = "";
+    const box = document.getElementById("lsubAccBox-" + sid);
+    if (box) box.classList.add("hidden");
+    setAdminMsg("adminPanelMsg", `Mensaje enviado al buzón de ${recp}.`, true);
+  }));
   listEl.querySelectorAll("[data-lsub-rejmore]").forEach(b => b.addEventListener("click", () => {
     const box = document.getElementById("lsubRejBox-" + b.dataset.lsubRejmore);
     if (box) box.classList.toggle("hidden");
@@ -8301,25 +8630,62 @@ function startDiscordLogin(){
   window.location.href = `${url}/auth/v1/authorize?provider=discord&redirect_to=${encodeURIComponent(redirectTo)}`;
 }
 
+function parseJwtPayload(tok){
+  try {
+    const part = String(tok || "").split(".")[1];
+    if (!part) return null;
+    const b64 = part.replace(/-/g, "+").replace(/_/g, "/");
+    const pad = b64 + "=".repeat((4 - (b64.length % 4)) % 4);
+    return JSON.parse(atob(pad));
+  } catch(e){ return null; }
+}
+
 async function handleDiscordRedirect(){
   const hash = window.location.hash || "";
+  const search = window.location.search || "";
+  let justLoggedIn = false;
+
+  // Mostrar errores OAuth si Discord/Supabase devolvió alguno (evita bucles silenciosos)
+  const errParams = new URLSearchParams((hash.includes("error") ? hash : search).replace(/^[#?]/, ""));
+  const oauthErr = errParams.get("error_description") || errParams.get("error");
+  if (oauthErr){
+    try { window.history.replaceState(null, "", window.location.pathname); } catch(e){}
+    alert("Error al iniciar sesión con Discord: " + decodeURIComponent(oauthErr.replace(/\+/g, " ")));
+    updateDiscAuthUI();
+    return;
+  }
+
   if (hash.includes("access_token=")){
     const params = new URLSearchParams(hash.replace(/^#/, ""));
     const access_token = params.get("access_token");
     const refresh_token = params.get("refresh_token") || "";
     if (access_token){
+      let user = null;
       try {
         const { url, key } = sbConfig();
         const uRes = await fetch(`${url}/auth/v1/user`, {
           headers: { apikey: key, Authorization: "Bearer " + access_token }
         });
         if (uRes.ok){
-          const user = await uRes.json();
-          saveDiscSession({ access_token, refresh_token, user });
+          user = await uRes.json();
         }
       } catch(e){}
+      // Respaldo: si /auth/v1/user falla, leer los datos del usuario desde el JWT
+      if (!user){
+        const payload = parseJwtPayload(access_token);
+        if (payload && payload.sub){
+          user = { id: payload.sub, email: payload.email || "", user_metadata: payload.user_metadata || {} };
+        }
+      }
+      if (user && user.id){
+        saveDiscSession({ access_token, refresh_token, user });
+        justLoggedIn = true;
+      }
       try { window.history.replaceState(null, "", window.location.pathname + window.location.search); } catch(e){}
     }
+  } else if (search.includes("code=")){
+    alert("Supabase devolvió un código PKCE en lugar de access_token. En Supabase → Auth → Providers/URL, asegúrate de que la URL de redirección sea " + window.location.origin + "/** y recarga la página.");
+    try { window.history.replaceState(null, "", window.location.pathname); } catch(e){}
   } else {
     const saved = readDiscSession();
     if (saved){
@@ -8340,7 +8706,12 @@ async function handleDiscordRedirect(){
     }
   }
   updateDiscAuthUI();
-  if (_discSession) await fetchLinkedPlayerRow();
+  if (_discSession){
+    await fetchLinkedPlayerRow();
+    if (justLoggedIn){
+      setTimeout(() => { openDiscProfileModal(); }, 120);
+    }
+  }
 }
 
 function setDpMsg(txt, ok){
@@ -8568,7 +8939,7 @@ async function openDiscProfileModal(){
         return setDpMsg(`Solo puedes cambiar tu nombre cada 30 días. Te faltan ${remDays} día${remDays === 1 ? "" : "s"}.`, false);
       }
       if (nameChanged){
-        const taken = (typeof sortedPlayers === "function" ? sortedPlayers() : (playersData || [])).some(p => normName(p.name) === normName(newName));
+        const taken = await isUsernameTakenLive(newName, uid);
         if (taken) return setDpMsg("Ese nombre ya está en uso por otro jugador.", false);
       }
       try {
@@ -8591,7 +8962,7 @@ async function openDiscProfileModal(){
       } catch(e){ setDpMsg("Error de conexión con Supabase.", false); }
     });
   } else {
-    const _intent = (function(){ try { return localStorage.getItem("hal_disc_intent") || "id"; } catch(e){ return "id"; } })();
+    const _intent = (function(){ try { return localStorage.getItem("hal_disc_intent") || "new"; } catch(e){ return "new"; } })();
     if (_intent === "new"){
       body.innerHTML = `
         <div class="dp-user-card">
@@ -8627,7 +8998,7 @@ async function openDiscProfileModal(){
         const name = (document.getElementById("dpNewName").value || "").trim();
         const flag = (document.getElementById("dpNewFlag").value || "").trim() || "🌐";
         if (!name) return setDpMsg("Escribe tu nombre de jugador.", false);
-        const dup = (sortedPlayers ? sortedPlayers() : (playersData || [])).some(p => normName(p.name) === normName(name));
+        const dup = await isUsernameTakenLive(name, null);
         if (dup){
           return setDpMsg("Ese nombre ya existe en la lista. No se permiten duplicados: pulsa 'Sí estoy en la lista · Ver mi ID' y mándalo al canal ID Discord.", false);
         }
@@ -8882,7 +9253,7 @@ function renderLayouts(){
     const card = document.createElement("div");
     card.className = "card";
     const thumb = escapeHtml(it.thumbnail || DEFAULT_THUMB || "");
-    card.innerHTML = `${newBadgeHtml(it, "layouts")}<div class="rank-plain">#${idx + 1}</div>${thumb ? `<img class="thumb-sm" src="${thumb}" alt="${escapeHtml(it.name)}" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:10px;flex-shrink:0">` : ""}<div class="card-body"><div class="card-title">${escapeHtml(it.name)}</div><div class="card-meta">Creador: ${escapeHtml(it.creator || "—")} · Verif: ${escapeHtml(it.verifier || "—")} · <span class="pts">${Number(it.points || 0).toLocaleString()} pts</span></div></div>`;
+    card.innerHTML = `${cornerBadgesHtml(it, "layouts")}<div class="rank-plain">#${idx + 1}</div>${thumb ? `<img class="thumb-sm" src="${thumb}" alt="${escapeHtml(it.name)}" loading="lazy" style="width:92px;height:54px;object-fit:cover;border-radius:10px;flex-shrink:0">` : ""}<div class="card-body"><div class="card-title">${escapeHtml(it.name)}</div><div class="card-meta">Creador: ${escapeHtml(it.creator || "—")} · Verif: ${escapeHtml(it.verifier || "—")} · <span class="pts">${Number(it.points || 0).toLocaleString()} pts</span></div></div>`;
     card.addEventListener("click", () => {
       if (typeof openDetail === "function") openDetail(it, "layouts", idx + 1);
     });
@@ -9764,6 +10135,21 @@ updateAdminUI();
 showPage("home");
 loadFromSupabase();
 if (typeof loadPlayerFramesFromSupabase === "function") loadPlayerFramesFromSupabase();
+
+document.addEventListener("DOMContentLoaded", () => {
+  const rng = document.getElementById("subEnjoyRange");
+  const valEl = document.getElementById("subEnjoyVal");
+  if (rng && valEl){
+    const paint = () => {
+      const v = Number(rng.value || 8);
+      valEl.textContent = v + "/10";
+      valEl.style.color = v >= 8 ? "#86efac" : (v <= 4 ? "#fca5a5" : "#fde68a");
+    };
+    rng.addEventListener("input", paint);
+    paint();
+  }
+});
+
 </script>
 
 <div class="dp-backdrop hidden" id="discProfileBackdrop" role="dialog" aria-modal="true" aria-label="Mi perfil de jugador">
