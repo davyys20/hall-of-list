@@ -4983,11 +4983,20 @@ function readCreatorLikesMap(){
 function saveCreatorLikesMap(m){
   try { localStorage.setItem(HAL_CREATOR_LIKES_KEY, JSON.stringify(m || {})); } catch(e){}
 }
+const CR_LIKE_CD_MS = 7 * 24 * 60 * 60 * 1000; // 1 semana
+function normalizeCreatorLikesEntry(raw){
+  if (Array.isArray(raw)) return { total: raw.length, lastByUser: {} };
+  if (raw && typeof raw === "object") return { total: Number(raw.total || 0), lastByUser: raw.lastByUser || {} };
+  return { total: 0, lastByUser: {} };
+}
 function getCreatorLikesInfo(creatorName){
   const m = readCreatorLikesMap();
-  const arr = Array.isArray(m[normName(creatorName || "")]) ? m[normName(creatorName || "")] : [];
+  const entry = normalizeCreatorLikesEntry(m[normName(creatorName || "")]);
   const uid = (_discSession && _discSession.user && _discSession.user.id) ? String(_discSession.user.id) : "";
-  return { count: arr.length, likedByMe: Boolean(uid && arr.includes(uid)), voters: arr };
+  const lastTs = uid ? Number(entry.lastByUser[uid] || 0) : 0;
+  const remMs = lastTs > 0 ? Math.max(0, CR_LIKE_CD_MS - (Date.now() - lastTs)) : 0;
+  const daysLeft = remMs > 0 ? Math.ceil(remMs / (24 * 60 * 60 * 1000)) : 0;
+  return { count: entry.total, likedByMe: remMs > 0, canLikeNow: remMs === 0, daysLeft };
 }
 function toggleCreatorLike(creatorName, btnEl){
   if (!_discSession || !_discSession.user || !_discSession.user.id){
@@ -4998,11 +5007,17 @@ function toggleCreatorLike(creatorName, btnEl){
   const uid = String(_discSession.user.id);
   const k = normName(creatorName || "");
   const m = readCreatorLikesMap();
-  const arr = Array.isArray(m[k]) ? m[k].slice() : [];
-  const idx = arr.indexOf(uid);
-  if (idx >= 0) arr.splice(idx, 1);
-  else arr.push(uid);
-  m[k] = arr;
+  const entry = normalizeCreatorLikesEntry(m[k]);
+  const lastTs = Number(entry.lastByUser[uid] || 0);
+  const remMs = lastTs > 0 ? Math.max(0, CR_LIKE_CD_MS - (Date.now() - lastTs)) : 0;
+  if (remMs > 0){
+    const dLeft = Math.ceil(remMs / (24 * 60 * 60 * 1000));
+    alert(`Los likes no se pueden quitar. Podrás volver a dar +1 like a ${creatorName} en ${dLeft} día${dLeft === 1 ? "" : "s"}.`);
+    return null;
+  }
+  entry.total = Number(entry.total || 0) + 1;
+  entry.lastByUser[uid] = Date.now();
+  m[k] = entry;
   saveCreatorLikesMap(m);
   if (btnEl){
     btnEl.classList.remove("pop");
@@ -5010,7 +5025,7 @@ function toggleCreatorLike(creatorName, btnEl){
     btnEl.classList.add("pop");
   }
   renderCreators();
-  return { count: arr.length, likedByMe: idx < 0 };
+  return { count: entry.total, likedByMe: true };
 }
 
 function buildCreatorsList(){
@@ -5028,12 +5043,17 @@ function buildCreatorsList(){
             flag: (pMatch && pMatch.flag) ? pMatch.flag : "🌐",
             avatar: (pMatch && pMatch.avatar) ? pMatch.avatar : makeAvatar(rawName),
             levels: [],
+            itemsByKind: { levels: [], layouts: [], challenges: [], impossible: [] },
             byKind: { levels: 0, layouts: 0, challenges: 0, impossible: 0 }
           });
         }
         const entry = map.get(k);
-        if (!entry.levels.includes(it.name)){
-          entry.levels.push(it.name);
+        const dupKey = `${kind}:${normName(it.name)}`;
+        if (!entry.levels.includes(dupKey)){
+          const srcSorted = (typeof sortItems === "function") ? sortItems(arr) : arr;
+          const topPos = Math.max(1, srcSorted.indexOf(it) + 1);
+          entry.levels.push(dupKey);
+          entry.itemsByKind[kind].push({ name: it.name, pos: topPos, kind, item: it });
           entry.byKind[kind] = (entry.byKind[kind] || 0) + 1;
         }
       });
@@ -5046,7 +5066,7 @@ function buildCreatorsList(){
 
   const list = Array.from(map.values()).map(c => {
     const lk = getCreatorLikesInfo(c.name);
-    return Object.assign(c, { likes: lk.count, likedByMe: lk.likedByMe, totalCreated: c.levels.length });
+    return Object.assign(c, { likes: lk.count, likedByMe: lk.likedByMe, daysLeft: lk.daysLeft, totalCreated: c.levels.length });
   });
   list.sort((a, b) => (b.likes - a.likes) || (b.totalCreated - a.totalCreated) || a.name.localeCompare(b.name));
   return list;
@@ -5110,7 +5130,18 @@ function renderCreators(){
     const rankNum = full.indexOf(c) + 1;
     const medalTxt = rankNum === 1 ? "👑 Arquitecto" : rankNum === 2 ? "✨ Maestro" : rankNum === 3 ? "🛠️ Élite" : "🎨 Creador";
     const pc = getPlayerCustom(c.name);
-    const chipsHtml = c.levels.map(ln => `<span class="cr-lvl-chip">▸ ${escapeHtml(ln)}</span>`).join("");
+    const _catMeta = [
+      ["levels", "📋 Lista"],
+      ["layouts", "📐 Layouts"],
+      ["challenges", "⚡ Challenge"],
+      ["impossible", "☠ Imposibles"]
+    ];
+    const chipsHtml = _catMeta.map(([k, lbl]) => {
+      const grp = (c.itemsByKind && c.itemsByKind[k]) || [];
+      if (!grp.length) return "";
+      const row = grp.map(x => `<button type="button" class="cr-lvl-chip" data-cr-openkind="${x.kind}" data-cr-openname="${escapeHtml(x.name)}" style="cursor:pointer">▸ ${escapeHtml(x.name)} <span style="opacity:.75">(Top #${x.pos})</span></button>`).join("");
+      return `<div style="width:100%;margin-top:.28rem"><div style="font-size:.64rem;font-weight:900;color:#94a3b8;text-transform:uppercase;letter-spacing:.35px;margin-bottom:.2rem">${lbl}</div><div style="display:flex;flex-wrap:wrap;gap:.3rem">${row}</div></div>`;
+    }).join("");
     const cardWrap = document.createElement("div");
     cardWrap.className = "cr-card-wrap";
     cardWrap.innerHTML = `
@@ -5124,7 +5155,7 @@ function renderCreators(){
         </div>
         <button type="button" class="cr-like-btn ${c.likedByMe ? "liked" : ""}" data-cr-like="${escapeHtml(c.name)}">
           <span>${c.likedByMe ? "❤️" : "🤍"}</span>
-          <span>${c.likes} like${c.likes === 1 ? "" : "s"}</span>
+          <span>${c.likes} like${c.likes === 1 ? "" : "s"}${c.likedByMe && c.daysLeft ? ` · ${c.daysLeft}d` : ""}</span>
         </button>
       </div>
       <div class="cr-levels-bar">
@@ -5147,6 +5178,19 @@ function renderCreators(){
         tog.textContent = (hid ? "▸ Ver niveles creados (" : "▾ Ocultar niveles (") + c.totalCreated + ")";
       });
     }
+    cardWrap.querySelectorAll("[data-cr-openname]").forEach(ch => ch.addEventListener("click", (e) => {
+      e.stopPropagation();
+      const kd = ch.dataset.crOpenkind;
+      const nm = ch.dataset.crOpenname;
+      const srcMap = { levels: levelsData, layouts: layoutsData, challenges: challengesData, impossible: impossibleData };
+      const arr = srcMap[kd] || levelsData;
+      const sorted = (typeof sortItems === "function") ? sortItems(arr) : arr;
+      const hit = sorted.find(x => normName(x.name) === normName(nm));
+      if (hit && typeof renderDetail === "function"){
+        SFX.open();
+        renderDetail(hit, sorted.indexOf(hit) + 1, kd);
+      }
+    }));
     wrap.appendChild(cardWrap);
   });
   box.appendChild(wrap);
