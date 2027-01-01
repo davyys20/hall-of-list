@@ -2777,6 +2777,92 @@ main, section, .hero-gsv, .faces-carousel{
   .cr-like-btn{ width:100%; justify-content:center; padding:.5rem .8rem; }
 }
 
+
+/* ===== Polish: Disfrute siempre visible + Podio Creadores distinto + Ver niveles ===== */
+.hal-enj-pill.empty{
+  color:#94a3b8; border-color:rgba(148,163,184,.28); background:rgba(15,23,42,.72);
+}
+.cr-podium-shell{
+  background:
+    radial-gradient(circle at 12% 18%,rgba(6,182,212,.18),transparent 42%),
+    radial-gradient(circle at 88% 20%,rgba(168,85,247,.2),transparent 44%),
+    linear-gradient(160deg,rgba(10,14,32,.96),rgba(20,10,44,.96))!important;
+  border:1.5px solid rgba(34,211,238,.42)!important;
+  border-radius:20px!important;
+  padding:1.05rem .95rem 1.05rem!important;
+  margin-bottom:1.1rem!important;
+  box-shadow:0 12px 32px rgba(0,0,0,.45), inset 0 1px 0 rgba(255,255,255,.08)!important;
+}
+.cr-podium-banner{
+  text-align:center; font-size:.88rem; font-weight:900; letter-spacing:.8px;
+  color:#67e8f9; margin-bottom:.9rem; text-transform:uppercase;
+}
+.cr-studio-grid{
+  display:grid; grid-template-columns:1fr 1fr; gap:.7rem;
+}
+.cr-studio-card{
+  position:relative; border-radius:16px; padding:.9rem .88rem;
+  background:rgba(15,23,42,.82); border:1.5px solid rgba(34,211,238,.36);
+  display:flex; flex-direction:column; align-items:center; text-align:center; gap:.28rem;
+  cursor:pointer; transition:.18s ease;
+}
+.cr-studio-card:hover{ transform:translateY(-2px); border-color:#67e8f9; }
+.cr-studio-card.top-1{
+  grid-column:1 / -1;
+  flex-direction:row; text-align:left; gap:1rem; padding:1rem 1.15rem;
+  background:linear-gradient(135deg,rgba(88,28,135,.48),rgba(14,116,144,.32),rgba(15,23,42,.92));
+  border-color:rgba(192,132,252,.65);
+  box-shadow:0 8px 26px rgba(168,85,247,.25);
+}
+.cr-av-ring{
+  position:relative; width:60px; height:60px; flex-shrink:0;
+  display:flex; align-items:center; justify-content:center;
+}
+.cr-studio-card.top-1 .cr-av-ring{ width:74px; height:74px; }
+.cr-av-ring img{
+  width:100%; height:100%; border-radius:50%; object-fit:cover;
+  border:2.5px solid #22d3ee; position:relative; z-index:2; background:#0f172a;
+}
+.cr-studio-card.top-1 .cr-av-ring img{ border-color:#c084fc; }
+.cr-av-ring .hf-avatar-svg{
+  position:absolute!important; inset:-11px!important;
+  width:calc(100% + 22px)!important; height:calc(100% + 22px)!important;
+  pointer-events:none!important; z-index:3!important;
+}
+.cr-studio-info{ flex:1; min-width:0; }
+.cr-card-wrap{ display:flex; flex-direction:column; gap:0; }
+.cr-card-wrap .cr-card{ border-bottom-left-radius:0; border-bottom-right-radius:0; }
+.cr-levels-bar{
+  background:rgba(12,18,36,.86);
+  border:1px solid rgba(34,211,238,.2); border-top:1px dashed rgba(148,163,184,.28);
+  border-radius:0 0 14px 14px; padding:.4rem .85rem;
+}
+.cr-levels-toggle{
+  background:none; border:none; color:#7dd3fc; font-size:.73rem; font-weight:800;
+  cursor:pointer; padding:.14rem 0; display:flex; align-items:center; gap:.35rem;
+}
+.cr-levels-list{
+  display:flex; flex-wrap:wrap; gap:.34rem; margin-top:.38rem; padding-bottom:.16rem;
+}
+.cr-levels-list.hidden{ display:none !important; }
+.cr-lvl-chip{
+  font-size:.7rem; font-weight:700; color:#e2e8f0;
+  background:rgba(255,255,255,.06); border:1px solid rgba(148,163,184,.26);
+  border-radius:999px; padding:.18rem .56rem;
+}
+.dp-inv-sub{
+  margin-top:.5rem; padding-top:.48rem;
+  border-top:1px dashed rgba(148,163,184,.24);
+}
+.dp-inv-sub-lbl{
+  font-size:.67rem; font-weight:800; color:#94a3b8;
+  text-transform:uppercase; letter-spacing:.35px; margin-bottom:.32rem;
+}
+@media (max-width:720px){
+  .cr-studio-grid{ grid-template-columns:1fr; }
+  .cr-studio-card.top-1{ flex-direction:column; text-align:center; padding:.9rem; }
+}
+
 </style>
 </head>
 <body>
@@ -4494,7 +4580,7 @@ function getEnjoymentStats(listType, name){
 }
 function enjBadgeHtml(item, fallbackType){
   const st = getEnjoymentStats(item && item.listType || fallbackType || "levels", item && item.name || "");
-  if (!st.count) return "";
+  if (!st.count) return `<span class="hal-enj-pill empty" title="Aún sin votaciones de disfrute">⭐ —/10</span>`;
   const cls = st.avg >= 8 ? "high" : (st.avg <= 4 ? "low" : "");
   return `<span class="hal-enj-pill ${cls}" title="Calificación de disfrute (${st.count} voto${st.count === 1 ? "" : "s"})">⭐ ${Number.isInteger(st.avg) ? st.avg : st.avg.toFixed(1)}/10</span>`;
 }
@@ -4843,6 +4929,41 @@ const HAL_PCUSTOM_KEY = "hal_player_custom_v1";
 const HAL_CREATOR_LIKES_KEY = "hal_creator_likes_v1";
 let _rkMode = "players";
 
+
+/* ===== Filtro básico de groserías para mensajes de creador ===== */
+const _HAL_BAD_WORDS = [
+  "puta","puto","mierda","pendejo","pendeja","verga","cabron","cabrón","joder","coño","cono",
+  "chupala","chúpala","maricon","maricón","malparido","hijueputa","hdp","zorra","culero","culera",
+  "idiota","estupido","estúpido","imbecil","imbécil","fuck","shit","bitch","asshole","nigger","faggot","cunt"
+];
+function hasProfanity(txt){
+  const clean = String(txt || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+  return _HAL_BAD_WORDS.some(w => {
+    const wn = w.normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+    const re = new RegExp(`(^|[^a-z0-9])${wn}([^a-z0-9]|$)`, "i");
+    return re.test(clean);
+  });
+}
+function creatorAvHtml(name, avatar){
+  const ring = (typeof getPlayerAvatarFrameHtml === "function") ? getPlayerAvatarFrameHtml(name) : "";
+  return `<div class="cr-av-ring">${ring}<img src="${escapeHtml(avatar || makeAvatar(name))}" alt="${escapeHtml(name)}" onerror="this.onerror=null;this.src='${makeAvatar(name)}'"></div>`;
+}
+function applyCreatorFrameVars(wrapEl, name){
+  if (!wrapEl || typeof getPlayerFrameEntry !== "function" || typeof HAL_FRAME_BY_ID === "undefined") return;
+  const fe = getPlayerFrameEntry(name);
+  if (fe && fe.id && !fe.customUrl){
+    const ff = HAL_FRAME_BY_ID.get(fe.id);
+    if (ff){
+      wrapEl.classList.add("has-profile-ring");
+      wrapEl.style.setProperty("--f-core", ff.core);
+      wrapEl.style.setProperty("--f-hi", ff.hi);
+      wrapEl.style.setProperty("--f-mid", ff.mid);
+      wrapEl.style.setProperty("--f-deep", ff.deep);
+      wrapEl.style.setProperty("--f-glow", ff.core + "b3");
+    }
+  }
+}
+
 function readPlayerCustomMap(){
   try { return JSON.parse(localStorage.getItem(HAL_PCUSTOM_KEY) || "{}") || {}; } catch(e){ return {}; }
 }
@@ -4950,24 +5071,34 @@ function renderCreators(){
     box.innerHTML = `<div class="card card-static"><div class="card-body"><div class="card-title">Sin creadores aún</div><div class="card-meta">Cuando se publiquen niveles en la lista, sus creadores aparecerán aquí automáticamente.</div></div></div>`;
     return;
   }
+  const openCreatorProfile = (creatorName) => {
+    const allP = (typeof sortedPlayers === "function") ? sortedPlayers() : [];
+    const idx = allP.findIndex(p => normName(p.name) === normName(creatorName));
+    if (idx >= 0) { SFX.open(); renderPlayer(idx); }
+  };
+
   if (!q){
     const top3 = list.slice(0, 3);
     const shell = document.createElement("div");
     shell.className = "cr-podium-shell";
-    shell.innerHTML = `<div class="cr-podium-banner">🎨 PODIO DE CREADORES · VOTOS POR LIKES</div>`;
+    shell.style.paddingBottom = "0";
+    shell.innerHTML = `<div class="cr-podium-banner">🎨 PODIO DE CREADORES · VOTA POR TU CREADOR FAVORITO</div>`;
     const grid = document.createElement("div");
     grid.className = "cr-podium-grid";
     top3.forEach((c, i) => {
-      const medal = i === 0 ? "👑 Arquitecto #1" : i === 1 ? "✨ Maestro #2" : "🛠️ Élite #3";
+      const medal = i === 0 ? "👑 Arquitecto" : i === 1 ? "✨ Maestro" : "🛠️ Élite";
       const col = document.createElement("div");
       col.className = `cr-p-col p-${i + 1}`;
+      col.style.cursor = "default";
+      col.style.pointerEvents = "none";
       col.innerHTML = `
-        <img class="cr-p-av" src="${escapeHtml(c.avatar || makeAvatar(c.name))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src='${makeAvatar(c.name)}'">
+        ${creatorAvHtml(c.name, c.avatar)}
         <div class="cr-p-pill">${medal}</div>
         <div class="cr-p-name">${c.flag} ${escapeHtml(c.name)}</div>
-        <div class="cr-p-sub">❤️ ${c.likes} · ${c.totalCreated} nivel${c.totalCreated === 1 ? "" : "es"}</div>
+        <div class="cr-p-sub">❤️ ${c.likes} · ${c.totalCreated} niv.</div>
         <div class="cr-pedestal">${i + 1}</div>
       `;
+      applyCreatorFrameVars(col.querySelector(".cr-av-ring"), c.name);
       grid.appendChild(col);
     });
     shell.appendChild(grid);
@@ -4975,30 +5106,51 @@ function renderCreators(){
   }
   const wrap = document.createElement("div");
   wrap.className = "cards";
-  list.forEach((c, idx) => {
+  list.forEach((c) => {
     const rankNum = full.indexOf(c) + 1;
     const medalTxt = rankNum === 1 ? "👑 Arquitecto" : rankNum === 2 ? "✨ Maestro" : rankNum === 3 ? "🛠️ Élite" : "🎨 Creador";
-    const card = document.createElement("div");
-    card.className = "cr-card";
-    card.innerHTML = `
-      <div class="rank-plain">#${rankNum}</div>
-      <img class="avatar-sm" src="${escapeHtml(c.avatar || makeAvatar(c.name))}" alt="${escapeHtml(c.name)}" onerror="this.onerror=null;this.src='${makeAvatar(c.name)}'">
-      <div class="cr-card-body">
-        <div class="cr-card-title">${c.flag} ${escapeHtml(c.name)} <span class="cr-medal-pill">${medalTxt}</span></div>
-        <div class="cr-card-meta"><strong>${c.totalCreated}</strong> nivel${c.totalCreated === 1 ? "" : "es"} creado${c.totalCreated === 1 ? "" : "s"} · Lista: ${c.byKind.levels || 0} · Layouts: ${c.byKind.layouts || 0} · Chal: ${c.byKind.challenges || 0}</div>
+    const pc = getPlayerCustom(c.name);
+    const chipsHtml = c.levels.map(ln => `<span class="cr-lvl-chip">▸ ${escapeHtml(ln)}</span>`).join("");
+    const cardWrap = document.createElement("div");
+    cardWrap.className = "cr-card-wrap";
+    cardWrap.innerHTML = `
+      <div class="cr-card" style="cursor:pointer">
+        <div class="rank-plain">#${rankNum}</div>
+        ${creatorAvHtml(c.name, c.avatar)}
+        <div class="cr-card-body">
+          <div class="cr-card-title">${c.flag} ${escapeHtml(c.name)} <span class="cr-medal-pill">${medalTxt}</span></div>
+          <div class="cr-card-meta"><strong>${c.totalCreated}</strong> nivel${c.totalCreated === 1 ? "" : "es"} · Lista: ${c.byKind.levels || 0} · Layouts: ${c.byKind.layouts || 0} · Chal: ${c.byKind.challenges || 0}</div>
+          ${pc.creatorMsg ? `<div style="font-size:.71rem;color:#7dd3fc;margin-top:.16rem">“${escapeHtml(pc.creatorMsg)}”</div>` : ""}
+        </div>
+        <button type="button" class="cr-like-btn ${c.likedByMe ? "liked" : ""}" data-cr-like="${escapeHtml(c.name)}">
+          <span>${c.likedByMe ? "❤️" : "🤍"}</span>
+          <span>${c.likes} like${c.likes === 1 ? "" : "s"}</span>
+        </button>
       </div>
-      <button type="button" class="cr-like-btn ${c.likedByMe ? "liked" : ""}" data-cr-like="${escapeHtml(c.name)}">
-        <span>${c.likedByMe ? "❤️" : "🤍"}</span>
-        <span>${c.likes} like${c.likes === 1 ? "" : "s"}</span>
-      </button>
+      <div class="cr-levels-bar">
+        <button type="button" class="cr-levels-toggle" data-cr-lvltog>▸ Ver niveles creados (${c.totalCreated})</button>
+        <div class="cr-levels-list hidden">${chipsHtml}</div>
+      </div>
     `;
-    const btn = card.querySelector("[data-cr-like]");
+    applyCreatorFrameVars(cardWrap.querySelector(".cr-av-ring"), c.name);
+    cardWrap.querySelector(".cr-card").addEventListener("click", (e) => {
+      if (e.target.closest("[data-cr-like]")) return;
+      openCreatorProfile(c.name);
+    });
+    const btn = cardWrap.querySelector("[data-cr-like]");
     if (btn) btn.addEventListener("click", (e) => { e.stopPropagation(); toggleCreatorLike(c.name, btn); });
-    wrap.appendChild(card);
+    const tog = cardWrap.querySelector("[data-cr-lvltog]");
+    const lbox = cardWrap.querySelector(".cr-levels-list");
+    if (tog && lbox){
+      tog.addEventListener("click", () => {
+        const hid = lbox.classList.toggle("hidden");
+        tog.textContent = (hid ? "▸ Ver niveles creados (" : "▾ Ocultar niveles (") + c.totalCreated + ")";
+      });
+    }
+    wrap.appendChild(cardWrap);
   });
   box.appendChild(wrap);
 }
-
 function setRankingMode(mode){
   _rkMode = mode === "creators" ? "creators" : "players";
   const pBtn = document.getElementById("rkModePlayersBtn");
@@ -9173,7 +9325,12 @@ async function openDiscProfileModal(){
           <div style="font-size:1.4rem;margin-bottom:.25rem">🎨</div>
           <div style="font-size:1rem;font-weight:900;color:#fff">Creador Verificado · Top #${_crInfo.rank}</div>
           <div style="font-size:.78rem;color:#cbd5e1;margin:.32rem 0 .65rem"><strong>${_crInfo.totalCreated}</strong> nivel${_crInfo.totalCreated === 1 ? "" : "es"} en la lista · <strong>❤️ ${_crInfo.likes}</strong> like${_crInfo.likes === 1 ? "" : "s"}</div>
-          <div style="font-size:.73rem;color:#a5f3fc;background:rgba(34,211,238,.12);border:1px solid rgba(34,211,238,.32);border-radius:10px;padding:.45rem .65rem">Próximamente: herramientas exclusivas para creadores.</div>
+          <div style="text-align:left;margin-top:.55rem">
+            <label for="dpCreatorMsg" style="display:block;font-size:.74rem;font-weight:800;color:#c4b5fd;margin-bottom:.28rem">💬 Mensaje de creador (sin groserías)</label>
+            <input type="text" id="dpCreatorMsg" maxlength="120" value="${escapeHtml(_pc.creatorMsg || "")}" placeholder="Ej: Gracias por jugar mis niveles 🔥" style="width:100%;font-size:.8rem;padding:.45rem .62rem;border-radius:9px;background:rgba(9,13,26,.85);border:1px solid rgba(168,85,247,.42);color:#fff">
+            <button type="button" class="btn btn-primary" id="dpSaveCrMsgBtn" style="width:100%;margin-top:.48rem;padding:.48rem .9rem;font-size:.8rem">Guardar mensaje de creador</button>
+            <div id="dpCrMsgStatus" style="font-size:.73rem;margin-top:.32rem"></div>
+          </div>
         </div>
       </div>` : ""}
       <div id="dpPaneProfile">
@@ -9205,9 +9362,17 @@ async function openDiscProfileModal(){
       </div>
 
       <div class="dp-inv-box">
-        <div class="dp-inv-title">🏅 Inventario de Medallas (toca para destacar)</div>
+        <div class="dp-inv-title">🏅 Inventario personal</div>
+        <div class="dp-inv-sub-lbl">Medallas normales (toca para destacar)</div>
         <div class="dp-badge-inv">${_badgeChipsHtml}</div>
-        <div style="font-size:.7rem;color:#94a3b8;margin-top:.48rem">🖼️ Marco actual: <strong style="color:#e2e8f0">${_frameObj ? escapeHtml(_frameObj.name || _frameObj.id) : "Estándar"}</strong></div>
+        <div class="dp-inv-sub">
+          <div class="dp-inv-sub-lbl">Medallas de creador</div>
+          <div class="dp-badge-inv">${_crInfo ? `<span class="dp-badge-chip pinned">${_crInfo.rank === 1 ? "👑 Arquitecto #1" : _crInfo.rank === 2 ? "✨ Maestro #2" : _crInfo.rank === 3 ? "🛠️ Élite #3" : "🎨 Creador Verificado"}</span>` : `<span style="font-size:.72rem;color:#94a3b8">Crea un nivel para desbloquear medallas de creador.</span>`}</div>
+        </div>
+        <div class="dp-inv-sub">
+          <div class="dp-inv-sub-lbl">Marcos</div>
+          <div style="font-size:.73rem;color:#e2e8f0">🖼️ Marco activo: <strong>${_frameObj ? escapeHtml(_frameObj.name || _frameObj.id) : "Estándar"}</strong></div>
+        </div>
       </div>
 
       <div class="dp-edit-panel hidden" id="dpEditPanel">
@@ -9295,6 +9460,22 @@ async function openDiscProfileModal(){
         x.textContent = (p ? "★ " : "") + x.dataset.dpPin;
       });
     }));
+    const _crSaveBtn = document.getElementById("dpSaveCrMsgBtn");
+    if (_crSaveBtn){
+      _crSaveBtn.addEventListener("click", () => {
+        const inp = document.getElementById("dpCreatorMsg");
+        const st = document.getElementById("dpCrMsgStatus");
+        const txt = (inp && inp.value || "").trim();
+        if (hasProfanity(txt)){
+          if (st){ st.style.color = "#fca5a5"; st.textContent = "Ese mensaje contiene palabras no permitidas. Escribe algo respetuoso."; }
+          return;
+        }
+        const cur = getPlayerCustom(lp.name);
+        cur.creatorMsg = txt;
+        savePlayerCustom(lp.name, cur);
+        if (st){ st.style.color = "#86efac"; st.textContent = "Mensaje de creador guardado."; }
+      });
+    }
 
     if (_frameObj){
       const w = document.getElementById("dpAvWrap");
